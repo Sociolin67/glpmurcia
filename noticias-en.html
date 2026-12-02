@@ -294,6 +294,13 @@
     .lodge-grid { grid-template-columns: 1fr; }
     footer { padding: 1.4rem; flex-direction: column; text-align: center; }
   }
+  /* Menú desplegable también en tablet y portátil pequeño: la cabecera no cabe entre 769 y 1199 px */
+  @media (min-width: 769px) and (max-width: 1199px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-cta { display: none; }
+    .nav-right { display: none; }
+  }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">

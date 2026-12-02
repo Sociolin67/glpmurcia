@@ -325,6 +325,13 @@
     .ritos-branches { grid-template-columns: 1fr; max-width: 100%; }
     .ritos-root-link { font-size: 0.7rem; padding: 0.7rem 1.2rem; }
   }
+  /* Menú desplegable también en tablet y portátil pequeño: la cabecera no cabe entre 769 y 1199 px */
+  @media (min-width: 769px) and (max-width: 1199px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-cta { display: none; }
+    .nav-right { display: none; }
+  }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
