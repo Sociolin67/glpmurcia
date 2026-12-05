@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://glpmurcia.com/boletin.html">
+<link rel="alternate" hreflang="es" href="https://glpmurcia.com/boletin.html">
+<link rel="alternate" hreflang="en" href="https://glpmurcia.com/boletin-en.html">
+<link rel="alternate" hreflang="x-default" href="https://glpmurcia.com/boletin.html">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192x192.png">
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="apple-touch-icon" href="icon-192x192.png">
+<meta name="description" content="Boletín mensual de la Gran Logia Provincial de Murcia: crónicas de las Logias y de los Cuerpos colaterales, mes a mes, y suscripción por correo electrónico.">
+<title>Boletín mensual | Gran Logia Provincial de Murcia</title>
+<link rel="stylesheet" href="fuentes.css">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --oro-texto: #876329;
+    --oro-oscuro: #9A6F2E;
+    --oro: #C9A84C;
+    --oro-claro: #E8D5A3;
+    --azul-noche: #0D1B2A;
+    --azul-medio: #1A2F45;
+    --blanco: #F5F0E8;
+    --gris-suave: #B8B0A0;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: #F7F3EC; color: #1C2B3A; overflow-x: hidden; }
+
+  .bg-pattern {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 70%),
+      #F7F3EC;
+  }
+  .bg-pattern::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,0.04) 59px, rgba(201,168,76,0.04) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,168,76,0.04) 59px, rgba(201,168,76,0.04) 60px);
+  }
+
+  .page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* ── NAV ── */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    backdrop-filter: blur(10px);
+    background: rgba(13,27,42,0.95);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 1rem; text-decoration: none; }
+  .nav-emblem { width: 44px; height: 44px; flex-shrink: 0; }
+  .nav-emblem svg { width: 100%; height: 100%; }
+  .nav-title { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--oro); line-height: 1.5; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.76rem; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: #C8D0D8; transition: color 0.3s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--oro); }
+  .nav-cta { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.1em; padding: 0.5rem 1.2rem; border: 1px solid var(--oro); color: var(--oro); text-decoration: none; transition: background-color 0.3s, color 0.3s; text-transform: uppercase; white-space: nowrap; }
+  .nav-cta:hover { background: var(--oro); color: var(--azul-noche); }
+
+  /* ── CABECERA ── */
+  .page-header {
+    padding: 5rem 3rem 3.5rem; text-align: center;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    animation: fadeUp 1s ease both;
+  }
+  .ornament { display: flex; align-items: center; gap: 1.2rem; justify-content: center; margin-bottom: 1.8rem; }
+  .ornament-line { height: 1px; width: 60px; background: linear-gradient(90deg, transparent, var(--oro)); }
+  .ornament-line.r { background: linear-gradient(90deg, var(--oro), transparent); }
+  .ornament-symbol { color: var(--oro); font-size: 1rem; font-family: 'Cinzel', serif; }
+  .page-eyebrow { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.28em; color: var(--oro); text-transform: uppercase; margin-bottom: 1rem; }
+  .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 300; color: #1C2B3A; margin-bottom: 1rem; }
+  .page-title em { font-style: italic; color: var(--oro); }
+  .page-desc { font-size: 0.95rem; font-weight: 300; line-height: 1.95; color: #2E3D4F; max-width: 560px; margin: 0 auto; letter-spacing: 0.02em; }
+
+  /* ── SECCIÓN ── */
+  .section { padding: 4rem 3rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .section-header { margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1.4rem; }
+  .section-line { flex: 1; height: 1px; background: rgba(201,168,76,0.25); }
+  .section-label { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.25em; color: var(--oro); text-transform: uppercase; white-space: nowrap; }
+  .section-count { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: #4A5C6A; font-style: italic; }
+
+  /* ── GRID DE LOGIAS ── */
+  .lodges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+
+  .lodge-card {
+    border: 1px solid rgba(201,168,76,0.25);
+    background: #FFFFFF;
+    padding: 2rem 1.8rem;
+    transition: border-color 0.3s, background 0.3s;
+    animation: fadeUp 0.8s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .lodge-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--oro);
+    transition: height 0.4s ease;
+  }
+  .lodge-card:hover { border-color: rgba(201,168,76,0.5); background: #FDF9F2; }
+  .lodge-card:hover::before { height: 100%; }
+
+  .lodge-card:nth-child(2) { animation-delay: 0.08s; }
+  .lodge-card:nth-child(3) { animation-delay: 0.16s; }
+  .lodge-card:nth-child(4) { animation-delay: 0.24s; }
+  .lodge-card:nth-child(5) { animation-delay: 0.32s; }
+  .lodge-card:nth-child(6) { animation-delay: 0.40s; }
+
+  .lodge-logo { display: flex; justify-content: center; margin-bottom: 1.2rem; }
+  .lodge-logo img { height: 80px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
+  .lodge-logo img.circular { border-radius: 50%; background: white; padding: 3px; }
+  .lodge-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 0.78rem;
+    color: var(--oro); letter-spacing: 0.15em; margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .lodge-name {
+    font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 400;
+    color: #1C2B3A; margin-bottom: 0.9rem; line-height: 1.3;
+  }
+  .lodge-ritual {
+    font-size: 0.82rem; font-weight: 300; color: #2E3D4F;
+    line-height: 1.6; margin-bottom: 1.4rem; letter-spacing: 0.02em;
+  }
+  .lodge-ritual span { color: var(--oro); }
+
+  .lodge-links { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+  .lodge-link {
+    font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.15em;
+    padding: 0.3rem 0.8rem; border: 1px solid rgba(201,168,76,0.35);
+    color: #2E3D4F; text-decoration: none; text-transform: uppercase;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .lodge-link:hover { border-color: var(--oro); color: var(--oro); }
+  .lodge-link.disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+
+  /* ── SEPARADOR ── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    margin: 0 3rem;
+  }
+
+  /* ── CARD ESPECIAL (Installed) ── */
+  .lodge-card.special {
+    border-color: rgba(201,168,76,0.35);
+    background: #FFFDF5;
+  }
+  .lodge-card.special::before { background: var(--oro-claro); }
+  .badge {
+    display: inline-block; font-family: 'Cinzel', serif; font-size: 0.55rem;
+    letter-spacing: 0.15em; padding: 0.2rem 0.7rem;
+    border: 1px solid rgba(201,168,76,0.5); color: var(--oro);
+    text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+
+  /* ── AVISO VISITAS ── */
+  .visit-notice {
+    margin: 0 3rem 3rem;
+    padding: 1.4rem 2rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: #FFFFFF;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .visit-notice-icon { color: var(--oro); font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .visit-notice-text { font-size: 0.89rem; font-weight: 300; color: #2E3D4F; line-height: 1.75; }
+  .visit-notice-text strong { color: #1C2B3A; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer { margin-top: auto; padding: 1.4rem 3rem; border-top: 1px solid rgba(201,168,76,0.15); background: rgba(13,27,42,0.85); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-gle { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; transition: opacity 0.3s; opacity: 0.8; }
+  .footer-gle:hover { opacity: 1; }
+  .footer-gle-symbol { font-family: "Cinzel", serif; font-size: 1.1rem; color: var(--oro); opacity: 0.7; }
+  .footer-gle-text { font-family: "Cinzel", serif; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--oro); text-transform: uppercase; line-height: 1.5; }
+  .footer-logo { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; transition: opacity 0.3s; opacity: 0.85; }
+  .footer-logo:hover { opacity: 1; }
+  .footer-logo img { height: 38px; width: auto; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.5)); }
+  .footer-logo-text { font-family: "Cinzel", serif; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--gris-suave); line-height: 1.5; text-transform: uppercase; }
+  .footer-social { display: flex; gap: 1.2rem; }
+  .footer-social a { font-size: 0.68rem; font-weight: 300; letter-spacing: 0.1em; color: var(--gris-suave); text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
+  .footer-social a:hover { color: var(--oro); }
+
+  /* ── SELECTOR DE IDIOMA ── */
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .lang-switcher { display: flex; align-items: center; gap: 0; margin-left: 1.4rem; border: 1px solid rgba(201,168,76,0.35); }
+  .lang-switcher a { font-family: "Cinzel", serif; font-size: 0.62rem; letter-spacing: 0.12em; padding: 0.3rem 0.6rem; text-decoration: none; text-transform: uppercase; color: #B8B0A0; transition: color 0.25s, background-color 0.25s, border-color 0.25s; }
+  .lang-switcher a.active { background: var(--oro); color: var(--azul-noche, #0D1B2A); font-weight: 600; }
+  .lang-switcher a:not(.active):hover { color: var(--oro); }
+  .nav-mobile .lang-switcher-mobile { display: flex; gap: 0; margin-top: 0.8rem; border: 1px solid rgba(201,168,76,0.35); align-self: flex-start; }
+  .nav-mobile .lang-switcher-mobile a { font-family: "Cinzel", serif; font-size: 0.62rem; letter-spacing: 0.12em; padding: 0.3rem 0.7rem; text-decoration: none; text-transform: uppercase; color: #B8B0A0; border-bottom: none; }
+  .nav-mobile .lang-switcher-mobile a.active { background: var(--oro); color: var(--azul-noche, #0D1B2A); font-weight: 600; }
+
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+  .nav-hamburger span { display: block; width: 26px; height: 2px; background: var(--oro); transition: transform 0.3s, opacity 0.3s; }
+  .nav-mobile { display: none; flex-direction: column; background: rgba(13,27,42,0.99); border-bottom: 1px solid rgba(201,168,76,0.2); padding: 1rem 1.4rem; position: sticky; top: 58px; z-index: 99; width: 100%; }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a { font-size: 0.82rem; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: #B8B0A0; padding: 0.75rem 0; border-bottom: 1px solid rgba(201,168,76,0.08); transition: color 0.3s; }
+  .nav-mobile a:last-child { border-bottom: none; }
+  .nav-mobile a:hover, .nav-mobile a.active { color: var(--oro); }
+
+  /* ── RITOS MASÓNICOS ── */
+  .ritos-intro { font-size: 0.93rem; font-weight: 300; line-height: 1.9; color: #2E3D4F; margin-bottom: 2rem; }
+
+  .ritos-tree { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  .ritos-root { display: flex; justify-content: center; margin-bottom: 0; }
+  .ritos-root-link {
+    font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; padding: 0.6rem 1.4rem;
+    border: 1px solid rgba(201,168,76,0.4); color: var(--oro);
+    text-decoration: none; transition: background-color 0.3s, color 0.3s; background: none;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+  }
+  .ritos-root-link:hover { background: var(--oro); color: var(--azul-noche); }
+  .ritos-icon { font-size: 0.8rem; }
+
+  .ritos-connector { display: flex; justify-content: center; height: 2rem; }
+  .ritos-connector-v { width: 1px; background: rgba(201,168,76,0.35); height: 100%; }
+
+  .ritos-branches {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem; width: 100%; max-width: 700px;
+  }
+
+  .rito-card {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 1.4rem 1rem;
+    border: 1px solid rgba(201,168,76,0.25); background: #FFFFFF;
+    text-decoration: none; transition: border-color 0.3s, background-color 0.3s, transform 0.3s; gap: 0.6rem;
+  }
+  .rito-card:hover { border-color: rgba(201,168,76,0.5); background: #FDF9F2; transform: translateY(-2px); }
+  .rito-card-name {
+    font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 400;
+    color: #1C2B3A; letter-spacing: 0.08em; line-height: 1.4;
+  }
+  .rito-card-badge {
+    font-size: 0.70rem; font-weight: 300; color: #4A5C6A;
+    font-style: italic;
+  }
+
+  .ritos-glpm-note {
+    font-family: 'Cinzel', serif; font-size: 0.60rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #4A5C6A; margin-top: 1.2rem;
+    opacity: 0.8;
+  }
+
+  /* ── VIDA DE LAS LOGIAS ── */
+  .cronica-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.5rem; }
+  .cronica-card {
+    display: flex; gap: 1.1rem; align-items: flex-start;
+    border: 1px solid rgba(201,168,76,0.22);
+    background: #FFFFFF; padding: 1.3rem;
+    transition: border-color 0.3s, background 0.3s;
+    animation: fadeUp 0.8s ease both;
+    position: relative; overflow: hidden;
+  }
+  .cronica-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--oro);
+    transition: width 0.4s ease;
+  }
+  .cronica-card:hover { border-color: rgba(201,168,76,0.45); background: #FDF9F2; }
+  .cronica-card:hover::after { width: 100%; }
+  .cronica-logo { width: 56px; height: 56px; flex-shrink: 0; object-fit: contain; opacity: 0.9; }
+  .cronica-content { flex: 1; min-width: 0; }
+  .cronica-meta { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .cronica-date { font-family: 'Cinzel', serif; font-size: 0.55rem; letter-spacing: 0.16em; color: var(--oro); text-transform: uppercase; }
+  .cronica-chip { font-family: 'Cinzel', serif; font-size: 0.52rem; letter-spacing: 0.12em; padding: 0.18rem 0.55rem; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); color: var(--oro-texto); text-transform: uppercase; }
+  .cronica-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 500; color: #1C2B3A; margin-bottom: 0.45rem; line-height: 1.35; }
+  .cronica-text { font-size: 0.84rem; font-weight: 300; line-height: 1.7; color: #2E3D4F; }
+  .cronica-more { display: none; }
+  .cronica-more.open { display: contents; }
+  .cronica-btn { display: block; margin: 0.5rem auto 1rem; font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.55rem 1.6rem; border: 1px solid rgba(201,168,76,0.35); background: none; color: var(--oro); cursor: pointer; transition: background-color 0.3s, color 0.3s; }
+  .cronica-btn:hover { background: var(--oro); color: var(--azul-noche); }
+  /* ── LOGO NAV (antes inline) ── */
+  .nav-logo img.nav-logo-img { height:48px; width:auto; filter:drop-shadow(0 1px 4px rgba(0,0,0,0.4)); }
+  /* ── BARRA LEGAL ── */
+  .legal-bar { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.8rem; padding: 0.7rem 1.4rem 0.9rem; background: rgba(13,27,42,0.92); font-family: 'Lato', sans-serif; font-size: 0.72rem; letter-spacing: 0.04em; color: #B8B0A0; }
+  .legal-bar a { color: #B8B0A0; text-decoration: none; }
+  .legal-bar a:hover { color: #C9A84C; }
+
+  /* Auditoría de diseño 27-10-2026: contraste AA y tamaño mínimo sobre fondo claro */
+  .cronica-btn { color: var(--oro-texto); font-size: 0.68rem; }
+  .cronica-chip { font-size: 0.68rem; }
+  .cronica-date { color: var(--oro-texto); font-size: 0.68rem; }
+  .lodge-link { font-size: 0.68rem; padding: 0.6rem 0.9rem; }
+  .lodge-num { color: var(--oro-texto); }
+  .lodge-ritual span { color: var(--oro-texto); }
+  .page-eyebrow { color: var(--oro-texto); }
+  .page-title em { color: var(--oro-oscuro); }
+  .ritos-glpm-note { font-size: 0.68rem; }
+  .section-label { color: var(--oro-texto); font-size: 0.68rem; }
+
+  main#contenido { display: flex; flex-direction: column; flex: 1 0 auto; }
+  /* ── FOCO, PULSACIÓN Y MOVIMIENTO REDUCIDO ── */
+  .nav-links a:focus-visible, .nav-mobile a:focus-visible, .nav-cta:focus-visible, .nav-cta-mobile:focus-visible, .lang-switcher a:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible, .page-card:focus-visible, .lodge-pill:focus-visible, .nav-hamburger:focus-visible, .timeline-btn:focus-visible, .news-btn:focus-visible, .cronica-btn:focus-visible, .resource-link:focus-visible, .gm-link:focus-visible, .btn-submit:focus-visible, .lodge-link:focus-visible, .ritos-root-link:focus-visible, .rito-card:focus-visible, .inner-nav a:focus-visible { outline: 2px solid var(--oro, #C9A84C); outline-offset: 3px; }
+  .btn-primary:active, .btn-secondary:active, .page-card:active, .btn-submit:active, .rito-card:active { transform: scale(0.98); transition-duration: 0.12s; }
+  /* Medida de lectura (10-11-2026): 45-75 caracteres por línea; títulos con interlineado 1,15 */
+  main :is(p, .faq-answer-inner, .constituciones-intro, .ritos-intro, .timeline-body, .visit-notice-text, .cta-text, .page-desc, .order-desc, .info-note-text) { max-width: 56ch; }
+  main :is([class*="eyebrow"], [style*="text-align:center"] > p) { max-width: none; }
+  main :is(.lodge-name, .cronica-title, .caract-title, .news-title, .order-name, .doc-title, .resource-title) { line-height: 1.15; }
+
+  /* ── BOLETÍN MENSUAL ── */
+  .bol-wrap { max-width: 1120px; margin: 0 auto; padding: 0 3rem; }
+  .bol-sus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem; align-items: center; background: var(--azul-noche); color: var(--blanco); padding: 2rem 2.2rem; border-top: 3px solid var(--oro); margin-bottom: 1rem; }
+  .bol-sus-t { font-weight: 400; }
+  .bol-sus-t { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--oro); margin-bottom: 0.5rem; }
+  .bol-sus-s { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.5; color: var(--blanco); }
+  .bol-form { display: flex; flex-direction: column; gap: 0.7rem; }
+  .bol-form label.bol-l { font-size: 0.75rem; color: var(--gris-suave); }
+  .bol-fila { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .bol-fila input { flex: 1 1 200px; min-width: 0; height: 46px; padding: 0 0.8rem; border: 1px solid #4A5868; background: var(--blanco); color: #1C2B3A; font-size: 1rem; font-family: 'Lato', sans-serif; }
+  .bol-fila button { height: 46px; padding: 0 1.3rem; background: var(--oro); color: var(--azul-noche); border: none; font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .bol-fila button:hover { background: var(--oro-claro); }
+  .bol-ok { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.8rem; line-height: 1.55; color: #D6CFC2; }
+  .bol-ok input { width: 20px; height: 20px; margin-top: 0.15rem; flex-shrink: 0; accent-color: var(--oro); }
+  .bol-ok a { color: var(--oro-claro); }
+  .bol-msg { font-size: 0.85rem; color: var(--oro-claro); min-height: 1.2em; }
+  .bol-mes-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; border-top: 1px solid rgba(201,168,76,0.45); border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .bol-mes-izq { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+  .bol-mes-cab h2 { font-family: 'Cinzel', serif; font-weight: 400; font-size: 1.8rem; color: #1C2B3A; letter-spacing: 0.03em; }
+  .bol-vivo { display: inline-flex; align-items: center; gap: 0.45rem; font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8A2E1E; background: rgba(176,60,40,0.08); border: 1px solid rgba(176,60,40,0.3); padding: 0.3rem 0.6rem; }
+  .bol-vivo::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #B03C28; animation: bolPulso 2s infinite; }
+  @keyframes bolPulso { 0% { box-shadow: 0 0 0 0 rgba(176,60,40,0.45); } 70% { box-shadow: 0 0 0 8px rgba(176,60,40,0); } 100% { box-shadow: 0 0 0 0 rgba(176,60,40,0); } }
+  .bol-filtros { display: flex; gap: 0.4rem; }
+  .bol-filtros button { min-height: 44px; padding: 0 1rem; font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--oro-texto); background: transparent; color: var(--oro-texto); cursor: pointer; }
+  .bol-filtros button[aria-pressed="true"] { background: #1C2B3A; color: var(--blanco); border-color: #1C2B3A; }
+  .bol-vacio { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.6; color: #2E3D4F; padding: 1.6rem 0 0.4rem; }
+  .bol-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.3rem; padding: 1.5rem 0 1rem; }
+  .bol-grid:empty { display: none; }
+  .bol-card { background: #FFFDF8; border: 1px solid rgba(201,168,76,0.3); display: flex; flex-direction: column; scroll-margin-top: 90px; }
+  .bol-card:target { border-color: var(--oro); box-shadow: 0 0 0 2px rgba(201,168,76,0.35); }
+  .bol-img { height: 150px; background: #EFE7D8; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(201,168,76,0.25); }
+  .bol-img img { width: 92px; height: 92px; object-fit: contain; }
+  .bol-img.foto { height: auto; aspect-ratio: 16 / 10; }
+  .bol-img.foto img { width: 100%; height: 100%; object-fit: cover; }
+  .bol-tx { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .bol-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .bol-tag { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.15rem 0.5rem; }
+  .bol-tag.lo { background: #1C2B3A; color: var(--blanco); }
+  .bol-tag.co { color: #5E4519; background: rgba(201,168,76,0.22); border: 1px solid rgba(201,168,76,0.5); }
+  .bol-meta time { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--oro-texto); }
+  .bol-taller { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.04em; color: #4A4F57; }
+  .bol-tit { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.22rem; line-height: 1.25; color: #1C2B3A; }
+  .bol-texto { font-size: 0.88rem; font-weight: 300; line-height: 1.7; color: #2E3D4F; }
+  .bol-trib { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); background: var(--azul-noche); color: var(--blanco); margin-top: 1.5rem; }
+  .bol-trib img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
+  .bol-trib-tx { padding: 1.6rem 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; justify-content: center; }
+  #hemeroteca { padding-top: 3rem; }
+  .bol-hem-t { font-family: 'Cinzel', serif; font-weight: 400; font-size: 1.5rem; color: #1C2B3A; letter-spacing: 0.03em; margin-bottom: 0.4rem; }
+  .bol-curso { max-width: none; font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oro-texto); padding: 1.4rem 0 0.4rem; }
+  .bol-det { border-top: 1px solid rgba(201,168,76,0.35); }
+  .bol-det > summary { list-style: none; cursor: pointer; min-height: 60px; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.7rem 0; color: #1C2B3A; }
+  .bol-det > summary::-webkit-details-marker { display: none; }
+  .bol-det > summary::after { content: '+'; font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--oro-texto); width: 1.6rem; text-align: center; }
+  .bol-det[open] > summary::after { content: '−'; }
+  .bol-det-n { font-family: 'Cinzel', serif; font-size: 1.2rem; letter-spacing: 0.03em; flex: 1 1 200px; }
+  .bol-det-c { font-size: 0.8rem; color: #4A4F57; }
+  .bol-det > summary:focus-visible, .bol-filtros button:focus-visible, .bol-fila button:focus-visible, .bol-fila input:focus-visible, .bol-franja a:focus-visible { outline: 2px solid var(--oro, #C9A84C); outline-offset: 3px; }
+  .bol-aviso { margin: 2rem 0 3rem; padding: 1.2rem 1.4rem; border: 1px solid rgba(201,168,76,0.35); background: rgba(201,168,76,0.06); }
+  .bol-aviso-t { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro-texto); margin-bottom: 0.4rem; }
+  .bol-aviso p { font-size: 0.88rem; font-weight: 300; line-height: 1.7; color: #2E3D4F; max-width: none; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
+
+  @media (max-width: 768px) {
+    .cronica-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.4rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-cta { display: none; }
+    .nav-right { display: none; }
+    .lang-switcher { display: none; }
+    .page-header { padding: 3.5rem 1.4rem 2.5rem; }
+    .section { padding: 3rem 1.4rem; }
+    .section-divider { margin: 0 1.4rem; }
+    .visit-notice { margin: 0 1.4rem 2rem; }
+    footer { padding: 1.4rem; flex-direction: column; text-align: center; }
+    .ritos-branches { grid-template-columns: 1fr; max-width: 100%; }
+    .ritos-root-link { font-size: 0.7rem; padding: 0.7rem 1.2rem; }
+  }
+  /* Menú desplegable también en tablet y portátil pequeño: la cabecera no cabe entre 769 y 1199 px */
+  @media (min-width: 769px) and (max-width: 1199px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-cta { display: none; }
+    .nav-right { display: none; }
+  }
+  /* Zonas táctiles de al menos 44 px en el móvil */
+  @media (max-width: 768px) {
+    .lodge-link { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  /* Boletín: móvil */
+  @media (max-width: 768px) {
+    .bol-wrap { padding: 0 1.2rem; }
+    .bol-sus { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.5rem 1.2rem; }
+    .bol-mes-cab h2 { font-size: 1.5rem; }
+    .bol-filtros { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bol-filtros button { padding: 0 0.3rem; letter-spacing: 0.06em; }
+    .bol-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+    .bol-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 0.9rem; padding: 0.9rem; }
+    .bol-img { width: 64px; height: 64px; aspect-ratio: auto; border: none; }
+    .bol-img img { width: 52px; height: 52px; }
+    .bol-img.foto { grid-column: 1 / -1; width: auto; height: auto; aspect-ratio: 16 / 9; margin: -0.9rem -0.9rem 0.8rem; }
+    .bol-tx { padding: 0; }
+    .bol-img.foto + .bol-tx { grid-column: 1 / -1; }
+    .bol-trib { grid-template-columns: 1fr; }
+    .bol-trib img { min-height: 0; aspect-ratio: 16 / 9; }
+    .bol-det-c { flex-basis: 100%; order: 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bol-vivo::before { animation: none; } }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
+  }
+</style>
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gran Logia Provincial de Murcia">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://glpmurcia.com/boletin.html">
+<meta property="og:title" content="Boletín mensual | Gran Logia Provincial de Murcia">
+<meta property="og:description" content="Boletín mensual de la Gran Logia Provincial de Murcia: crónicas de las Logias y de los Cuerpos colaterales, mes a mes, y suscripción por correo electrónico.">
+<meta property="og:image" content="https://glpmurcia.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boletín mensual | Gran Logia Provincial de Murcia">
+<meta name="twitter:description" content="Boletín mensual de la Gran Logia Provincial de Murcia: crónicas de las Logias y de los Cuerpos colaterales, mes a mes, y suscripción por correo electrónico.">
+<meta name="twitter:image" content="https://glpmurcia.com/og-image.png">
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+
+<div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Gran Logia Provincial de Murcia" class="nav-logo-img">
+      <div class="nav-title">Gran Logia Provincial<br>de Murcia</div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="boletin.html" class="active">Boletín</a></li>
+      <li><a href="logias.html">Logias</a></li>
+      <li><a href="ordenes.html">Órdenes</a></li>
+      <li><a href="masoneria.html">Sobre la Masonería</a></li>
+      <li><a href="caridad.html">Caridad</a></li>
+      <li><a href="recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="contacto.html" class="nav-cta">Contáctenos</a>
+      <div class="lang-switcher">
+        <a href="boletin.html">ES</a>
+        <a href="boletin-en.html">EN</a>
+      </div>
+    </div>
+    <button class="nav-hamburger" onclick="document.getElementById('navMobile').classList.toggle('open')" aria-label="Menú"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html">Inicio</a>
+    <a href="noticias.html">Noticias</a>
+    <a href="boletin.html" class="active">Boletín</a>
+    <a href="logias.html">Logias</a>
+    <a href="ordenes.html">Órdenes</a>
+    <a href="masoneria.html">Sobre la Masonería</a>
+    <a href="caridad.html">Caridad</a>
+    <a href="recursos.html">Recursos</a>
+    <a href="contacto.html" class="nav-cta-mobile">Contáctenos</a>
+    <div class="lang-switcher-mobile">
+      <a href="boletin.html">ES</a>
+      <a href="boletin-en.html">EN</a>
+    </div>
+  </div>
+
+  <!-- CABECERA -->
+<main id="contenido">
+  <header class="page-header">
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-symbol">✦</span>
+      <span class="ornament-line r"></span>
+    </div>
+    <p class="page-eyebrow">Gran Logia Provincial de Murcia</p>
+    <h1 class="page-title">Boletín <em>mensual</em></h1>
+    <p class="page-desc">Las crónicas de las tenidas de nuestras Logias y de los Cuerpos colaterales que trabajan bajo los auspicios de la Gran Logia Provincial de Murcia, reunidas mes a mes. Cada mes se cierra con un boletín que puede recibir en su correo.</p>
+  </header>
+
+  <div class="bol-wrap">
+
+    <!-- SUSCRIPCIÓN (provisional: Formspree → Secretaría; pasará al formulario de Brevo cuando exista la cuenta) -->
+    <section class="bol-sus" id="suscripcion" aria-labelledby="bol-sus-t">
+      <div>
+        <h2 class="bol-sus-t" id="bol-sus-t">Reciba el boletín</h2>
+        <p class="bol-sus-s">Un correo al mes, hacia el día 5, con el resumen del mes anterior. Sin publicidad.</p>
+      </div>
+      <form class="bol-form" id="bol-form" data-ok="Gracias. Hemos recibido su solicitud de alta; recibirá el próximo boletín en su correo." data-err="No se ha podido enviar. Inténtelo de nuevo más tarde o escriba a provgsecmurcia@gmail.com." data-val="Escriba una dirección de correo válida y marque la casilla de consentimiento." action="https://formspree.io/f/mvzdladv" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Alta en el Boletín mensual (ES)">
+        <input type="hidden" name="idioma" value="es">
+        <label class="bol-l" for="bol-email">Correo electrónico</label>
+        <div class="bol-fila">
+          <input id="bol-email" type="email" name="email" required autocomplete="email" placeholder="nombre@ejemplo.com">
+          <button type="submit">Suscribirse</button>
+        </div>
+        <label class="bol-ok"><input type="checkbox" name="consentimiento" value="si" required><span>He leído la <a href="privacidad.html#boletin">política de privacidad</a> y acepto recibir el Boletín mensual por correo electrónico. Puede darse de baja en cualquier momento.</span></label>
+        <p class="bol-msg" id="bol-msg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- MES EN CURSO: las crónicas nuevas se añaden en .bol-grid de este bloque, la más reciente arriba.
+         Foto enviada por la Logia: añadir la clase «foto» al div.bol-img y poner la imagen (JPG ≤ 1600 px, &lt; 400 KB) en lugar del logo.
+         Al cerrar el mes, este bloque pasa a la hemeroteca como <details> y se abre el mes siguiente. -->
+    <section id="mes-actual" aria-labelledby="mes-actual-t">
+      <div class="bol-mes-cab">
+        <div class="bol-mes-izq"><h2 id="mes-actual-t">Diciembre 2026</h2><span class="bol-vivo">En curso</span></div>
+        <div class="bol-filtros" role="group" aria-label="Filtrar crónicas">
+          <button type="button" data-f="all" aria-pressed="true">Todas</button>
+          <button type="button" data-f="lo" aria-pressed="false">Logias</button>
+          <button type="button" data-f="co" aria-pressed="false">Colaterales</button>
+        </div>
+      </div>
+      <!-- TRIBUNA (artículo ocasional de una Logia o de un hermano; solo cuando lo haya):
+      <article class="bol-trib" id="tribuna-AAAA-MM">
+        [imagen de la Tribuna, con alt y loading="lazy"]
+        <div class="bol-trib-tx"><p class="bol-tag co">Tribuna</p><h3 class="bol-tit">Título</h3><p class="bol-texto">Entradilla…</p></div>
+      </article> -->
+      <div class="bol-grid"></div>
+      <p class="bol-vacio">Las crónicas de diciembre se publicarán aquí a medida que se celebren las tenidas. Mientras tanto, puede leer las de noviembre en la hemeroteca.</p>
+    </section>
+
+    <!-- HEMEROTECA -->
+    <section id="hemeroteca" aria-labelledby="hemeroteca-t">
+      <h2 class="bol-hem-t" id="hemeroteca-t">Hemeroteca</h2>
+      <p class="bol-curso">Curso 2026–2027</p>
+      <details class="bol-det" id="mes-2026-11" open>
+        <summary><span class="bol-det-n">Noviembre 2026</span><span class="bol-det-c">6 crónicas de Logias · 4 crónicas de colaterales</span></summary>
+        <div class="bol-grid">
+        <article class="bol-card" id="floridablanca-nov26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo de la R.·. L.·. S.·. Conde de Floridablanca Nº 164" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-11-27">27 de noviembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca Nº 164</p>
+            <h3 class="bol-tit">Iniciación en el Oriente de Murcia</h3>
+            <p class="bol-texto">La tenida de noviembre tuvo como acto central una Ceremonia de Iniciación, celebrada en el Oriente de Murcia bajo el Rito de Emulación. La Logia recibió a los hermanos visitantes y presentó sus saludos a los Grandes Oficiales de la Gran Logia de España y de la Gran Logia Provincial.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="athelstan-nov26" data-tipo="co">
+          <div class="bol-img"><img src="orden-athelstan.png" alt="Emblema: Corte de Alfonso X «El Sabio» Nº 136 · Orden de Athelstan" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-11-27">27 de noviembre de 2026</time></div>
+            <p class="bol-taller">Corte de Alfonso X «El Sabio» Nº&nbsp;136 · Orden de Athelstan</p>
+            <h3 class="bol-tit">Elecciones e Instalación del Venerable Maestro</h3>
+            <p class="bol-texto">Bajo los auspicios de la Orden de Athelstan, la Corte de Alfonso X «El Sabio» Nº&nbsp;136 reunió a sus miembros en el Templo de Murcia. Se eligió al Tesorero, al Guardia y al Venerable Maestro, y a continuación se instaló al Venerable Maestro electo, con la investidura de los oficiales y la recepción de proposiciones. Los trabajos concluyeron con el Ágape.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="moria-nov26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-moria.png" alt="Logo de la R.·. L.·. S.·. Moriá Nº 143" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-11-27">27 de noviembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Moriá Nº 143</p>
+            <h3 class="bol-tit">Un minuto de silencio por las víctimas de Urda en la Tenida Ordinaria Nº 268</h3>
+            <p class="bol-texto">Abiertos los trabajos en grado de Aprendiz, bajo el Rito Escocés Antiguo y Aceptado, la Logia guardó un minuto de silencio por las víctimas del accidente ferroviario de Urda. Se leyó el informe de Secretaría del curso 2025-2026 y los Aprendices presentaron sus planchas de impresiones. Cerró la noche el Ágape Fraternal.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="luz-murcia-nov26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-luz-murcia.png" alt="Logo de la R.·. L.·. S.·. Luz de Murcia Nº 91" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-11-24">24 de noviembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Luz de Murcia Nº 91</p>
+            <h3 class="bol-tit">Investidura de oficiales y paso de un hermano al grado de Compañero</h3>
+            <p class="bol-texto">Reunida en Las Claras, en Los Narejos, la Logia celebró su tenida de noviembre, la 181.ª de su historia. Invistió a los oficiales que no estuvieron presentes en la Tenida de Instalación, dirigió la alocución de instalación al Primer Vigilante y pasó a un hermano al grado de Compañero. Los trabajos se desarrollaron en inglés, bajo el Rito de Emulación.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="capitulo31-nov26" data-tipo="co">
+          <div class="bol-img"><img src="capitulo-sierra-espuna-31.png" alt="Emblema: Capítulo Sierra Espuña Nº 31 · Arco Real" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-11-21">21 de noviembre de 2026</time></div>
+            <p class="bol-taller">Capítulo Sierra Espuña Nº&nbsp;31 · Arco Real</p>
+            <h3 class="bol-tit">Exaltación y entrega de Diplomas</h3>
+            <p class="bol-texto">Reunido en el Oriente de Murcia, el Capítulo Sierra Espuña Nº&nbsp;31 celebró una Exaltación, invistió a los oficiales que habían quedado pendientes y entregó Diplomas. Se recibieron también las Proposiciones y se efectuó la colecta de beneficencia.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="marca-nov26" data-tipo="co">
+          <div class="bol-img"><img src="logo-marca.png" alt="Emblema: Logia de Marca Siete Coronas Nº 1957" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-11-20">20 de noviembre de 2026</time></div>
+            <p class="bol-taller">Logia de Marca Siete Coronas Nº&nbsp;1957</p>
+            <h3 class="bol-tit">Tenida de Instalación y Diplomas para tres hermanos</h3>
+            <p class="bol-texto">La Logia de Maestros Masones de la Marca Siete Coronas Nº&nbsp;1957 celebró en el Oriente de Murcia su Tenida de Instalación: se instaló al nuevo Venerable Maestro para el curso 2026-2027, se invistió a los oficiales y se eligió al Tesorero y al Guarda Exterior. La Gran Logia entregó además Diplomas a tres hermanos.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="nautas-nov26" data-tipo="co">
+          <div class="bol-img"><img src="logo-nautas.png" alt="Emblema: Logia de Nautas Siete Coronas Nº 1957" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-11-20">20 de noviembre de 2026</time></div>
+            <p class="bol-taller">Logia de Nautas Siete Coronas Nº&nbsp;1957</p>
+            <h3 class="bol-tit">Elección del Venerable Comandante, el Tesorero y el Guardián</h3>
+            <p class="bol-texto">En su Tenida de Elecciones, celebrada en el Oriente de Murcia, la Logia de Nautas del Arca Real Siete Coronas Nº&nbsp;1957 eligió al Venerable Comandante, al Tesorero y al Guardián. Se entregaron también Diplomas a dos hermanos.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="maestros-nov26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-maestros.png" alt="Logo de la Logia de Maestros Instalados de Murcia Nº 180" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-11-14">14 de noviembre de 2026</time></div>
+            <p class="bol-taller">Logia de Maestros Instalados de Murcia Nº 180</p>
+            <h3 class="bol-tit">Elección del Segundo Vigilante y del Tesorero</h3>
+            <p class="bol-texto">Reunida en Las Claras, en Los Alcázares, la Logia abrió sus trabajos en los grados segundo y tercero y constituyó una junta de Maestros Instalados. En la tenida se eligió al Segundo Vigilante y al Tesorero. Se trabajó en inglés y en español, bajo el Rito de Emulación.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="sierra-espuna-nov26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-sierra-espuna.png" alt="Logo de la R.·. L.·. S.·. Sierra Espuña Nº 136" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-11-10">10 de noviembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Sierra Espuña Nº 136</p>
+            <h3 class="bol-tit">Visita del Gran Maestro Provincial e investidura de oficiales</h3>
+            <p class="bol-texto">En Los Narejos, la Logia recibió al Gran Maestro Provincial en su tenida de noviembre. El Venerable Maestro, reelegido para un segundo año, fue declarado para el nuevo período e invistió a los oficiales del cuadro. Los trabajos se desarrollaron en inglés, bajo el Rito de Emulación.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="caballeros-nov26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-caballeros.png" alt="Logo de la R.·. L.·. S.·. Caballeros de Levante Nº 193" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-11-06">6 de noviembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Caballeros de Levante Nº 193</p>
+            <h3 class="bol-tit">Investidura de oficiales y lectura de dos piezas de arquitectura</h3>
+            <p class="bol-texto">En el Oriente de Murcia y bajo el Rito Francés Moderno, la Logia invistió a los oficiales que habían quedado pendientes de la Tenida de Instalación. Se leyeron dos piezas de arquitectura: una sobre los principios filosóficos de dignidad y libertad en el ritual del Rito Francés, y otra que revisaba conceptos masónicos a partir de la Guía de Buenas Prácticas. Los trabajos concluyeron con el banquete fraternal.</p>
+          </div>
+        </article>
+        </div>
+      </details>
+      <details class="bol-det" id="mes-2026-10">
+        <summary><span class="bol-det-n">Octubre 2026</span><span class="bol-det-c">7 crónicas de Logias · 3 crónicas de colaterales</span></summary>
+        <div class="bol-grid">
+        <article class="bol-card" id="luz-murcia-oct26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-luz-murcia.png" alt="Logo de la R.·. L.·. S.·. Luz de Murcia Nº 91" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-10-27">27 de octubre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Luz de Murcia Nº 91</p>
+            <h3 class="bol-tit">Tenida de Instalación en Los Alcázares</h3>
+            <p class="bol-texto">En su tenida reglamentaria de octubre, en el Oriente de Los Alcázares, la Logia instaló a su nuevo Venerable Maestro e invistió a los oficiales del cuadro para el nuevo período. Se trabajó bajo el Rito de Emulación y la noche terminó con el Ágape Fraternal.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="fraternidad-oct26b" data-tipo="lo">
+          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo de la R.·. L.·. S.·. Fraternidad Mediterránea Nº 94" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-10-23">23 de octubre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea Nº 94</p>
+            <h3 class="bol-tit">Tenida Nº 312 en el Oriente de Cartagena</h3>
+            <p class="bol-texto">La Logia celebró en Primer Grado su Tenida ordinaria Nº 312, en el Oriente de Cartagena y bajo el Rito de Emulación. Se invistió a los oficiales del cuadro para el presente período y se presentaron propuestas por el Bien General de la Orden. Tras los saludos fraternales y la circulación del tronco de la viuda, se cerraron los trabajos.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="floridablanca-oct26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo de la R.·. L.·. S.·. Conde de Floridablanca Nº 164" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-10-23">23 de octubre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca Nº 164</p>
+            <h3 class="bol-tit">Instrucción masónica e investidura de los últimos oficiales</h3>
+            <p class="bol-texto">Trabajos bajo el Rito de Emulación en el Oriente de Murcia, con la investidura de los oficiales que quedaban por designar, instrucción masónica en los distintos grados y la acogida de hermanos visitadores. Tras los saludos a la Gran Logia de España y a la Gran Logia Provincial de Murcia, circuló el tronco de la viuda.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="thader-oct26" data-tipo="co">
+          <div class="bol-img"><img src="orden-grados-aliados.png" alt="Emblema: Consejo Thader Nº 240 · Grados Masónicos Aliados" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-10-22">22 de octubre de 2026</time></div>
+            <p class="bol-taller">Consejo Thader Nº&nbsp;240 · Grados Masónicos Aliados</p>
+            <h3 class="bol-tit">Dos Admisiones e Instalación del Venerable Maestro</h3>
+            <p class="bol-texto">En su tenida de Instalación de octubre, en el Oriente de Murcia, el Consejo Thader Nº&nbsp;240 llevó a cabo dos ceremonias de Admisión: al grado de Caballero de Constantinopla y a la Orden de los Tejadores de Salomón. Después se instaló al nuevo Venerable Maestro para el curso 2026-2027, junto con el Tesorero y el Guarda Templo. Completaron la tenida el Informe del Tesorero, la recepción de Proposiciones y los asuntos del Consejo.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="arrixaca-oct26" data-tipo="co">
+          <div class="bol-img"><img src="orden-sacerdotes-templarios.png" alt="Emblema: Tabernáculo Virgen de la Arrixaca Nº 293 · KTP" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-10-20">20 de octubre de 2026</time></div>
+            <p class="bol-taller">Tabernáculo Virgen de la Arrixaca Nº&nbsp;293 · KTP</p>
+            <h3 class="bol-tit">Tenida en Mazarrón y ensayo de la Ceremonia del grado</h3>
+            <p class="bol-texto">El Tabernáculo Virgen de la Arrixaca Nº&nbsp;293 del Gran Colegio del Santo Arco Real de los Sacerdotes Caballeros Templarios se reunió en el Camposol Club de Golf de Mazarrón, sede provisional autorizada por dispensa. Se invistió a los oficiales que no pudieron asistir a la Instalación y se ensayó la Ceremonia del Sacerdote Caballero Templario con vistas a la candidatura prevista para abril. También se deliberó sobre un posible cambio del día de reunión para no coincidir con los Talleres y otros Cuerpos colaterales. Se recibieron las Proposiciones y se efectuó la colecta de Beneficencia.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="gihon-oct26" data-tipo="co">
+          <div class="bol-img"><img src="capitulo-arroyo-gihon-38.png" alt="Emblema: Capítulo Arroyo de Gihón Nº 38 · Arco Real" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-10-16">16 de octubre de 2026</time></div>
+            <p class="bol-taller">Capítulo Arroyo de Gihón Nº&nbsp;38 · Arco Real</p>
+            <h3 class="bol-tit">Exaltación e Investidura de los nuevos oficiales</h3>
+            <p class="bol-texto">El Capítulo Arroyo de Gihón Nº&nbsp;38 celebró en el Oriente de Murcia una Exaltación e invistió a sus nuevos oficiales para el curso 2026-2027. La reunión, convocada por el Gran Capítulo Provincial de Valencia, incluyó también la entrega de Diplomas, Proposiciones para el Arco Real y la circulación del Tronco de Beneficencia.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="moria-oct26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-moria.png" alt="Logo de la R.·. L.·. S.·. Moriá Nº 143" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-10-09">9 de octubre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Moriá Nº 143</p>
+            <h3 class="bol-tit">Se completa el cuadro de oficiales y se cierra el ejercicio 2025-2026</h3>
+            <p class="bol-texto">Tenida ordinaria Nº 267 en grado de Aprendiz, bajo el Rito Escocés Antiguo y Aceptado. Con la investidura del Primer Vigilante, el Guardatemplo y el Maestro de Banquetes quedó completo el cuadro de oficiales del curso 2026-2027. Se leyeron además los informes de Secretaría y Tesorería, que cerraron el ejercicio 2025-2026.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="murcia-york-oct26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-york-201.png" alt="Logo de la R.·. L.·. S.·. Murcia York Nº 201" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-10-03">3 de octubre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Murcia York Nº 201</p>
+            <h3 class="bol-tit">Consagración de la R.·. L.·. S.·. Murcia York Nº 201</h3>
+            <p class="bol-texto">La Respetable Logia Simbólica Murcia York Nº 201 fue consagrada el 3 de octubre de 2026 en el Oriente de Murcia. Presidió la ceremonia, como Oficial Consagrador, el M.·. R.·. H.·. Luis Alcaina Guzmán, Gran Maestro Provincial. Es el primer taller del Rito de York en el Oriente de Murcia y trabaja en español y en inglés. El acto se celebró en el Hotel Occidental Murcia Agalia; en él se instaló al primer Venerable Maestro y se invistió al cuadro de oficiales fundador.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="caballeros-oct26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-caballeros.png" alt="Logo de la R.·. L.·. S.·. Caballeros de Levante Nº 193" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-10-02">2 de octubre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Caballeros de Levante Nº 193</p>
+            <h3 class="bol-tit">Tenida de Instalación y nueva veneratura</h3>
+            <p class="bol-texto">Nueva veneratura en Caballeros de Levante: en su Tenida de Instalación, en el Oriente de Murcia y bajo el Rito Francés Moderno, se instaló al nuevo Venerable y se invistió a los oficiales del curso 2026-2027. La noche terminó con el banquete fraternal y sus brindis.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="fraternidad-oct26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo de la R.·. L.·. S.·. Fraternidad Mediterránea Nº 94" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-10-02">2 de octubre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea Nº 94</p>
+            <h3 class="bol-tit">Investidura de los oficiales del curso 2026-2027</h3>
+            <p class="bol-texto">Segunda tenida del curso en los Valles de Cartagena, bajo el Rito de Emulación, dedicada a la investidura de los oficiales para 2026-2027.</p>
+          </div>
+        </article>
+        </div>
+      </details>
+      <details class="bol-det" id="mes-2026-09">
+        <summary><span class="bol-det-n">Septiembre 2026</span><span class="bol-det-c">3 crónicas de Logias · 1 crónica de colaterales</span></summary>
+        <div class="bol-grid">
+        <article class="bol-card" id="floridablanca-sep26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo de la R.·. L.·. S.·. Conde de Floridablanca Nº 164" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-09-25">25 de septiembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca Nº 164</p>
+            <h3 class="bol-tit">Tenida de Instalación con hermanos de toda la Provincia</h3>
+            <p class="bol-texto">La Logia abrió el curso 2026-2027 con su Tenida de Instalación en el Oriente de Murcia, bajo el Rito de Emulación. Se instaló al nuevo Venerable Maestro y se invistió a los oficiales de la veneratura, con la asistencia de hermanos de las demás logias de la Provincia.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="monitor-sep26" data-tipo="co">
+          <div class="bol-img"><img src="logo-monitor.png" alt="Emblema: Cónclave GER ANAT 567 · Monitor Secreto" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-09-18">18 de septiembre de 2026</time></div>
+            <p class="bol-taller">Cónclave GER ANAT 567 · Monitor Secreto</p>
+            <h3 class="bol-tit">Dos Inducciones e Instalación del Supremo Rector</h3>
+            <p class="bol-texto">Dos nuevos hermanos fueron inducidos en la Orden del Monitor Secreto durante la reunión del Cónclave GER ANAT 567 en el Oriente de Murcia. Se celebraron también las elecciones para el curso 2026-2027, en las que fueron elegidos el nuevo Supremo Rector, el Tesorero y el Centinela. Cerró los trabajos la Ceremonia de Instalación y Comisionado del nuevo Supremo Rector, presidida por el M.·. R.·. H.·. Luis Alcaina Guzmán, con la designación e instalación del cuadro de oficiales.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="moria-sep26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-moria.png" alt="Logo de la R.·. L.·. S.·. Moriá Nº 143" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-09-11">11 de septiembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Moriá Nº 143</p>
+            <h3 class="bol-tit">Tenida de Instalación y Ágape con hermanos de otras logias</h3>
+            <p class="bol-texto">Comienzo de curso en Moriá con la Tenida de Instalación, en el Oriente de Murcia y bajo el Rito Escocés Antiguo y Aceptado: se instaló al nuevo Venerable Maestro y se invistió a los oficiales del curso 2026-2027. Al Ágape Fraternal acudieron numerosos hermanos visitantes de otras logias y ritos.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="fraternidad-sep26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo de la R.·. L.·. S.·. Fraternidad Mediterránea Nº 94" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-09-04">4 de septiembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea Nº 94</p>
+            <h3 class="bol-tit">Tenida de Instalación tras el receso estival</h3>
+            <p class="bol-texto">En los Valles de Cartagena, primera tenida tras el receso estival: la Tenida de Instalación, bajo el Rito de Emulación, en la que se instaló al nuevo Venerable Maestro y se invistió a los oficiales del curso 2026-2027.</p>
+          </div>
+        </article>
+        </div>
+      </details>
+      <p class="bol-curso">Curso 2025–2026</p>
+      <details class="bol-det" id="mes-2026-06">
+        <summary><span class="bol-det-n">Junio 2026</span><span class="bol-det-c">4 crónicas de Logias · 2 crónicas de colaterales</span></summary>
+        <div class="bol-grid">
+        <article class="bol-card" id="floridablanca-jun26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo de la R.·. L.·. S.·. Conde de Floridablanca Nº 164" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-06-26">26 de junio de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca Nº 164</p>
+            <h3 class="bol-tit">Elecciones e Iniciación antes del receso estival</h3>
+            <p class="bol-texto">Última tenida del curso 2025-2026, bajo el Rito de Emulación y en el Oriente de Murcia. Se eligió al Venerable Maestro, al Tesorero, al Guarda Exterior y al Conciliador para 2026-2027, y se inició a un nuevo hermano. Cerró los trabajos la circulación del tronco de la viuda.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="nautas-jun26" data-tipo="co">
+          <div class="bol-img"><img src="logo-nautas.png" alt="Emblema: Logia de Nautas Siete Coronas Nº 1957" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-06-19">19 de junio de 2026</time></div>
+            <p class="bol-taller">Logia de Nautas Siete Coronas Nº&nbsp;1957</p>
+            <h3 class="bol-tit">Instalación de oficiales y formación sobre el Cuadro del Grado</h3>
+            <p class="bol-texto">Instalación de oficiales y formación sobre el Cuadro del Grado: con ese doble orden del día, la Logia de Nautas del Arca Real Siete Coronas Nº&nbsp;1957 celebró su reunión ordinaria en el Oriente de Murcia. La sesión formativa, dedicada al simbolismo del Grado, se desarrolló conforme al rito propio de la Orden.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="marca-jun26" data-tipo="co">
+          <div class="bol-img"><img src="logo-marca.png" alt="Emblema: Logia de Marca Siete Coronas Nº 1957" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag co">Colaterales</span><time datetime="2026-06-19">19 de junio de 2026</time></div>
+            <p class="bol-taller">Logia de Marca Siete Coronas Nº&nbsp;1957</p>
+            <h3 class="bol-tit">Tenida de Elecciones y Diplomas para seis hermanos</h3>
+            <p class="bol-texto">Venerable Maestro, Tesorero y Guarda Exterior: esos fueron los cargos elegidos en la Tenida de Elecciones de la Logia de Maestros Masones de la Marca Siete Coronas Nº&nbsp;1957, celebrada en el Oriente de Murcia. Al final se entregaron los Diplomas a seis hermanos incorporados recientemente a la Orden.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="moria-jun26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-moria.png" alt="Logo de la R.·. L.·. S.·. Moriá Nº 143" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-06-12">12 de junio de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Moriá Nº 143</p>
+            <h3 class="bol-tit">Tenida de Elecciones y votación de nuevas propuestas</h3>
+            <p class="bol-texto">Tenida de Elecciones en grado de Aprendiz. Se eligió a los oficiales del curso 2026-2027, entre ellos el Venerable Maestro, el Tesorero y el Conciliador, y a los Censores de Cuentas del curso 2025-2026. Se votaron además reincorporaciones, segundas afiliaciones y nuevas propuestas de ingreso. El Ágape de fin de curso cerró la noche.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="caballeros-jun26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-caballeros.png" alt="Logo de la R.·. L.·. S.·. Caballeros de Levante Nº 193" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-06-05">5 de junio de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Caballeros de Levante Nº 193</p>
+            <h3 class="bol-tit">Elecciones y cierre del curso 2025-2026</h3>
+            <p class="bol-texto">Cierre de curso en el Oriente de Murcia, en Primer Grado del Rito Francés Moderno. La Logia eligió a su Venerable, Tesorero y Conciliador para 2026-2027; circuló el tronco de la viuda y los trabajos terminaron con el banquete fraternal.</p>
+          </div>
+        </article>
+        <article class="bol-card" id="fraternidad-jun26" data-tipo="lo">
+          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo de la R.·. L.·. S.·. Fraternidad Mediterránea Nº 94" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-06-05">5 de junio de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea Nº 94</p>
+            <h3 class="bol-tit">Tenida de Elecciones en los Valles de Cartagena</h3>
+            <p class="bol-texto">Bajo el Rito de Emulación, la Logia eligió a su Venerable Maestro, Guarda Templo, Tesorero y Conciliador para el curso 2026-2027 y designó a los Censores de Cuentas. La tenida terminó con el Ágape Fraternal.</p>
+          </div>
+        </article>
+        </div>
+      </details>
+    </section>
+
+    <aside class="bol-aviso">
+      <p class="bol-aviso-t">¿Su Logia ha celebrado tenida?</p>
+      <p>Envíe a la Secretaría Provincial (provgsecmurcia@gmail.com) la convocatoria y, si lo desea, una fotografía de la tenida antes del día 30 de cada mes. Por discreción, sin rostros reconocibles salvo que todos los que aparezcan lo consientan. Si no hay fotografía, la crónica se publica con el logo de la Logia.</p>
+    </aside>
+
+  </div>
+</main>
+  <footer>
+    <a href="https://www.gle.org" target="_blank" rel="noopener" class="footer-gle">
+      <span class="footer-gle-symbol">∴</span>
+      <span class="footer-gle-text">Gran Logia<br>de España</span>
+    </a>
+    <a href="index.html" class="footer-logo">
+      <img src="logo.png" alt="Gran Logia Provincial de Murcia" loading="lazy" decoding="async">
+      <div class="footer-logo-text">Gran Logia Provincial<br>de Murcia</div>
+    </a>
+  </footer>
+  <div class="legal-bar"><a href="aviso-legal.html">Aviso legal</a><span>·</span><a href="privacidad.html">Privacidad</a><span>·</span><a href="cookies.html">Cookies</a><span>·</span><span>© <span class="legal-year">2026</span> Gran Logia Provincial de Murcia</span></div>
+
+</div>
+ <script data-goatcounter="https://glpmurcia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+<script src="asistente.js" defer></script>
+<script>try{document.querySelectorAll(".legal-year").forEach(function(e){e.textContent=new Date().getFullYear();});}catch(e){}</script>
+<script>
+(function () {
+  var cards = document.querySelectorAll('.bol-card');
+  document.querySelectorAll('.bol-filtros button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      document.querySelectorAll('.bol-filtros button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-tipo') === f); });
+    });
+  });
+  function abrir() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var d = el.tagName === 'DETAILS' ? el : el.closest('details');
+    if (d && !d.open) { d.open = true; }
+    setTimeout(function () { el.scrollIntoView(); }, 0);
+  }
+  abrir();
+  window.addEventListener('hashchange', abrir);
+  var form = document.getElementById('bol-form'), msg = document.getElementById('bol-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.querySelector('[name=email]'), ok = form.querySelector('[name=consentimiento]');
+    if (!email.checkValidity() || !email.value || !ok.checked) { msg.textContent = form.getAttribute('data-val'); return; }
+    var boton = form.querySelector('button'); boton.disabled = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw r; form.reset(); msg.textContent = form.getAttribute('data-ok'); })
+      .catch(function () { msg.textContent = form.getAttribute('data-err'); })
+      .then(function () { boton.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
