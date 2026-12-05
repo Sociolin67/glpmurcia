@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icon-192x192.png">
 <meta name="description" content="Masonic Orders in the Provincial Grand Lodge of Murcia — Masonic bodies working under the auspices of the PGL of Murcia.">
 <title>Masonic Orders — PGL Murcia</title>
+<script>(function(){var h=location.hash.slice(1),a=["collaterals-corner"],k=[];if(a.indexOf(h)>-1){location.replace("boletin-en.html"+(k.indexOf(h)>-1?"#"+h:""));}})();</script>
 <link rel="stylesheet" href="fuentes.css">
 <style>
   /* ── VARIABLES ── */
@@ -497,6 +498,16 @@
   main :is(p, .faq-answer-inner, .constituciones-intro, .ritos-intro, .timeline-body, .visit-notice-text, .cta-text, .page-desc, .order-desc, .info-note-text) { max-width: 56ch; }
   main :is([class*="eyebrow"], [style*="text-align:center"] > p) { max-width: none; }
   main :is(.lodge-name, .cronica-title, .caract-title, .news-title, .order-name, .doc-title, .resource-title) { line-height: 1.15; }
+
+  /* ── Franja: crónicas en el Boletín mensual ── */
+  .bol-franja { max-width: 900px; margin: 0 auto 3rem; padding: 1.6rem 1.8rem; border: 1px solid rgba(201,168,76,0.4); border-top: 3px solid #C9A84C; background: rgba(201,168,76,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .bol-franja-tx { flex: 1 1 320px; }
+  .bol-franja-t { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: #876329; margin-bottom: 0.4rem; }
+  .bol-franja-x { font-size: 0.92rem; font-weight: 300; line-height: 1.7; color: #2E3D4F; }
+  .bol-franja-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.4rem; background: #0D1B2A; color: #F5F0E8; text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 2px solid #C9A84C; }
+  .bol-franja-a:hover { background: #1A2F45; }
+  .bol-franja-a:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 
 
@@ -526,6 +537,12 @@
   @media (max-width: 700px) {
     .lodge-btn { display: inline-flex; align-items: center; min-height: 44px; }
   }
+  @media (max-width: 768px) { .bol-franja { margin: 0 1.2rem 2.5rem; padding: 1.3rem 1.2rem; } }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
+  }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -552,6 +569,7 @@
   <ul class="nav-links">
       <li><a href="index-en.html">Home</a></li>
       <li><a href="noticias-en.html">News</a></li>
+      <li><a href="boletin-en.html">Newsletter</a></li>
       <li><a href="logias-en.html">Lodges</a></li>
       <li><a href="ordenes-en.html" class="active">Orders</a></li>
       <li><a href="masoneria-en.html">About Freemasonry</a></li>
@@ -570,6 +588,7 @@
   <div class="nav-mobile" id="navMobile">
     <a href="index-en.html">Home</a>
     <a href="noticias-en.html">News</a>
+    <a href="boletin-en.html">Newsletter</a>
     <a href="logias-en.html">Lodges</a>
     <a href="ordenes-en.html" class="active">Orders</a>
     <a href="masoneria-en.html">About Freemasonry</a>
@@ -591,7 +610,7 @@
   <p class="hero-sub">
     Under the auspices of the Provincial Grand Lodge of Murcia, various Masonic Orders work, each with their own rites, traditions and degrees. Below are the bodies currently active in our Province.
   </p>
-  <a href="#collaterals-corner" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">↓ Collateral Orders Corner</a>
+  <a href="boletin-en.html" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">Chronicles in the Newsletter →</a>
 </header>
 
 <!-- MAIN -->
@@ -962,128 +981,13 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════
-       COLLATERAL ORDERS CORNER
-  ════════════════════════════════════════════ -->
-  <div class="collaterals-section-title" id="collaterals-corner">
-    <p class="collaterals-eyebrow">Collateral Orders Corner</p>
-    <h2 class="collaterals-title">Recent Chronicles</h2>
-    <p class="collaterals-sub">
-      Recent activity of the collateral Lodges and Chapters working under the auspices of the Provincial Grand Lodge of Murcia.
-    </p>
-    <div class="collaterals-divider"></div>
-  </div>
-
-  <div class="collateral-grid">
-    <div class="collateral-card">
-      <img src="orden-athelstan.png" alt="Order of Athelstan" loading="lazy">
-      <div>
-        <span class="collateral-chip">Court of Alfonso X «El Sabio» No.&nbsp;136 — Order of Athelstan</span>
-        <p class="collateral-date">27 November 2026</p>
-        <p class="collateral-text">
-          Under the auspices of the Order of Athelstan, the Court of Alfonso X «El Sabio» No.&nbsp;136 gathered at the Temple of Murcia. The meeting elected its Treasurer, Guard and Worshipful Master, and then held the installation of the Master elect, together with the investiture of the officers and the reception of proposals. The meeting closed with the festive board.
-        </p>
-      </div>
+  <!-- COLLATERAL CHRONICLES: now in the Monthly Newsletter -->
+  <div class="bol-franja">
+    <div class="bol-franja-tx">
+      <p class="bol-franja-t">Collateral Orders Corner</p>
+      <p class="bol-franja-x">Chronicles of the collateral bodies are now published in the Monthly Newsletter, arranged by month together with those of the Lodges. You can also receive them by email.</p>
     </div>
-
-    <div class="collateral-card">
-      <img src="capitulo-sierra-espuna-31.png" alt="Chapter Sierra Espuña No. 31" loading="lazy">
-      <div>
-        <span class="collateral-chip">Chapter Sierra Espuña No.&nbsp;31 — Royal Arch</span>
-        <p class="collateral-date">21 November 2026</p>
-        <p class="collateral-text">
-          Meeting at the Orient of Murcia, Chapter Sierra Espuña No.&nbsp;31 held a convocation that included an Exaltation, the Investiture of the officers who had remained pending and the presentation of Certificates. Propositions were received as usual and the alms collection was taken.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-marca.png" alt="Siete Coronas Mark Master Masons" loading="lazy">
-      <div>
-        <span class="collateral-chip">Siete Coronas Mark Master Masons No.&nbsp;1957</span>
-        <p class="collateral-date">20 November 2026</p>
-        <p class="collateral-text">
-          The Mark Master Masons Lodge Siete Coronas No.&nbsp;1957 held its Installation meeting at the Orient of Murcia: the new Worshipful Master for 2026-2027 was installed, his officers were invested, and the Treasurer and the Tyler were elected. Grand Lodge Certificates were also presented to three brethren.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-nautas.png" alt="Siete Coronas Royal Ark Mariners" loading="lazy">
-      <div>
-        <span class="collateral-chip">Siete Coronas Royal Ark Mariners No.&nbsp;1957</span>
-        <p class="collateral-date">20 November 2026</p>
-        <p class="collateral-text">
-          At the Election meeting of the Royal Ark Mariners Lodge Siete Coronas No.&nbsp;1957, held at the Orient of Murcia, the Worshipful Commander, the Treasurer and the Guardian were elected. Certificates were also presented to two brethren.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="orden-grados-aliados.png" alt="Council Thader No. 240" loading="lazy">
-      <div>
-        <span class="collateral-chip">Council Thader No.&nbsp;240 — Allied Masonic Degrees</span>
-        <p class="collateral-date">22 October 2026</p>
-        <p class="collateral-text">
-          The October Installation meeting of Council Thader No.&nbsp;240 brought its members together at the Orient of Murcia for a programme of particular significance. The proceedings included two Admission Ceremonies — to the degree of Knight of Constantinople and to the Order of the Weavers of Solomon — followed by the formal Installation of the incoming Venerable Master for 2026-2027, together with the Treasurer and the Inner Guard. The Treasurer's Report, Propositions and general Council business completed the evening.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="orden-sacerdotes-templarios.png" alt="Tabernacle Virgen de la Arrixaca No. 293" loading="lazy">
-      <div>
-        <span class="collateral-chip">Tabernacle Virgen de la Arrixaca No.&nbsp;293 — KTP</span>
-        <p class="collateral-date">20 October 2026</p>
-        <p class="collateral-text">
-          Tabernacle Virgen de la Arrixaca No.&nbsp;293 of the Grand College of the Holy Royal Arch Knight Templar Priests met at Camposol Club de Golf, Mazarrón, under a temporary venue dispensation. The meeting included the Investiture of officers who were absent at Installation, a practice of the Knight Templar Priest Ceremony in preparation for a new candidate expected in April, and discussion of a change in the regular meeting day to avoid clashes with Craft and Allied bodies. Propositions and the Charity collection also formed part of the proceedings.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="capitulo-arroyo-gihon-38.png" alt="Chapter Arroyo de Gihón No. 38" loading="lazy">
-      <div>
-        <span class="collateral-chip">Chapter Arroyo de Gihón No.&nbsp;38 — Royal Arch</span>
-        <p class="collateral-date">16 October 2026</p>
-        <p class="collateral-text">
-          Two milestones defined the meeting of Chapter Arroyo de Gihón No.&nbsp;38 at the Orient of Murcia: the Exaltation to the degree and the Investiture of the new officers for 2026-2027. The working, convened by the Grand Provincial Chapter of Valencia, also included the presentation of Certificates, Propositions for the Royal Arch, and the circulation of the Alms Box.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-monitor.png" alt="Order of the Secret Monitor" loading="lazy">
-      <div>
-        <span class="collateral-chip">GER ANAT Conclave 567 — Secret Monitor</span>
-        <p class="collateral-date">18 September 2026</p>
-        <p class="collateral-text">
-          Two new brethren were Inducted into the Order of the Secret Monitor during the meeting of GER ANAT Conclave 567 at the Orient of Murcia. The proceedings also included elections for 2026-2027 — returning the new Supreme Ruler, Treasurer, and Sentinel — and concluded with the Installation and Commission Ceremony of the new Supreme Ruler, presided over by R.·. W.·. Bro.·. Luis Alcaina Guzmán, and the installation of the officer team for the coming year.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-nautas.png" alt="Siete Coronas Royal Ark Mariners" loading="lazy">
-      <div>
-        <span class="collateral-chip">Siete Coronas Royal Ark Mariners No.&nbsp;1957</span>
-        <p class="collateral-date">19 June 2026</p>
-        <p class="collateral-text">
-          Officer installations and instruction on the Tracing Board of the Degree: with that twofold agenda, the Royal Ark Mariners Lodge Siete Coronas No.&nbsp;1957 held its ordinary meeting at the Orient of Murcia. The instructional session, aimed at deepening the symbolism of the Degree, was conducted according to the Order's own ritual.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-marca.png" alt="Siete Coronas Mark Master Masons" loading="lazy">
-      <div>
-        <span class="collateral-chip">Siete Coronas Mark Master Masons No.&nbsp;1957</span>
-        <p class="collateral-date">19 June 2026</p>
-        <p class="collateral-text">
-          Worshipful Master, Treasurer, and Tyler: those were the offices filled at the Election Meeting of the Mark Master Masons Lodge Siete Coronas No.&nbsp;1957, held at the Orient of Murcia. The meeting closed on a particularly warm note, with the presentation of Diplomas to six brethren recently admitted into the Order.
-        </p>
-      </div>
-    </div>
+    <a href="boletin-en.html" class="bol-franja-a">Go to the Newsletter →</a>
   </div>
 
   <!-- NOTA INFORMATIVA -->

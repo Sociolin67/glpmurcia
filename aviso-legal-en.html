@@ -308,6 +308,11 @@
     .nav-cta { display: none; }
     .nav-right { display: none; }
   }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
+  }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -340,6 +345,7 @@
     <ul class="nav-links">
       <li><a href="index-en.html">Home</a></li>
       <li><a href="noticias-en.html">News</a></li>
+      <li><a href="boletin-en.html">Newsletter</a></li>
       <li><a href="logias-en.html">Lodges</a></li>
       <li><a href="ordenes-en.html">Orders</a></li>
       <li><a href="masoneria-en.html">About Freemasonry</a></li>
@@ -358,6 +364,7 @@
   <div class="nav-mobile" id="navMobile">
     <a href="index-en.html">Home</a>
     <a href="noticias-en.html">News</a>
+    <a href="boletin-en.html">Newsletter</a>
     <a href="logias-en.html">Lodges</a>
     <a href="ordenes-en.html">Orders</a>
     <a href="masoneria-en.html">About Freemasonry</a>

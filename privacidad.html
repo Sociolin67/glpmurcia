@@ -308,6 +308,11 @@
     .nav-cta { display: none; }
     .nav-right { display: none; }
   }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
+  }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -340,6 +345,7 @@
     <ul class="nav-links">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="boletin.html">Boletín</a></li>
       <li><a href="logias.html">Logias</a></li>
       <li><a href="ordenes.html">Órdenes</a></li>
       <li><a href="masoneria.html">Sobre la Masonería</a></li>
@@ -358,6 +364,7 @@
   <div class="nav-mobile" id="navMobile">
     <a href="index.html">Inicio</a>
     <a href="noticias.html">Noticias</a>
+    <a href="boletin.html">Boletín</a>
     <a href="logias.html">Logias</a>
     <a href="ordenes.html">Órdenes</a>
     <a href="masoneria.html">Sobre la Masonería</a>
@@ -387,13 +394,15 @@
     <p>Asociación cultural Gran Logia Provincial de Murcia · CIF G30933394 · C/ Luis Braille, 2, entresuelo, 30005 Murcia · Contacto: <a href="mailto:provgsecmurcia@gmail.com">provgsecmurcia@gmail.com</a>.</p>
     <h2>Qué datos tratamos y para qué</h2>
     <p>Únicamente los que usted nos facilita voluntariamente mediante el formulario de contacto (nombre, correo electrónico y mensaje), con la sola finalidad de responder a su consulta.</p><p><strong>Base jurídica:</strong> su consentimiento al enviar el formulario (art. 6.1.a RGPD).<br><strong>Conservación:</strong> el tiempo necesario para atender la consulta y, después, durante los plazos legalmente exigibles.<br><strong>Destinatarios:</strong> no se ceden datos a terceros salvo obligación legal.</p>
+    <h2 id="boletin">Boletín mensual</h2>
+    <p>Si se suscribe al Boletín mensual, tratamos únicamente su dirección de correo electrónico y el idioma en que desea recibirlo, con la sola finalidad de enviarle el boletín una vez al mes.</p><p><strong>Base jurídica:</strong> su consentimiento, que presta al marcar la casilla del formulario (art. 6.1.a RGPD).<br><strong>Conservación:</strong> hasta que se dé de baja. Cada boletín incluye un enlace para hacerlo; también puede pedirlo escribiendo a <a href="mailto:provgsecmurcia@gmail.com">provgsecmurcia@gmail.com</a>.<br><strong>Destinatarios:</strong> no se ceden datos a terceros salvo obligación legal.</p>
     <h2>Encargados del tratamiento</h2>
-    <p><strong>Formspree</strong> (Formspree, Inc., EE. UU.) recibe y reenvía los mensajes del formulario de contacto. <strong>GitHub Pages</strong> (GitHub, Inc., EE. UU.) aloja el sitio. Las tipografías se sirven desde el propio sitio, sin intervención de terceros. Las transferencias internacionales se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo.</p>
+    <p><strong>Formspree</strong> (Formspree, Inc., EE. UU.) recibe y reenvía los mensajes del formulario de contacto y las solicitudes de alta en el Boletín. <strong>Brevo</strong> (Francia; servidores en la Unión Europea) gestiona la lista de suscriptores y envía el Boletín mensual. <strong>GitHub Pages</strong> (GitHub, Inc., EE. UU.) aloja el sitio. Las tipografías se sirven desde el propio sitio, sin intervención de terceros. Las transferencias internacionales se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo.</p>
     <h2>Estadísticas de visitas</h2>
     <p>Utilizamos <strong>GoatCounter</strong>, un servicio de estadísticas que no usa cookies ni identifica a los visitantes; solo registra datos agregados (página vista, origen, tipo de navegador).</p>
     <h2>Sus derechos</h2>
     <p>Puede ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:provgsecmurcia@gmail.com">provgsecmurcia@gmail.com</a>. Si considera que sus derechos no han sido atendidos, puede reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
-    <p class="legal-updated">Última actualización: octubre de 2026</p>
+    <p class="legal-updated">Última actualización: diciembre de 2026</p>
   </div>
 
 </main>

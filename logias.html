@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192x192.png">
 <meta name="description" content="Logias de la Gran Logia Provincial de Murcia — Ocho Logias Regulares en la Región de Murcia.">
 <title>Logias | Gran Logia Provincial de Murcia</title>
+<script>(function(){var h=location.hash.slice(1),a=["vida-logias", "floridablanca-nov26", "moria-nov26", "luz-murcia-nov26", "maestros-nov26", "sierra-espuna-nov26", "caballeros-nov26", "luz-murcia-oct26", "fraternidad-oct26b", "floridablanca-oct26", "moria-oct26", "murcia-york-oct26", "caballeros-oct26", "fraternidad-oct26", "floridablanca-sep26", "moria-sep26", "fraternidad-sep26"],k=["floridablanca-nov26", "moria-nov26", "luz-murcia-nov26", "maestros-nov26", "sierra-espuna-nov26", "caballeros-nov26", "luz-murcia-oct26", "fraternidad-oct26b", "floridablanca-oct26", "moria-oct26", "murcia-york-oct26", "caballeros-oct26", "fraternidad-oct26", "floridablanca-sep26", "moria-sep26", "fraternidad-sep26"];if(a.indexOf(h)>-1){location.replace("boletin.html"+(k.indexOf(h)>-1?"#"+h:""));}})();</script>
 <link rel="stylesheet" href="fuentes.css">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -307,6 +308,16 @@
   main :is(p, .faq-answer-inner, .constituciones-intro, .ritos-intro, .timeline-body, .visit-notice-text, .cta-text, .page-desc, .order-desc, .info-note-text) { max-width: 56ch; }
   main :is([class*="eyebrow"], [style*="text-align:center"] > p) { max-width: none; }
   main :is(.lodge-name, .cronica-title, .caract-title, .news-title, .order-name, .doc-title, .resource-title) { line-height: 1.15; }
+
+  /* ── Franja: crónicas en el Boletín mensual ── */
+  .bol-franja { max-width: 900px; margin: 0 auto 3rem; padding: 1.6rem 1.8rem; border: 1px solid rgba(201,168,76,0.4); border-top: 3px solid #C9A84C; background: rgba(201,168,76,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .bol-franja-tx { flex: 1 1 320px; }
+  .bol-franja-t { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: #876329; margin-bottom: 0.4rem; }
+  .bol-franja-x { font-size: 0.92rem; font-weight: 300; line-height: 1.7; color: #2E3D4F; }
+  .bol-franja-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.4rem; background: #0D1B2A; color: #F5F0E8; text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 2px solid #C9A84C; }
+  .bol-franja-a:hover { background: #1A2F45; }
+  .bol-franja-a:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 
   @media (max-width: 768px) {
@@ -335,6 +346,12 @@
   /* Zonas táctiles de al menos 44 px en el móvil */
   @media (max-width: 768px) {
     .lodge-link { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  @media (max-width: 768px) { .bol-franja { margin: 0 1.2rem 2.5rem; padding: 1.3rem 1.2rem; } }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
   }
 </style>
 <!-- Open Graph -->
@@ -368,6 +385,7 @@
     <ul class="nav-links">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="boletin.html">Boletín</a></li>
       <li><a href="logias.html" class="active">Logias</a></li>
       <li><a href="ordenes.html">Órdenes</a></li>
       <li><a href="masoneria.html">Sobre la Masonería</a></li>
@@ -386,6 +404,7 @@
   <div class="nav-mobile" id="navMobile">
     <a href="index.html">Inicio</a>
     <a href="noticias.html">Noticias</a>
+    <a href="boletin.html">Boletín</a>
     <a href="logias.html" class="active">Logias</a>
     <a href="ordenes.html">Órdenes</a>
     <a href="masoneria.html">Sobre la Masonería</a>
@@ -409,7 +428,7 @@
     <p class="page-eyebrow">Gran Logia Provincial de Murcia</p>
     <h1 class="page-title">Logias de <em>la Provincia</em></h1>
     <p class="page-desc">La provincia de Murcia cuenta con ocho Logias Regulares, que trabajan en los Ritos de Emulación, Escocés, Francés y York, en lengua española e inglesa. Si desea visitar una logia, contacte en primera instancia con su Secretario.</p>
-    <a href="#vida-logias" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">↓ Vida de las Logias</a>
+    <a href="boletin.html" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">Crónicas en el Boletín →</a>
   </header>
 
   <!-- AVISO VISITAS -->
@@ -526,279 +545,13 @@
 
     </div>
   </section>
-  <div class="section" id="vida-logias" style="padding-top:0;">
-    <div class="section-header">
-      <span class="section-label">Vida de las Logias</span>
-      <span class="section-line"></span>
+  <!-- CRÓNICAS: ahora en el Boletín mensual -->
+  <div class="bol-franja">
+    <div class="bol-franja-tx">
+      <p class="bol-franja-t">Vida de las Logias</p>
+      <p class="bol-franja-x">Las crónicas de las tenidas se publican ahora en el Boletín mensual, ordenadas por meses y junto con las de los Cuerpos colaterales. También puede recibirlas en su correo.</p>
     </div>
-
-    <div class="cronica-grid">
-
-      <div class="cronica-card" id="floridablanca-nov26">
-        <img src="logo-floridablanca.png" alt="Logo RLS Conde de Floridablanca Nº 164" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">27 noviembre 2026</span>
-            <span class="cronica-chip">Conde de Floridablanca Nº 164</span>
-          </div>
-          <h3 class="cronica-title">La RLS Conde de Floridablanca Nº 164 celebra una Iniciación en el Oriente de Murcia</h3>
-          <p class="cronica-text">En el Oriente de Murcia y bajo el Rito de Emulación, la Logia celebró su tenida de noviembre con una Ceremonia de Iniciación como acto central. Recibió a los hermanos visitantes y presentó los saludos a los Grandes Oficiales de la Gran Logia de España y de la Gran Logia Provincial.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="moria-nov26">
-        <img src="logo-moria.png" alt="Logo RLS Moriá Nº 143" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">27 noviembre 2026</span>
-            <span class="cronica-chip">Moriá Nº 143</span>
-          </div>
-          <h3 class="cronica-title">La RLS Moriá Nº 143 recuerda a las víctimas de Urda en su Tenida Ordinaria Nº 268</h3>
-          <p class="cronica-text">En grado de Aprendiz y bajo el Rito Escocés Antiguo y Aceptado, la Logia guardó un minuto de silencio por las víctimas del accidente ferroviario de Urda. Se leyó el informe de Secretaría del curso 2025-2026 y los hermanos aprendices presentaron sus planchas de impresiones. La velada concluyó con el Ágape Fraternal.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="luz-murcia-nov26">
-        <img src="logo-luz-murcia.png" alt="Logo RLS Luz de Murcia Nº 91" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">24 noviembre 2026</span>
-            <span class="cronica-chip">Luz de Murcia Nº 91</span>
-          </div>
-          <h3 class="cronica-title">La RLS Luz de Murcia Nº 91 inviste a sus oficiales pendientes y eleva a un hermano al segundo grado</h3>
-          <p class="cronica-text">Reunida en Las Claras, en Los Narejos, la Logia celebró su tenida de noviembre, la 181.ª de su historia. En ella invistió a los oficiales que no estuvieron presentes en la Tenida de Instalación, dirigió la alocución de instalación al Primer Vigilante y pasó a un hermano al grado de Compañero. Los trabajos se desarrollaron en inglés, bajo el Ritual de Emulación.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="maestros-nov26">
-        <img src="logo-maestros.png" alt="Logo Logia de Maestros Instalados Nº 180" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">14 noviembre 2026</span>
-            <span class="cronica-chip">Maestros Instalados Nº 180</span>
-          </div>
-          <h3 class="cronica-title">La Logia de Maestros Instalados Nº 180 elige a su Segundo Vigilante y a su Tesorero</h3>
-          <p class="cronica-text">Reunida en Las Claras, en Los Alcázares, la Logia abrió sus trabajos en los grados segundo y tercero y constituyó una junta de Maestros Instalados. La tenida incluyó la elección del Segundo Vigilante y del Tesorero, y se desarrolló en inglés y español, bajo el Ritual de Emulación.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="sierra-espuna-nov26">
-        <img src="logo-sierra-espuna.png" alt="Logo RLS Sierra Espuña Nº 136" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">10 noviembre 2026</span>
-            <span class="cronica-chip">Sierra Espuña Nº 136</span>
-          </div>
-          <h3 class="cronica-title">La RLS Sierra Espuña Nº 136 inviste a sus oficiales en Los Narejos</h3>
-          <p class="cronica-text">En Los Narejos, la Logia recibió al Gran Maestro Provincial y celebró su tenida de noviembre, en la que el Venerable Maestro, reelegido para un segundo año, fue declarado para el nuevo período e invistió a los oficiales del cuadro. Los trabajos se desarrollaron en inglés, bajo el Ritual de Emulación.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="caballeros-nov26">
-        <img src="logo-caballeros.png" alt="Logo RLS Caballeros de Levante Nº 193" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">6 noviembre 2026</span>
-            <span class="cronica-chip">Caballeros de Levante Nº 193</span>
-          </div>
-          <h3 class="cronica-title">La RLS Caballeros de Levante Nº 193 completa su cuadro de oficiales en el Oriente de Murcia</h3>
-          <p class="cronica-text">En el Oriente de Murcia y bajo el Rito Francés, la Logia invistió a los oficiales que habían quedado pendientes de la Tenida de Instalación. La velada incluyó la lectura de dos piezas de arquitectura: una sobre los principios filosóficos de dignidad y libertad en el ritual del Rito Francés, y otra de revisión de conceptos masónicos a partir de la Guía de Buenas Prácticas. Los trabajos concluyeron con banquete fraternal.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="luz-murcia-oct26">
-        <img src="logo-luz-murcia.png" alt="Logo RLS Luz de Murcia Nº 91" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">27 octubre 2026</span>
-            <span class="cronica-chip">Luz de Murcia Nº 91</span>
-          </div>
-          <h3 class="cronica-title">La RLS Luz de Murcia Nº 91 celebra su Tenida de Instalación en Los Alcázares</h3>
-          <p class="cronica-text">En el Oriente de Los Alcázares, la Logia reunió a sus miembros para la tenida reglamentaria de octubre, que incluyó la instalación del nuevo Venerable Maestro y la investidura de los oficiales del cuadro para el nuevo período. Los trabajos se desarrollaron bajo el Rito de Emulación y concluyeron con el Ágape Fraternal.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="fraternidad-oct26b">
-        <img src="logo-fraternidad.png" alt="Logo RLS Fraternidad Mediterránea Nº 94" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">23 octubre 2026</span>
-            <span class="cronica-chip">Fraternidad Mediterránea Nº 94</span>
-          </div>
-          <h3 class="cronica-title">La RLS Fraternidad Mediterránea Nº 94 celebra su Tenida Nº 312 en el Oriente de Cartagena</h3>
-          <p class="cronica-text">En el Oriente de Cartagena y bajo el Rito de Emulación, la Logia celebró su Tenida ordinaria Nº 312 en Primer Grado. Se invistió a los oficiales del cuadro para el presente período y se presentaron propuestas por el Bien General de la Orden. Tras los saludos fraternales y la circulación del tronco de la viuda, se cerraron los trabajos.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="floridablanca-oct26">
-        <img src="logo-floridablanca.png" alt="Logo RLS Conde de Floridablanca Nº 164" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">23 octubre 2026</span>
-            <span class="cronica-chip">Conde de Floridablanca Nº 164</span>
-          </div>
-          <h3 class="cronica-title">La RLS Conde de Floridablanca Nº 164 celebra tenida en el Oriente de Murcia</h3>
-          <p class="cronica-text">Trabajos en Emulación en el Oriente de Murcia, con la investidura de los oficiales que quedaban por designar, instrucción masónica en los distintos grados y la acogida de hermanos visitadores. Tras los saludos a la Gran Logia de España y a la Gran Logia Provincial de Murcia, circuló el tronco de la viuda.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="moria-oct26">
-        <img src="logo-moria.png" alt="Logo RLS Moriá Nº 143" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">9 octubre 2026</span>
-            <span class="cronica-chip">Moriá Nº 143</span>
-          </div>
-          <h3 class="cronica-title">La RLS Moriá Nº 143 celebra su Tenida Ordinaria Nº 267 en grado de Aprendiz</h3>
-          <p class="cronica-text">Tenida ordinaria Nº 267 en grado de Aprendiz, bajo el Rito Escocés Antiguo y Aceptado. Con la investidura del Primer Vigilante, el Guardatemplo y el Maestro de Banquetes quedó completo el cuadro de oficiales del curso 2026-2027. Se leyeron además los informes de Secretaría y Tesorería, con los que se cerró el ejercicio 2025-2026.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="murcia-york-oct26">
-        <img src="logo-york-201.png" alt="Logo R.·. L.·. Murcia York Nº 201" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">3 octubre 2026</span>
-            <span class="cronica-chip">Murcia York Nº 201</span>
-          </div>
-          <h3 class="cronica-title">La R.·. L.·. Murcia York Nº 201 es solemnemente consagrada en el Oriente de Murcia</h3>
-          <p class="cronica-text">La Respetable Logia Murcia York Nº 201 fue solemnemente consagrada el 3 de octubre de 2026 en el Oriente de Murcia, en un acto presidido por el R.·. H.·. Luis Alcaina Guzmán, Gran Maestro Provincial, en su condición de Oficial Consagrador. La ceremonia, celebrada en el Hotel Occidental Murcia Agalia bajo el Rito de York, marcó el nacimiento del primer taller de este Rito en el Oriente de Murcia, trabajando en lengua española e inglesa. Durante los trabajos se procedió a la instalación del primer Venerable Maestro y a la investidura del cuadro de oficiales fundador.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="caballeros-oct26">
-        <img src="logo-caballeros.png" alt="Logo RLS Caballeros de Levante Nº 193" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">2 octubre 2026</span>
-            <span class="cronica-chip">Caballeros de Levante Nº 193</span>
-          </div>
-          <h3 class="cronica-title">La RLS Caballeros de Levante Nº 193 inaugura el curso 2026-2027 con su Tenida de Instalación</h3>
-          <p class="cronica-text">Nueva veneratura en Caballeros de Levante: en su Tenida de Instalación, en el Oriente de Murcia y bajo el Rito Francés Moderno, se instaló al nuevo Venerable y se invistió a los oficiales del curso 2026-2027. La noche terminó con el banquete fraternal y sus brindis.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="fraternidad-oct26">
-        <img src="logo-fraternidad.png" alt="Logo RLS Fraternidad Mediterránea Nº 94" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">2 octubre 2026</span>
-            <span class="cronica-chip">Fraternidad Mediterránea Nº 94</span>
-          </div>
-          <h3 class="cronica-title">La RLS Fraternidad Mediterránea Nº 94 celebra su segunda tenida del curso 2026-2027</h3>
-          <p class="cronica-text">Segunda tenida del curso en los Valles de Cartagena, bajo el Rito de Emulación, con la investidura de los oficiales para 2026-2027. El taller recuperó así el ritmo ordinario de sus trabajos.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="floridablanca-sep26">
-        <img src="logo-floridablanca.png" alt="Logo RLS Conde de Floridablanca Nº 164" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">25 septiembre 2026</span>
-            <span class="cronica-chip">Conde de Floridablanca Nº 164</span>
-          </div>
-          <h3 class="cronica-title">La RLS Conde de Floridablanca Nº 164 inaugura el curso 2026-2027 con su Tenida de Instalación</h3>
-          <p class="cronica-text">La Logia abrió el curso 2026-2027 con su Tenida de Instalación en el Oriente de Murcia, bajo el Rito de Emulación. Se instaló al nuevo Venerable Maestro y se invistió a los oficiales de la veneratura, con la asistencia de hermanos de las demás logias de la Provincia.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="moria-sep26">
-        <img src="logo-moria.png" alt="Logo RLS Moriá Nº 143" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">11 septiembre 2026</span>
-            <span class="cronica-chip">Moriá Nº 143</span>
-          </div>
-          <h3 class="cronica-title">La RLS Moriá Nº 143 inaugura el curso 2026-2027 con su Tenida de Instalación</h3>
-          <p class="cronica-text">Comienzo de curso en Moriá con la Tenida de Instalación, en el Oriente de Murcia y bajo el Rito Escocés Antiguo y Aceptado: se instaló al nuevo Venerable Maestro y se invistió a los oficiales del curso 2026-2027. Al Ágape Fraternal acudieron numerosos hermanos visitantes de otras logias y ritos.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="fraternidad-sep26">
-        <img src="logo-fraternidad.png" alt="Logo RLS Fraternidad Mediterránea Nº 94" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">4 septiembre 2026</span>
-            <span class="cronica-chip">Fraternidad Mediterránea Nº 94</span>
-          </div>
-          <h3 class="cronica-title">La RLS Fraternidad Mediterránea Nº 94 inaugura el curso 2026-2027 con su Tenida de Instalación</h3>
-          <p class="cronica-text">En los Valles de Cartagena, primera tenida tras el receso estival: la Tenida de Instalación, bajo el Rito de Emulación, en la que se instaló al nuevo Venerable Maestro y se invistió a los oficiales del curso 2026-2027.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ARCHIVO: CURSO 2025-2026 -->
-    <div class="cronica-more" id="cronica-more-es">
-      <div class="section-header" style="margin-top:1rem;">
-        <span class="section-label">Curso 2025–2026</span>
-        <span class="section-line"></span>
-      </div>
-      <div class="cronica-grid">
-
-        <div class="cronica-card">
-          <img src="logo-floridablanca.png" alt="Logo RLS Conde de Floridablanca Nº 164" class="cronica-logo" loading="lazy" decoding="async">
-          <div class="cronica-content">
-            <div class="cronica-meta">
-              <span class="cronica-date">26 junio 2026</span>
-              <span class="cronica-chip">Conde de Floridablanca Nº 164</span>
-            </div>
-            <h3 class="cronica-title">La RLS Conde de Floridablanca Nº 164 celebra su última tenida antes del receso estival</h3>
-            <p class="cronica-text">Última tenida del curso 2025-2026, en Emulación y en el Oriente de Murcia. Se eligió al Venerable Maestro, al Tesorero, al Guarda Exterior y al Conciliador para 2026-2027, y la Logia vivió su momento más señalado con la iniciación de un nuevo hermano. Cerró los trabajos la circulación del tronco de la viuda.</p>
-          </div>
-        </div>
-
-        <div class="cronica-card">
-          <img src="logo-moria.png" alt="Logo RLS Moriá Nº 143" class="cronica-logo" loading="lazy" decoding="async">
-          <div class="cronica-content">
-            <div class="cronica-meta">
-              <span class="cronica-date">12 junio 2026</span>
-              <span class="cronica-chip">Moriá Nº 143</span>
-            </div>
-            <h3 class="cronica-title">La RLS Moriá Nº 143 celebra su Tenida de Elecciones</h3>
-            <p class="cronica-text">Tenida de Elecciones en grado de Aprendiz. Se eligió a los oficiales del curso 2026-2027, entre ellos el Venerable Maestro, el Tesorero y el Conciliador, y a los Censores de Cuentas del curso 2025-2026. Se votaron además reincorporaciones, segundas afiliaciones y nuevas propuestas de ingreso. El ágape de fin de curso puso el punto final.</p>
-          </div>
-        </div>
-
-        <div class="cronica-card">
-          <img src="logo-caballeros.png" alt="Logo RLS Caballeros de Levante Nº 193" class="cronica-logo" loading="lazy" decoding="async">
-          <div class="cronica-content">
-            <div class="cronica-meta">
-              <span class="cronica-date">5 junio 2026</span>
-              <span class="cronica-chip">Caballeros de Levante Nº 193</span>
-            </div>
-            <h3 class="cronica-title">La RLS Caballeros de Levante Nº 193 celebra su tenida de junio y cierra el curso 2025–2026</h3>
-            <p class="cronica-text">Cierre de curso en el Oriente de Murcia, en Primer Grado del Rito Francés Moderno. La Logia eligió a su Venerable, Tesorero y Conciliador para 2026-2027; circuló el tronco de la viuda y los trabajos terminaron con el banquete fraternal.</p>
-          </div>
-        </div>
-
-        <div class="cronica-card">
-          <img src="logo-fraternidad.png" alt="Logo RLS Fraternidad Mediterránea Nº 94" class="cronica-logo" loading="lazy" decoding="async">
-          <div class="cronica-content">
-            <div class="cronica-meta">
-              <span class="cronica-date">5 junio 2026</span>
-              <span class="cronica-chip">Fraternidad Mediterránea Nº 94</span>
-            </div>
-            <h3 class="cronica-title">La RLS Fraternidad Mediterránea Nº 94 celebra su tenida de junio</h3>
-            <p class="cronica-text">Tenida de Elecciones en los Valles de Cartagena, bajo el Rito de Emulación: la Logia eligió a su Venerable Maestro, Guarda Templo, Tesorero y Conciliador para el curso 2026-2027 y designó a los Censores de Cuentas. Terminó con el Ágape Fraternal.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <button class="cronica-btn" id="cronica-btn-es" onclick="
-      var more = document.getElementById('cronica-more-es');
-      var btn = document.getElementById('cronica-btn-es');
-      if (more.classList.contains('open')) {
-        more.classList.remove('open');
-        btn.textContent = 'Ver cursos anteriores ↓';
-      } else {
-        more.classList.add('open');
-        btn.textContent = 'Ocultar ↑';
-      }
-    ">Ver cursos anteriores ↓</button>
-
+    <a href="boletin.html" class="bol-franja-a">Ir al Boletín →</a>
   </div>
 
   <!-- RITOS MASÓNICOS -->

@@ -280,6 +280,11 @@
   @media (max-width: 768px) {
     .red-link { min-height: 44px; }
   }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
+  }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -312,6 +317,7 @@
     <ul class="nav-links">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="boletin.html">Boletín</a></li>
       <li><a href="logias.html">Logias</a></li>
       <li><a href="ordenes.html">Órdenes</a></li>
       <li><a href="masoneria.html">Sobre la Masonería</a></li>
@@ -330,6 +336,7 @@
   <div class="nav-mobile" id="navMobile">
     <a href="index.html">Inicio</a>
     <a href="noticias.html">Noticias</a>
+    <a href="boletin.html">Boletín</a>
     <a href="logias.html">Logias</a>
     <a href="ordenes.html">Órdenes</a>
     <a href="masoneria.html">Sobre la Masonería</a>

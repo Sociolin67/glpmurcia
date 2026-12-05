@@ -308,6 +308,11 @@
     .nav-cta { display: none; }
     .nav-right { display: none; }
   }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
+  }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -340,6 +345,7 @@
     <ul class="nav-links">
       <li><a href="index-en.html">Home</a></li>
       <li><a href="noticias-en.html">News</a></li>
+      <li><a href="boletin-en.html">Newsletter</a></li>
       <li><a href="logias-en.html">Lodges</a></li>
       <li><a href="ordenes-en.html">Orders</a></li>
       <li><a href="masoneria-en.html">About Freemasonry</a></li>
@@ -358,6 +364,7 @@
   <div class="nav-mobile" id="navMobile">
     <a href="index-en.html">Home</a>
     <a href="noticias-en.html">News</a>
+    <a href="boletin-en.html">Newsletter</a>
     <a href="logias-en.html">Lodges</a>
     <a href="ordenes-en.html">Orders</a>
     <a href="masoneria-en.html">About Freemasonry</a>
@@ -387,13 +394,15 @@
     <p>Asociación cultural Gran Logia Provincial de Murcia (Provincial Grand Lodge of Murcia) · CIF G30933394 · C/ Luis Braille, 2, entresuelo, 30005 Murcia, Spain · Contact: <a href="mailto:provgsecmurcia@gmail.com">provgsecmurcia@gmail.com</a>.</p>
     <h2>What data we process and why</h2>
     <p>Only the data you voluntarily provide through the contact form (name, email address and message), solely to reply to your enquiry.</p><p><strong>Legal basis:</strong> your consent when submitting the form (Art. 6.1.a GDPR).<br><strong>Retention:</strong> as long as needed to deal with your enquiry and, afterwards, for any legally required period.<br><strong>Recipients:</strong> data is not shared with third parties unless required by law.</p>
+    <h2 id="newsletter">Monthly Newsletter</h2>
+    <p>If you subscribe to the Monthly Newsletter, we process only your email address and your preferred language, for the sole purpose of sending you the newsletter once a month.</p><p><strong>Legal basis:</strong> your consent, given by ticking the box on the form (Art. 6.1.a GDPR).<br><strong>Retention:</strong> until you unsubscribe. Every newsletter includes a link to do so; you may also ask by writing to <a href="mailto:provgsecmurcia@gmail.com">provgsecmurcia@gmail.com</a>.<br><strong>Recipients:</strong> no data is disclosed to third parties unless required by law.</p>
     <h2>Processors</h2>
-    <p><strong>Formspree</strong> (Formspree, Inc., USA) receives and forwards contact-form messages. <strong>GitHub Pages</strong> (GitHub, Inc., USA) hosts the site. The typefaces are served from the site itself, with no third-party involvement. International transfers rely on the EU-US Data Privacy Framework or standard contractual clauses.</p>
+    <p><strong>Formspree</strong> (Formspree, Inc., USA) receives and forwards contact-form messages and subscription requests for the Newsletter. <strong>Brevo</strong> (France; servers in the European Union) manages the subscriber list and sends the Monthly Newsletter. <strong>GitHub Pages</strong> (GitHub, Inc., USA) hosts the site. The typefaces are served from the site itself, with no third-party involvement. International transfers rely on the EU-US Data Privacy Framework or standard contractual clauses.</p>
     <h2>Visitor statistics</h2>
     <p>We use <strong>GoatCounter</strong>, an analytics service that uses no cookies and does not identify visitors; it only records aggregate data (page viewed, referrer, browser type).</p>
     <h2>Your rights</h2>
     <p>You may exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to <a href="mailto:provgsecmurcia@gmail.com">provgsecmurcia@gmail.com</a>. You may also lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
-    <p class="legal-updated">Last updated: October 2026</p>
+    <p class="legal-updated">Last updated: December 2026</p>
   </div>
 
 </main>
