@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192x192.png">
 <meta name="description" content="Lodges of the Provincial Grand Lodge of Murcia — Eight Regular Lodges in the Region of Murcia.">
 <title>Lodges | Provincial Grand Lodge of Murcia</title>
+<script>(function(){var h=location.hash.slice(1),a=["lodge-life", "floridablanca-nov26", "moria-nov26", "luz-murcia-nov26", "maestros-nov26", "sierra-espuna-nov26", "caballeros-nov26", "luz-murcia-oct26", "fraternidad-oct26b", "floridablanca-oct26", "moria-oct26", "murcia-york-oct26", "caballeros-oct26", "fraternidad-oct26", "floridablanca-sep26", "moria-sep26", "fraternidad-sep26"],k=["floridablanca-nov26", "moria-nov26", "luz-murcia-nov26", "maestros-nov26", "sierra-espuna-nov26", "caballeros-nov26", "luz-murcia-oct26", "fraternidad-oct26b", "floridablanca-oct26", "moria-oct26", "murcia-york-oct26", "caballeros-oct26", "fraternidad-oct26", "floridablanca-sep26", "moria-sep26", "fraternidad-sep26"];if(a.indexOf(h)>-1){location.replace("boletin-en.html"+(k.indexOf(h)>-1?"#"+h:""));}})();</script>
 <link rel="stylesheet" href="fuentes.css">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -296,6 +297,16 @@
   main :is(p, .faq-answer-inner, .constituciones-intro, .ritos-intro, .timeline-body, .visit-notice-text, .cta-text, .page-desc, .order-desc, .info-note-text) { max-width: 56ch; }
   main :is([class*="eyebrow"], [style*="text-align:center"] > p) { max-width: none; }
   main :is(.lodge-name, .cronica-title, .caract-title, .news-title, .order-name, .doc-title, .resource-title) { line-height: 1.15; }
+
+  /* ── Franja: crónicas en el Boletín mensual ── */
+  .bol-franja { max-width: 900px; margin: 0 auto 3rem; padding: 1.6rem 1.8rem; border: 1px solid rgba(201,168,76,0.4); border-top: 3px solid #C9A84C; background: rgba(201,168,76,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .bol-franja-tx { flex: 1 1 320px; }
+  .bol-franja-t { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: #876329; margin-bottom: 0.4rem; }
+  .bol-franja-x { font-size: 0.92rem; font-weight: 300; line-height: 1.7; color: #2E3D4F; }
+  .bol-franja-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.4rem; background: #0D1B2A; color: #F5F0E8; text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 2px solid #C9A84C; }
+  .bol-franja-a:hover { background: #1A2F45; }
+  .bol-franja-a:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 
   @media (max-width: 768px) {
@@ -324,6 +335,12 @@
   /* Zonas táctiles de al menos 44 px en el móvil */
   @media (max-width: 768px) {
     .lodge-link { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  @media (max-width: 768px) { .bol-franja { margin: 0 1.2rem 2.5rem; padding: 1.3rem 1.2rem; } }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
   }
 </style>
 <!-- Open Graph -->
@@ -357,6 +374,7 @@
     <ul class="nav-links">
       <li><a href="index-en.html">Home</a></li>
       <li><a href="noticias-en.html">News</a></li>
+      <li><a href="boletin-en.html">Newsletter</a></li>
       <li><a href="logias-en.html" class="active">Lodges</a></li>
       <li><a href="ordenes-en.html">Orders</a></li>
       <li><a href="masoneria-en.html">About Freemasonry</a></li>
@@ -375,6 +393,7 @@
   <div class="nav-mobile" id="navMobile">
     <a href="index-en.html">Home</a>
     <a href="noticias-en.html">News</a>
+    <a href="boletin-en.html">Newsletter</a>
     <a href="logias-en.html" class="active">Lodges</a>
     <a href="ordenes-en.html">Orders</a>
     <a href="masoneria-en.html">About Freemasonry</a>
@@ -398,7 +417,7 @@
     <p class="page-eyebrow">Provincial Grand Lodge of Murcia</p>
     <h1 class="page-title">Lodges of <em>the Province</em></h1>
     <p class="page-desc">The Province of Murcia has eight Regular Lodges, working under the Emulation, Scottish, French and York Rites, in both Spanish and English. If you wish to visit a lodge, please contact its Secretary in the first instance.</p>
-    <a href="#lodge-life" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">↓ Lodge Life</a>
+    <a href="boletin-en.html" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">Chronicles in the Newsletter →</a>
   </header>
 
   <!-- AVISO VISITAS -->
@@ -518,280 +537,13 @@
 
 
 
-  <!-- LODGE LIFE -->
-  <div class="section" id="lodge-life" style="padding-top:0;">
-    <div class="section-header">
-      <span class="section-label">Lodge Life</span>
-      <span class="section-line"></span>
+  <!-- CHRONICLES: now in the Monthly Newsletter -->
+  <div class="bol-franja">
+    <div class="bol-franja-tx">
+      <p class="bol-franja-t">Lodge Life</p>
+      <p class="bol-franja-x">Meeting chronicles are now published in the Monthly Newsletter, arranged by month together with those of the collateral bodies. You can also receive them by email.</p>
     </div>
-
-    <div class="cronica-grid">
-
-      <div class="cronica-card" id="floridablanca-nov26">
-        <img src="logo-floridablanca.png" alt="Logo R.·. L.·. S.·. Conde de Floridablanca No. 164" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">27 November 2026</span>
-            <span class="cronica-chip">Conde de Floridablanca No. 164</span>
-          </div>
-          <h3 class="cronica-title">R.L.S. Conde de Floridablanca No. 164 holds an Initiation at the Orient of Murcia</h3>
-          <p class="cronica-text">At the Orient of Murcia and under the Emulation Ritual, the Lodge held its November meeting with an Initiation ceremony as its central act. It welcomed visiting brethren and conveyed greetings to the Grand Officers of the Grand Lodge of Spain and of the Provincial Grand Lodge.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="moria-nov26">
-        <img src="logo-moria.png" alt="Logo R.·. L.·. S.·. Moriá No. 143" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">27 November 2026</span>
-            <span class="cronica-chip">Moriá No. 143</span>
-          </div>
-          <h3 class="cronica-title">R.L.S. Moriá No. 143 remembers the victims of Urda at its Ordinary Meeting No. 268</h3>
-          <p class="cronica-text">Working in the Entered Apprentice degree under the Ancient and Accepted Scottish Rite, the Lodge observed a minute’s silence for the victims of the Urda railway accident. The Secretary’s report for the 2025-2026 year was read and the apprentice brethren presented their papers of impressions. The evening closed with the festive board.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="luz-murcia-nov26">
-        <img src="logo-luz-murcia.png" alt="Logo R.·. L.·. S.·. Luz de Murcia No. 91" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">24 November 2026</span>
-            <span class="cronica-chip">Luz de Murcia No. 91</span>
-          </div>
-          <h3 class="cronica-title">R.L.S. Luz de Murcia No. 91 invests its remaining officers and passes a brother to the second degree</h3>
-          <p class="cronica-text">Meeting at Las Claras, in Los Narejos, the Lodge held its November meeting, the 181st in its history. It invested the officers who had been absent from the Installation Meeting, delivered the installation address to the Senior Warden and passed a brother to the degree of Fellowcraft. The proceedings were conducted in English, under the Emulation Ritual.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="maestros-nov26">
-        <img src="logo-maestros.png" alt="Logo Murcia Installed Masters' Lodge No. 180" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">14 November 2026</span>
-            <span class="cronica-chip">Installed Masters No. 180</span>
-          </div>
-          <h3 class="cronica-title">Murcia Installed Masters' Lodge No. 180 elects its Junior Warden and Treasurer</h3>
-          <p class="cronica-text">Gathered at Las Claras, in Los Alcázares, the Lodge opened in the second and third degrees and convened a board of Installed Masters. The meeting included the election of the Junior Warden and the Treasurer, and was conducted in English and Spanish under the Emulation Ritual.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="sierra-espuna-nov26">
-        <img src="logo-sierra-espuna.png" alt="Logo R.·. L.·. S.·. Sierra Espuña No. 136" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">10 November 2026</span>
-            <span class="cronica-chip">Sierra Espuña No. 136</span>
-          </div>
-          <h3 class="cronica-title">R.L.S. Sierra Espuña No. 136 invests its officers at Los Narejos</h3>
-          <p class="cronica-text">At Los Narejos, the Lodge received the Provincial Grand Master and held its November meeting, at which the Worshipful Master, re-elected for a second year, was declared for the new term and invested the lodge officers. The proceedings were conducted in English under the Emulation Ritual.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="caballeros-nov26">
-        <img src="logo-caballeros.png" alt="Logo R.·. L.·. S.·. Caballeros de Levante No. 193" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">6 November 2026</span>
-            <span class="cronica-chip">Caballeros de Levante No. 193</span>
-          </div>
-          <h3 class="cronica-title">R.L.S. Caballeros de Levante No. 193 completes its officer board at the Orient of Murcia</h3>
-          <p class="cronica-text">At the Orient of Murcia and under the French Rite, the Lodge invested the officers who had remained pending from the Installation meeting. The evening included the reading of two papers: one on the philosophical principles of dignity and freedom in the French Rite ritual, and another reviewing Masonic concepts from the Good Practice Guide. The proceedings concluded with the festive board.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="luz-murcia-oct26">
-        <img src="logo-luz-murcia.png" alt="Logo R.·. L.·. S.·. Luz de Murcia No. 91" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">27 October 2026</span>
-            <span class="cronica-chip">Luz de Murcia No. 91</span>
-          </div>
-          <h3 class="cronica-title">R.L.S. Luz de Murcia No. 91 holds its Installation Meeting in Los Alcázares</h3>
-          <p class="cronica-text">At the Orient of Los Alcázares, the Lodge gathered for its regular October meeting, which included the installation of the new Worshipful Master and the investiture of the lodge officers for the new term. The proceedings were conducted under the Emulation Ritual and concluded with the festive board.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="fraternidad-oct26b">
-        <img src="logo-fraternidad.png" alt="Logo R.·. L.·. S.·. Fraternidad Mediterránea No. 94" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">23 October 2026</span>
-            <span class="cronica-chip">Fraternidad Mediterránea No. 94</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. S.·. Fraternidad Mediterránea No. 94 holds Meeting No. 312 at the Orient of Cartagena</h3>
-          <p class="cronica-text">At the Orient of Cartagena and under the Emulation Ritual, the Lodge held its regular Meeting No. 312 in the First Degree. The officers for the current term were invested and proposals were brought forward for the general good of the Order. After fraternal greetings and the circulation of the widow's mite, the Lodge was closed.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="floridablanca-oct26">
-        <img src="logo-floridablanca.png" alt="Logo R.·. L.·. S.·. Conde de Floridablanca No. 164" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">23 October 2026</span>
-            <span class="cronica-chip">Conde de Floridablanca No. 164</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. S.·. Conde de Floridablanca No. 164 holds a meeting at the Orient of Murcia</h3>
-          <p class="cronica-text">Emulation working at the Orient of Murcia, with the investiture of the officers still to be appointed, Masonic instruction in the several degrees and a welcome to visiting brethren. After greetings to the Grand Lodge of Spain and the Provincial Grand Lodge of Murcia, the widow's mite was circulated.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="moria-oct26">
-        <img src="logo-moria.png" alt="Logo R.·. L.·. S.·. Moriá No. 143" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">9 October 2026</span>
-            <span class="cronica-chip">Moriá No. 143</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. S.·. Moriá No. 143 holds its Ordinary Meeting No. 267 at the First Degree</h3>
-          <p class="cronica-text">Ordinary Meeting No. 267 in the First Degree, under the Ancient and Accepted Scottish Rite. With the investiture of the Senior Warden, the Tyler and the Master of Banquets, the officer team for 2026-2027 was completed. The Secretary's and Treasurer's reports were also read, formally closing the 2025-2026 year.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="murcia-york-oct26">
-        <img src="logo-york-201.png" alt="Logo R.·. L.·. Murcia York No. 201" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">3 October 2026</span>
-            <span class="cronica-chip">Murcia York No. 201</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. Murcia York No. 201 is solemnly consecrated at the Orient of Murcia</h3>
-          <p class="cronica-text">Murcia York Lodge No. 201 was solemnly consecrated on 3 October 2026 at the Orient of Murcia, in a ceremony presided over by R.·. W.·. Bro.·. Luis Alcaina Guzmán, Provincial Grand Master, acting as Consecrating Officer. The ceremony, held at the Occidental Murcia Agalia Hotel under the York Rite, marked the birth of the first Lodge of this Rite at the Orient of Murcia, working in both Spanish and English. During the proceedings, the first Worshipful Master was installed and the founding officer team was invested.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="caballeros-oct26">
-        <img src="logo-caballeros.png" alt="Logo R.·. L.·. S.·. Caballeros de Levante No. 193" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">2 October 2026</span>
-            <span class="cronica-chip">Caballeros de Levante No. 193</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. S.·. Caballeros de Levante No. 193 opens the 2026-2027 year with its Installation Meeting</h3>
-          <p class="cronica-text">A new year for Caballeros de Levante: at its Installation Meeting, held at the Orient of Murcia under the Modern French Rite, the new Venerable was installed and the officers for 2026-2027 were invested. The evening ended with the fraternal banquet and its toasts.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="fraternidad-oct26">
-        <img src="logo-fraternidad.png" alt="Logo R.·. L.·. S.·. Fraternidad Mediterránea No. 94" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">2 October 2026</span>
-            <span class="cronica-chip">Fraternidad Mediterránea No. 94</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. S.·. Fraternidad Mediterránea No. 94 holds its second meeting of the 2026-2027 year</h3>
-          <p class="cronica-text">Second meeting of the year in the Valleys of Cartagena, under the Emulation Ritual, with the investiture of the officers for 2026-2027. The Lodge thus returned to its regular pace of work.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="floridablanca-sep26">
-        <img src="logo-floridablanca.png" alt="Logo R.·. L.·. S.·. Conde de Floridablanca No. 164" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">25 September 2026</span>
-            <span class="cronica-chip">Conde de Floridablanca No. 164</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. S.·. Conde de Floridablanca No. 164 opens the 2026-2027 year with its Installation Meeting</h3>
-          <p class="cronica-text">The Lodge opened the 2026-2027 year with its Installation Meeting at the Orient of Murcia, under the Emulation Ritual. The new Worshipful Master was installed and the officers were invested, with brethren from the other lodges of the Province in attendance.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="moria-sep26">
-        <img src="logo-moria.png" alt="Logo R.·. L.·. S.·. Moriá No. 143" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">11 September 2026</span>
-            <span class="cronica-chip">Moriá No. 143</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. S.·. Moriá No. 143 opens the 2026-2027 year with its Installation Meeting</h3>
-          <p class="cronica-text">A new year began at Moriá with its Installation Meeting, at the Orient of Murcia under the Ancient and Accepted Scottish Rite: the new Worshipful Master was installed and the officers for 2026-2027 were invested. Many visiting brethren from other lodges and rites joined the fraternal agape.</p>
-        </div>
-      </div>
-
-      <div class="cronica-card" id="fraternidad-sep26">
-        <img src="logo-fraternidad.png" alt="Logo R.·. L.·. S.·. Fraternidad Mediterránea No. 94" class="cronica-logo" loading="lazy" decoding="async">
-        <div class="cronica-content">
-          <div class="cronica-meta">
-            <span class="cronica-date">4 September 2026</span>
-            <span class="cronica-chip">Fraternidad Mediterránea No. 94</span>
-          </div>
-          <h3 class="cronica-title">R.·. L.·. S.·. Fraternidad Mediterránea No. 94 opens the 2026-2027 year with its Installation Meeting</h3>
-          <p class="cronica-text">In the Valleys of Cartagena, the first meeting after the summer recess: the Installation Meeting, under the Emulation Ritual, at which the new Worshipful Master was installed and the officers for 2026-2027 were invested.</p>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ARCHIVE: 2025-2026 YEAR -->
-    <div class="cronica-more" id="cronica-more-en">
-      <div class="section-header" style="margin-top:1rem;">
-        <span class="section-label">2025–2026 Year</span>
-        <span class="section-line"></span>
-      </div>
-      <div class="cronica-grid">
-
-        <div class="cronica-card">
-          <img src="logo-floridablanca.png" alt="Logo R.·. L.·. S.·. Conde de Floridablanca No. 164" class="cronica-logo" loading="lazy" decoding="async">
-          <div class="cronica-content">
-            <div class="cronica-meta">
-              <span class="cronica-date">26 June 2026</span>
-              <span class="cronica-chip">Conde de Floridablanca No. 164</span>
-            </div>
-            <h3 class="cronica-title">R.·. L.·. S.·. Conde de Floridablanca No. 164 holds its last meeting before the summer recess</h3>
-            <p class="cronica-text">Last meeting of the 2025-2026 year, in Emulation at the Orient of Murcia. The Worshipful Master, Treasurer, Tyler and Conciliator were elected for 2026-2027, and the evening's high point was the initiation of a new brother. The works closed with the circulation of the widow's mite.</p>
-          </div>
-        </div>
-
-        <div class="cronica-card">
-          <img src="logo-moria.png" alt="Logo R.·. L.·. S.·. Moriá No. 143" class="cronica-logo" loading="lazy" decoding="async">
-          <div class="cronica-content">
-            <div class="cronica-meta">
-              <span class="cronica-date">12 June 2026</span>
-              <span class="cronica-chip">Moriá No. 143</span>
-            </div>
-            <h3 class="cronica-title">R.·. L.·. S.·. Moriá No. 143 holds its election meeting</h3>
-            <p class="cronica-text">Election meeting in the First Degree. The officers for 2026-2027 were elected, among them the Worshipful Master, the Treasurer and the Conciliator, together with the Auditors for 2025-2026. Rejoining members, dual memberships and new proposals were also balloted. The end-of-year agape brought the evening to a close.</p>
-          </div>
-        </div>
-
-        <div class="cronica-card">
-          <img src="logo-caballeros.png" alt="Logo R.·. L.·. S.·. Caballeros de Levante No. 193" class="cronica-logo" loading="lazy" decoding="async">
-          <div class="cronica-content">
-            <div class="cronica-meta">
-              <span class="cronica-date">5 June 2026</span>
-              <span class="cronica-chip">Caballeros de Levante No. 193</span>
-            </div>
-            <h3 class="cronica-title">R.·. L.·. S.·. Caballeros de Levante No. 193 holds its June meeting and closes the 2025–2026 year</h3>
-            <p class="cronica-text">End of the year at the Orient of Murcia, in the First Degree of the Modern French Rite. The Lodge elected its Venerable, Treasurer and Conciliator for 2026-2027; the widow's mite was circulated and the works ended with the fraternal banquet.</p>
-          </div>
-        </div>
-
-        <div class="cronica-card">
-          <img src="logo-fraternidad.png" alt="Logo R.·. L.·. S.·. Fraternidad Mediterránea No. 94" class="cronica-logo" loading="lazy" decoding="async">
-          <div class="cronica-content">
-            <div class="cronica-meta">
-              <span class="cronica-date">5 June 2026</span>
-              <span class="cronica-chip">Fraternidad Mediterránea No. 94</span>
-            </div>
-            <h3 class="cronica-title">R.·. L.·. S.·. Fraternidad Mediterránea No. 94 holds its June meeting</h3>
-            <p class="cronica-text">Election meeting in the Valleys of Cartagena, under the Emulation Ritual: the Lodge elected its Worshipful Master, Tyler, Treasurer and Conciliator for 2026-2027 and appointed the Auditors. It ended with the fraternal agape.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <button class="cronica-btn" id="cronica-btn-en" onclick="
-      var more = document.getElementById('cronica-more-en');
-      var btn = document.getElementById('cronica-btn-en');
-      if (more.classList.contains('open')) {
-        more.classList.remove('open');
-        btn.textContent = 'Previous years ↓';
-      } else {
-        more.classList.add('open');
-        btn.textContent = 'Hide ↑';
-      }
-    ">Previous years ↓</button>
-
+    <a href="boletin-en.html" class="bol-franja-a">Go to the Newsletter →</a>
   </div>
 
   <!-- MASONIC RITES -->

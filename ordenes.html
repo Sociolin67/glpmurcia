@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icon-192x192.png">
 <meta name="description" content="Órdenes Masónicas en la Gran Logia Provincial de Murcia — Cuerpos masónicos que trabajan bajo los auspicios de la GLP de Murcia.">
 <title>Órdenes Masónicas — GLP Murcia</title>
+<script>(function(){var h=location.hash.slice(1),a=["rincon-colaterales"],k=[];if(a.indexOf(h)>-1){location.replace("boletin.html"+(k.indexOf(h)>-1?"#"+h:""));}})();</script>
 <link rel="stylesheet" href="fuentes.css">
 <style>
   /* ── VARIABLES ── */
@@ -497,6 +498,16 @@
   main :is(p, .faq-answer-inner, .constituciones-intro, .ritos-intro, .timeline-body, .visit-notice-text, .cta-text, .page-desc, .order-desc, .info-note-text) { max-width: 56ch; }
   main :is([class*="eyebrow"], [style*="text-align:center"] > p) { max-width: none; }
   main :is(.lodge-name, .cronica-title, .caract-title, .news-title, .order-name, .doc-title, .resource-title) { line-height: 1.15; }
+
+  /* ── Franja: crónicas en el Boletín mensual ── */
+  .bol-franja { max-width: 900px; margin: 0 auto 3rem; padding: 1.6rem 1.8rem; border: 1px solid rgba(201,168,76,0.4); border-top: 3px solid #C9A84C; background: rgba(201,168,76,0.06); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  .bol-franja-tx { flex: 1 1 320px; }
+  .bol-franja-t { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: #876329; margin-bottom: 0.4rem; }
+  .bol-franja-x { font-size: 0.92rem; font-weight: 300; line-height: 1.7; color: #2E3D4F; }
+  .bol-franja-a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.4rem; background: #0D1B2A; color: #F5F0E8; text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 2px solid #C9A84C; }
+  .bol-franja-a:hover { background: #1A2F45; }
+  .bol-franja-a:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 
 
@@ -526,6 +537,12 @@
   @media (max-width: 700px) {
     .lodge-btn { display: inline-flex; align-items: center; min-height: 44px; }
   }
+  @media (max-width: 768px) { .bol-franja { margin: 0 1.2rem 2.5rem; padding: 1.3rem 1.2rem; } }
+  /* Menú con la entrada Boletín: más compacto entre 1200 y 1599 px para que quepa en una línea */
+  @media (min-width: 1200px) and (max-width: 1599px) {
+    .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
+    .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
+  }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -552,6 +569,7 @@
   <ul class="nav-links">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="noticias.html">Noticias</a></li>
+      <li><a href="boletin.html">Boletín</a></li>
       <li><a href="logias.html">Logias</a></li>
       <li><a href="ordenes.html" class="active">Órdenes</a></li>
       <li><a href="masoneria.html">Sobre la Masonería</a></li>
@@ -570,6 +588,7 @@
   <div class="nav-mobile" id="navMobile">
     <a href="index.html">Inicio</a>
     <a href="noticias.html">Noticias</a>
+    <a href="boletin.html">Boletín</a>
     <a href="logias.html">Logias</a>
     <a href="ordenes.html" class="active">Órdenes</a>
     <a href="masoneria.html">Sobre la Masonería</a>
@@ -591,7 +610,7 @@
   <p class="hero-sub">
     Bajo los auspicios de la Gran Logia Provincial de Murcia trabajan distintas Órdenes masónicas, cada una con sus propios ritos, tradiciones y grados. A continuación se relacionan los cuerpos que en la actualidad están activos en nuestra provincia.
   </p>
-  <a href="#rincon-colaterales" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">↓ Rincón de los colaterales</a>
+  <a href="boletin.html" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">Crónicas en el Boletín →</a>
 </header>
 
 <!-- MAIN -->
@@ -962,128 +981,13 @@
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════
-       RINCÓN DE LOS COLATERALES
-  ════════════════════════════════════════════ -->
-  <div class="collaterals-section-title" id="rincon-colaterales">
-    <p class="collaterals-eyebrow">Rincón de los colaterales</p>
-    <h2 class="collaterals-title">Crónicas recientes</h2>
-    <p class="collaterals-sub">
-      Vida reciente de las Logias y Capítulos colaterales que trabajan bajo los auspicios de la Gran Logia Provincial de Murcia.
-    </p>
-    <div class="collaterals-divider"></div>
-  </div>
-
-  <div class="collateral-grid">
-    <div class="collateral-card">
-      <img src="orden-athelstan.png" alt="Orden de Athelstan" loading="lazy">
-      <div>
-        <span class="collateral-chip">Corte de Alfonso X «El Sabio» Nº&nbsp;136 — Orden de Athelstan</span>
-        <p class="collateral-date">27 de noviembre de 2026</p>
-        <p class="collateral-text">
-          Bajo los auspicios de la Orden de Athelstan, la Corte de Alfonso X «El Sabio» Nº&nbsp;136 reunió a sus miembros en el Templo de Murcia. En la tenida se eligió al Tesorero, al Guardia y al Venerable Maestro; a continuación se celebró la Instalación del Venerable Maestro electo, con la investidura de los oficiales y la recepción de proposiciones. Los trabajos concluyeron con el Ágape.
-        </p>
-      </div>
+  <!-- CRÓNICAS DE LOS COLATERALES: ahora en el Boletín mensual -->
+  <div class="bol-franja">
+    <div class="bol-franja-tx">
+      <p class="bol-franja-t">Rincón de los colaterales</p>
+      <p class="bol-franja-x">Las crónicas de los Cuerpos colaterales se publican ahora en el Boletín mensual, ordenadas por meses y junto con las de las Logias. También puede recibirlas en su correo.</p>
     </div>
-
-    <div class="collateral-card">
-      <img src="capitulo-sierra-espuna-31.png" alt="Capítulo Sierra Espuña Nº 31" loading="lazy">
-      <div>
-        <span class="collateral-chip">Capítulo Sierra Espuña Nº&nbsp;31 — Arco Real</span>
-        <p class="collateral-date">21 de noviembre de 2026</p>
-        <p class="collateral-text">
-          Reunido en el Oriente de Murcia, el Capítulo Sierra Espuña Nº&nbsp;31 celebró tenida con una Exaltación, la Investidura de los oficiales que habían quedado pendientes y la entrega de Diplomas. Se recibieron también las habituales Proposiciones y se efectuó la colecta de beneficencia.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-marca.png" alt="Marca Siete Coronas" loading="lazy">
-      <div>
-        <span class="collateral-chip">Marca Siete Coronas Nº&nbsp;1957</span>
-        <p class="collateral-date">20 de noviembre de 2026</p>
-        <p class="collateral-text">
-          La Logia de Maestros Masones de la Marca Siete Coronas Nº&nbsp;1957 celebró en el Oriente de Murcia su Tenida de Instalación: se instaló al nuevo Venerable Maestro para el curso 2026-2027, se invistió a los oficiales y se eligió al Tesorero y al Guarda Exterior. La Gran Logia entregó además diplomas a tres hermanos.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-nautas.png" alt="Nautas Siete Coronas" loading="lazy">
-      <div>
-        <span class="collateral-chip">Nautas Siete Coronas Nº&nbsp;1957</span>
-        <p class="collateral-date">20 de noviembre de 2026</p>
-        <p class="collateral-text">
-          En la Tenida de Elecciones de la Logia de Nautas del Arca Real Siete Coronas Nº&nbsp;1957, celebrada en el Oriente de Murcia, quedaron elegidos el Venerable Comandante, el Tesorero y el Guardián. La reunión incluyó también la entrega de diplomas a dos hermanos.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="orden-grados-aliados.png" alt="Consejo Thader Nº 240" loading="lazy">
-      <div>
-        <span class="collateral-chip">Consejo Thader Nº&nbsp;240 — Grados Masónicos Aliados</span>
-        <p class="collateral-date">22 de octubre de 2026</p>
-        <p class="collateral-text">
-          La tenida de octubre del Consejo Thader Nº&nbsp;240, correspondiente al período de Instalación, reunió a sus miembros en el Oriente de Murcia con un orden del día de singular relieve. Los trabajos incluyeron dos ceremonias de Admisión —al grado de Caballero de Constantinopla y a la Orden de los Tejadores de Salomón— así como la solemne Instalación del nuevo Venerable Maestro para el curso 2026-2027, junto con el Tesorero y el Guarda Templo. Completaron la tenida el Informe del Tesorero, la recepción de Proposiciones y los asuntos del Consejo.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="orden-sacerdotes-templarios.png" alt="Tabernáculo Virgen de la Arrixaca Nº 293" loading="lazy">
-      <div>
-        <span class="collateral-chip">Tabernáculo Virgen de la Arrixaca Nº&nbsp;293 — KTP</span>
-        <p class="collateral-date">20 de octubre de 2026</p>
-        <p class="collateral-text">
-          El Tabernáculo Virgen de la Arrixaca Nº&nbsp;293 del Gran Colegio del Santo Arco Real de los Sacerdotes Caballeros Templarios celebró tenida en el Camposol Club de Golf de Mazarrón, sede provisional autorizada por dispensa. Los trabajos incluyeron la Investidura de los oficiales que no pudieron asistir a la Instalación, el ensayo de la Ceremonia del Sacerdote Caballero Templario de cara a la candidatura prevista para abril, y la deliberación sobre un posible cambio en el día de reunión para evitar coincidencias con los Talleres y otros Cuerpos colaterales. Se recibieron también las habituales Proposiciones y se efectuó la colecta de Beneficencia.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="capitulo-arroyo-gihon-38.png" alt="Capítulo Arroyo de Gihón Nº 38" loading="lazy">
-      <div>
-        <span class="collateral-chip">Capítulo Arroyo de Gihón Nº&nbsp;38 — Arco Real</span>
-        <p class="collateral-date">16 de octubre de 2026</p>
-        <p class="collateral-text">
-          Dos hitos marcaron la tenida del Capítulo Arroyo de Gihón Nº&nbsp;38 en el Oriente de Murcia: la Exaltación al grado y la Investidura de los nuevos oficiales para el curso 2026-2027. La reunión, convocada por el Gran Capítulo Provincial de Valencia, incluyó también la entrega de Diplomas, Proposiciones para el Arco Real y la Circulación del Tronco de Beneficencia.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-monitor.png" alt="Orden del Monitor Secreto" loading="lazy">
-      <div>
-        <span class="collateral-chip">Cónclave GER ANAT 567 — Monitor Secreto</span>
-        <p class="collateral-date">18 de septiembre de 2026</p>
-        <p class="collateral-text">
-          Dos nuevos hermanos fueron inducidos en la Orden del Monitor Secreto durante la reunión del Cónclave GER ANAT 567 en el Oriente de Murcia. Los trabajos incluyeron también las elecciones para el curso 2026-2027 —resultando elegidos el nuevo Supremo Rector, el Tesorero y el Centinela— y concluyeron con la Ceremonia de Instalación y Comisionado del nuevo Supremo Rector, presidida por el R.·. H.·. Luis Alcaina Guzmán, y la designación e instalación del cuadro de oficiales.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-nautas.png" alt="Nautas Siete Coronas" loading="lazy">
-      <div>
-        <span class="collateral-chip">Nautas Siete Coronas Nº&nbsp;1957</span>
-        <p class="collateral-date">19 de junio de 2026</p>
-        <p class="collateral-text">
-          Instalación de oficiales y formación sobre el Cuadro del Grado: con ese doble orden del día, la Logia de Nautas del Arca Real Siete Coronas Nº&nbsp;1957 celebró su reunión ordinaria en el Oriente de Murcia. La sesión formativa, orientada a profundizar en el simbolismo del Grado, se desarrolló conforme al rito propio de la Orden.
-        </p>
-      </div>
-    </div>
-
-    <div class="collateral-card">
-      <img src="logo-marca.png" alt="Marca Siete Coronas" loading="lazy">
-      <div>
-        <span class="collateral-chip">Marca Siete Coronas Nº&nbsp;1957</span>
-        <p class="collateral-date">19 de junio de 2026</p>
-        <p class="collateral-text">
-          Venerable Maestro, Tesorero y Guarda Exterior: esos fueron los cargos elegidos en la Tenida de Elecciones de la Logia de Maestros Masones de la Marca Siete Coronas Nº&nbsp;1957, celebrada en el Oriente de Murcia. La reunión concluyó con un acto especialmente emotivo: la entrega de Diplomas a seis hermanos recientemente incorporados a la Orden.
-        </p>
-      </div>
-    </div>
+    <a href="boletin.html" class="bol-franja-a">Ir al Boletín →</a>
   </div>
 
   <!-- NOTA INFORMATIVA -->
