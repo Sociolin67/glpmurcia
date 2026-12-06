@@ -365,6 +365,7 @@
   .bol-det-n { font-family: 'Cinzel', serif; font-size: 1.2rem; letter-spacing: 0.03em; flex: 1 1 200px; }
   .bol-det-c { font-size: 0.8rem; color: #4A4F57; }
   .bol-det > .bol-filtros { margin: 0.2rem 0 1.2rem; }
+  .bol-card[hidden] { display: none; } /* el display propio de la tarjeta anulaba el atributo hidden de los filtros */
   .bol-det > summary:focus-visible, .bol-filtros button:focus-visible, .bol-fila button:focus-visible, .bol-fila input:focus-visible, .bol-franja a:focus-visible { outline: 2px solid var(--oro, #C9A84C); outline-offset: 3px; }
   .bol-aviso { margin: 2rem 0 3rem; padding: 1.2rem 1.4rem; border: 1px solid rgba(201,168,76,0.35); background: rgba(201,168,76,0.06); }
   .bol-aviso-t { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro-texto); margin-bottom: 0.4rem; }
