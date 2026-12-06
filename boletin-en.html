@@ -858,6 +858,11 @@ if ('serviceWorker' in navigator) {
 <script>
 (function () {
   var cards = document.querySelectorAll('.bol-card');
+  /* Mes en curso sin crónicas: se ocultan los filtros y se deja abierto el último mes con contenido */
+  if (!document.querySelector('#mes-actual .bol-card')) {
+    var filtros = document.querySelector('#mes-actual .bol-filtros'); if (filtros) filtros.style.display = 'none';
+    var ultimo = document.querySelector('#hemeroteca details.bol-det'); if (ultimo) ultimo.open = true;
+  }
   document.querySelectorAll('.bol-filtros button').forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-f');
