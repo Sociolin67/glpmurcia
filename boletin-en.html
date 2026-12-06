@@ -353,6 +353,7 @@
   .bol-det[open] > summary::after { content: '−'; }
   .bol-det-n { font-family: 'Cinzel', serif; font-size: 1.2rem; letter-spacing: 0.03em; flex: 1 1 200px; }
   .bol-det-c { font-size: 0.8rem; color: #4A4F57; }
+  .bol-det > .bol-filtros { margin: 0.2rem 0 1.2rem; }
   .bol-det > summary:focus-visible, .bol-filtros button:focus-visible, .bol-fila button:focus-visible, .bol-fila input:focus-visible, .bol-franja a:focus-visible { outline: 2px solid var(--oro, #C9A84C); outline-offset: 3px; }
   .bol-aviso { margin: 2rem 0 3rem; padding: 1.2rem 1.4rem; border: 1px solid rgba(201,168,76,0.35); background: rgba(201,168,76,0.06); }
   .bol-aviso-t { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro-texto); margin-bottom: 0.4rem; }
@@ -859,11 +860,19 @@ if ('serviceWorker' in navigator) {
 <script>try{document.querySelectorAll(".legal-year").forEach(function(e){e.textContent=new Date().getFullYear();});}catch(e){}</script>
 <script>
 (function () {
-  var cards = document.querySelectorAll('.bol-card');
-  /* Mes en curso sin crónicas: se deja abierto el último mes con contenido (los filtros actúan sobre él) */
-  if (!document.querySelector('#mes-actual .bol-card')) {
-    var ultimo = document.querySelector('#hemeroteca details.bol-det'); if (ultimo) ultimo.open = true;
+  /* Los filtros actúan sobre el mes en curso. Si aún no tiene crónicas, pasan al último mes completado
+     (el primero de la hemeroteca), que queda abierto; los meses archivados no llevan filtros. */
+  var filtros = document.querySelector('.bol-filtros'), ambito = document.getElementById('mes-actual');
+  if (!ambito.querySelector('.bol-card')) {
+    var ultimo = document.querySelector('#hemeroteca details.bol-det');
+    if (ultimo && filtros) {
+      ultimo.open = true;
+      ultimo.querySelector('summary').insertAdjacentElement('afterend', filtros);
+      filtros.setAttribute('aria-label', 'Filter the chronicles of ' + ultimo.querySelector('.bol-det-n').textContent);
+      ambito = ultimo;
+    }
   }
+  var cards = ambito.querySelectorAll('.bol-card');
   document.querySelectorAll('.bol-filtros button').forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-f');
