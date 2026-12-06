@@ -496,12 +496,12 @@
         <h2 class="bol-sus-t" id="bol-sus-t">Receive the newsletter</h2>
         <p class="bol-sus-s">One email a month, around the 5th, summarising the previous month. No advertising.</p>
       </div>
-      <form class="bol-form" id="bol-form" data-ok="Thank you. We have received your subscription request; you will receive the next newsletter by email." data-err="The request could not be sent. Please try again later or write to provgsecmurcia@gmail.com." data-val="Please enter a valid email address and tick the consent box." action="https://formspree.io/f/mvzdladv" method="POST" novalidate>
-        <input type="hidden" name="_subject" value="Monthly Newsletter subscription (EN)">
-        <input type="hidden" name="idioma" value="en">
+      <form class="bol-form" id="bol-form" data-ok="Thank you. Your subscription has been registered and you will receive the next newsletter by email. If you receive a confirmation message, please open it to complete it." data-err="The request could not be sent. Please try again later or write to provgsecmurcia@gmail.com." data-val="Please enter a valid email address and tick the consent box." action="https://23e6fe64.sibforms.com/serve/MUIFAOOsYbZM2sP3ru0O_EiqZvihfrp82oWPSygqcnOqxgJqubyFGfzvcXdeXBoAB98XPROQvsFN6rxjwUDDzlBBFJVSbbHhswDn0KwHnElZl21B_XQjQMsdzZBDhciEoONPAL1rCDi_MV0WpIkQRpV1GIpEZuVz_FYU0tEHMwXQk1aLK_BrspMPBLBs6jeh4IhMngB1tn1vEZ14Pg==" method="POST" novalidate>
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="email_address_check" value="">
         <label class="bol-l" for="bol-email">Email address</label>
         <div class="bol-fila">
-          <input id="bol-email" type="email" name="email" required autocomplete="email" placeholder="name@example.com">
+          <input id="bol-email" type="email" name="EMAIL" required autocomplete="email" placeholder="name@example.com">
           <button type="submit">Subscribe</button>
         </div>
         <label class="bol-ok"><input type="checkbox" name="consentimiento" value="si" required><span>I have read the <a href="privacidad-en.html#newsletter">privacy policy</a> and agree to receive the Monthly Newsletter by email. You can unsubscribe at any time.</span></label>
@@ -878,12 +878,27 @@ if ('serviceWorker' in navigator) {
   var form = document.getElementById('bol-form'), msg = document.getElementById('bol-msg');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = form.querySelector('[name=email]'), ok = form.querySelector('[name=consentimiento]');
+    var email = form.querySelector('[name=EMAIL]'), ok = form.querySelector('[name=consentimiento]');
     if (!email.checkValidity() || !email.value || !ok.checked) { msg.textContent = form.getAttribute('data-val'); return; }
     var boton = form.querySelector('button'); boton.disabled = true;
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (r) { if (!r.ok) throw r; form.reset(); msg.textContent = form.getAttribute('data-ok'); })
-      .catch(function () { msg.textContent = form.getAttribute('data-err'); })
+    /* Alta en Brevo (lista «Boletín GLP Murcia»): solo se envían el correo, el idioma y el campo trampa antispam */
+    var datos = function () {
+      var fd = new FormData();
+      fd.append('EMAIL', email.value.trim());
+      fd.append('locale', form.querySelector('[name=locale]').value);
+      fd.append('email_address_check', form.querySelector('[name=email_address_check]').value);
+      return fd;
+    };
+    var bien = function () { form.reset(); msg.textContent = form.getAttribute('data-ok'); };
+    fetch(form.action + '?isAjax=1', { method: 'POST', body: datos() })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.success === false) throw new Error('rechazado'); bien(); })
+      .catch(function (err) {
+        if (err && err.message === 'rechazado') { msg.textContent = form.getAttribute('data-err'); return; }
+        /* Si el navegador no deja leer la respuesta, se envía igualmente sin leerla */
+        return fetch(form.action, { method: 'POST', body: datos(), mode: 'no-cors' })
+          .then(bien, function () { msg.textContent = form.getAttribute('data-err'); });
+      })
       .then(function () { boton.disabled = false; });
   });
 })();
