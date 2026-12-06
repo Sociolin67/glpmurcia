@@ -871,26 +871,31 @@ if ('serviceWorker' in navigator) {
 <script>try{document.querySelectorAll(".legal-year").forEach(function(e){e.textContent=new Date().getFullYear();});}catch(e){}</script>
 <script>
 (function () {
-  /* Los filtros actúan sobre el mes en curso. Si aún no tiene crónicas, pasan al último mes completado
-     (el primero de la hemeroteca), que queda abierto; los meses archivados no llevan filtros. */
-  var filtros = document.querySelector('.bol-filtros'), ambito = document.getElementById('mes-actual');
-  if (!ambito.querySelector('.bol-card')) {
-    var ultimo = document.querySelector('#hemeroteca details.bol-det');
-    if (ultimo && filtros) {
-      ultimo.open = true;
-      ultimo.querySelector('summary').insertAdjacentElement('afterend', filtros);
-      filtros.setAttribute('aria-label', 'Filtrar las crónicas de ' + ultimo.querySelector('.bol-det-n').textContent);
-      ambito = ultimo;
-    }
-  }
-  var cards = ambito.querySelectorAll('.bol-card');
-  document.querySelectorAll('.bol-filtros button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-f');
-      document.querySelectorAll('.bol-filtros button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-tipo') === f); });
+  /* Filtros por mes: el mes en curso tiene los suyos (si aún no tiene crónicas se ocultan y se abre
+     el último mes completado) y cada mes de la hemeroteca recibe una copia que solo filtra ese mes. */
+  function activar(grupo, ambito) {
+    var cards = ambito.querySelectorAll('.bol-card');
+    grupo.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        grupo.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-tipo') === f); });
+      });
     });
+  }
+  var actual = document.getElementById('mes-actual'), modelo = actual.querySelector('.bol-filtros');
+  document.querySelectorAll('#hemeroteca details.bol-det').forEach(function (d) {
+    var g = modelo.cloneNode(true);
+    g.setAttribute('aria-label', 'Filtrar las crónicas de ' + d.querySelector('.bol-det-n').textContent);
+    d.querySelector('summary').insertAdjacentElement('afterend', g);
+    activar(g, d);
   });
+  if (actual.querySelector('.bol-card')) {
+    activar(modelo, actual);
+  } else {
+    modelo.style.display = 'none';
+    var ultimo = document.querySelector('#hemeroteca details.bol-det'); if (ultimo) ultimo.open = true;
+  }
   function abrir() {
     var id = decodeURIComponent(location.hash.slice(1));
     var el = id && document.getElementById(id);
