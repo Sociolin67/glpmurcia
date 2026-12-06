@@ -494,7 +494,7 @@
     <section class="bol-sus" id="suscripcion" aria-labelledby="bol-sus-t">
       <div>
         <h2 class="bol-sus-t" id="bol-sus-t">Receive the newsletter</h2>
-        <p class="bol-sus-s">One email a month, around the 5th, summarising the previous month. No advertising.</p>
+        <p class="bol-sus-s">Every month, in your inbox, the chronicles of the Lodges and the collateral Bodies.</p>
       </div>
       <form class="bol-form" id="bol-form" data-ok="Thank you. Your subscription has been registered and you will receive the next newsletter by email. If you receive a confirmation message, please open it to complete it." data-err="The request could not be sent. Please try again later or write to provgsecmurcia@gmail.com." data-val="Please enter a valid email address and tick the consent box." action="https://23e6fe64.sibforms.com/serve/MUIFAOOsYbZM2sP3ru0O_EiqZvihfrp82oWPSygqcnOqxgJqubyFGfzvcXdeXBoAB98XPROQvsFN6rxjwUDDzlBBFJVSbbHhswDn0KwHnElZl21B_XQjQMsdzZBDhciEoONPAL1rCDi_MV0WpIkQRpV1GIpEZuVz_FYU0tEHMwXQk1aLK_BrspMPBLBs6jeh4IhMngB1tn1vEZ14Pg==" method="POST" novalidate>
         <input type="hidden" name="locale" value="en">
@@ -502,9 +502,11 @@
         <label class="bol-l" for="bol-email">Email address</label>
         <div class="bol-fila">
           <input id="bol-email" type="email" name="EMAIL" required autocomplete="email" placeholder="name@example.com">
-          <button type="submit">Subscribe</button>
         </div>
         <label class="bol-ok"><input type="checkbox" name="consentimiento" value="si" required><span>I have read the <a href="privacidad-en.html#newsletter">privacy policy</a> and agree to receive the Monthly Newsletter by email. You can unsubscribe at any time.</span></label>
+        <div class="bol-fila">
+          <button type="submit">Subscribe</button>
+        </div>
         <p class="bol-msg" id="bol-msg" aria-live="polite"></p>
       </form>
     </section>
@@ -858,9 +860,8 @@ if ('serviceWorker' in navigator) {
 <script>
 (function () {
   var cards = document.querySelectorAll('.bol-card');
-  /* Mes en curso sin crónicas: se ocultan los filtros y se deja abierto el último mes con contenido */
+  /* Mes en curso sin crónicas: se deja abierto el último mes con contenido (los filtros actúan sobre él) */
   if (!document.querySelector('#mes-actual .bol-card')) {
-    var filtros = document.querySelector('#mes-actual .bol-filtros'); if (filtros) filtros.style.display = 'none';
     var ultimo = document.querySelector('#hemeroteca details.bol-det'); if (ultimo) ultimo.open = true;
   }
   document.querySelectorAll('.bol-filtros button').forEach(function (b) {
