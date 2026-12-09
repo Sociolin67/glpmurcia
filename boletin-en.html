@@ -498,7 +498,7 @@
         <h2 class="bol-sus-t" id="bol-sus-t">Receive the newsletter</h2>
         <p class="bol-sus-s">Every month, in your inbox, the chronicles of the Lodges and the collateral Bodies.</p>
       </div>
-      <form class="bol-form" id="bol-form" data-ok="Thank you. Your subscription has been registered and you will receive the next newsletter by email. If you receive a confirmation message, please open it to complete it." data-err="The request could not be sent. Please try again later or write to provgsecmurcia@gmail.com." data-val="Please enter a valid email address and tick the consent box." action="https://23e6fe64.sibforms.com/serve/MUIFAOOsYbZM2sP3ru0O_EiqZvihfrp82oWPSygqcnOqxgJqubyFGfzvcXdeXBoAB98XPROQvsFN6rxjwUDDzlBBFJVSbbHhswDn0KwHnElZl21B_XQjQMsdzZBDhciEoONPAL1rCDi_MV0WpIkQRpV1GIpEZuVz_FYU0tEHMwXQk1aLK_BrspMPBLBs6jeh4IhMngB1tn1vEZ14Pg==" method="POST" novalidate>
+      <form class="bol-form" id="bol-form" data-ok="Thank you. We have sent you an email: please open it and confirm your subscription to start receiving the newsletter." data-err="The request could not be sent. Please try again later or write to provgsecmurcia@gmail.com." data-val="Please enter a valid email address and tick the consent box." action="https://23e6fe64.sibforms.com/serve/MUIFAAN9ZTNP1VmdxrTw9R-1-BV-CxrsWFl-z3n0na686C5z0ih2b3HumKXVNzU8zK98jvDL2vS5I1UV4YqacnMoEXOyEYxFwkB1j7VV_cYudqd7gXJOheAQDT8sEfgnCfV2ZV6nO4WdZW_qyT8oB06hkW5WC01RwXzaUghPTkyYOqaxD3nmghGEc5JPVGMytrpolR6LPSCyDl-j0A==" method="POST" novalidate>
         <input type="hidden" name="locale" value="en">
         <input type="hidden" name="email_address_check" value="">
         <label class="bol-l" for="bol-email">Email address</label>
@@ -902,7 +902,7 @@ if ('serviceWorker' in navigator) {
     var email = form.querySelector('[name=EMAIL]'), ok = form.querySelector('[name=consentimiento]');
     if (!email.checkValidity() || !email.value || !ok.checked) { msg.textContent = form.getAttribute('data-val'); return; }
     var boton = form.querySelector('button'); boton.disabled = true;
-    /* Alta en Brevo (lista «Boletín GLP Murcia»): solo se envían el correo, el idioma y el campo trampa antispam */
+    /* Alta en Brevo (lista «GLP Murcia Newsletter (EN)»): solo se envían el correo, el idioma y el campo trampa antispam */
     var datos = function () {
       var fd = new FormData();
       fd.append('EMAIL', email.value.trim());
