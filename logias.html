@@ -318,6 +318,13 @@
   .bol-franja-a:hover { background: #1A2F45; }
   .bol-franja-a:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
 
+  /* Días de tenida (9-12-2026): una línea con icono bajo cada logia o cuerpo */
+  .lodge-meet { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.82rem; color: #2E3D4F; line-height: 1.5; margin: -0.6rem 0 1.4rem; }
+  .lodge-meet svg { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 0.2rem; color: var(--oro-texto); }
+  .lodge-meet b { font-weight: 400; color: var(--oro-texto); }
+  .lodge-meet sup { font-size: 0.7em; line-height: 0; }
+  .lodge-meet-note { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.95rem; color: #4A5C6A; margin-top: 1.5rem; text-align: center; }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 
   @media (max-width: 768px) {
@@ -452,6 +459,7 @@
         <p class="lodge-num">Nº 91</p>
         <h2 class="lodge-name">Luz de Murcia</h2>
         <p class="lodge-ritual">Trabaja el <span>Ritual de Emulación en inglés</span></p>
+        <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Tenidas:</b> 4.º martes de enero a abril, octubre y noviembre</span></p>
         <div class="lodge-links">
           <a href="#" class="lodge-link disabled">Web</a>
           <a href="#" class="lodge-link disabled">Twitter</a>
@@ -464,6 +472,7 @@
         <p class="lodge-num">Nº 94</p>
         <h2 class="lodge-name">Fraternidad Mediterránea</h2>
         <p class="lodge-ritual">Trabaja el <span>Ritual de Emulación en español</span></p>
+        <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Tenidas:</b> 1.<sup>er</sup> viernes de cada mes</span></p>
         <div class="lodge-links">
           <a href="http://www.fm94.es/" target="_blank" rel="noopener" class="lodge-link">Web</a>
           <a href="#" class="lodge-link disabled">Twitter</a>
@@ -476,6 +485,7 @@
         <p class="lodge-num">Nº 136</p>
         <h2 class="lodge-name">Sierra Espuña</h2>
         <p class="lodge-ritual">Trabaja el <span>Ritual de Emulación en inglés</span></p>
+        <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Tenidas:</b> 2.º martes de noviembre, diciembre, febrero, marzo, abril y mayo</span></p>
         <div class="lodge-links">
           <a href="#" class="lodge-link disabled">Web</a>
           <a href="#" class="lodge-link disabled">Twitter</a>
@@ -488,6 +498,7 @@
         <p class="lodge-num">Nº 143</p>
         <h2 class="lodge-name">Moriá</h2>
         <p class="lodge-ritual">Trabaja el <span>Rito Escocés Antiguo y Aceptado en español</span></p>
+        <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Tenidas:</b> 2.º viernes de cada mes</span></p>
         <div class="lodge-links">
           <a href="https://logiamoria.org/" target="_blank" rel="noopener" class="lodge-link">Web</a>
           <a href="#" class="lodge-link disabled">Twitter</a>
@@ -500,6 +511,7 @@
         <p class="lodge-num">Nº 164</p>
         <h2 class="lodge-name">Conde de Floridablanca</h2>
         <p class="lodge-ritual">Trabaja el <span>Ritual de Emulación en español</span></p>
+        <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Tenidas:</b> 4.º viernes de cada mes</span></p>
         <div class="lodge-links">
           <a href="https://www.masoneriamurcia.es/" target="_blank" rel="noopener" class="lodge-link">Web</a>
           <a href="https://twitter.com/RFloridablanca" target="_blank" rel="noopener" class="lodge-link">Twitter</a>
@@ -512,6 +524,7 @@
         <p class="lodge-num">Nº 193</p>
         <h2 class="lodge-name">Caballeros de Levante</h2>
         <p class="lodge-ritual">Trabaja el <span>Rito Francés en español</span></p>
+        <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Tenidas:</b> 1.<sup>er</sup> viernes de cada mes</span></p>
         <div class="lodge-links">
           <a href="https://caballerosdelevante193.es/" target="_blank" rel="noopener" class="lodge-link">Web</a>
           <a href="#" class="lodge-link disabled">Twitter</a>
@@ -524,6 +537,7 @@
         <p class="lodge-num">Nº 180</p>
         <h2 class="lodge-name">Maestros Instalados de Murcia</h2>
         <p class="lodge-ritual">Trabaja el <span>Ritual de Emulación en inglés y español</span></p>
+        <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Tenidas:</b> Último sábado de enero, mayo y octubre</span></p>
         <div class="lodge-links">
           <a href="#" class="lodge-link disabled">Web</a>
           <a href="#" class="lodge-link disabled">Twitter</a>
@@ -536,6 +550,7 @@
         <p class="lodge-num">Nº 201</p>
         <h2 class="lodge-name">Murcia York</h2>
         <p class="lodge-ritual">Trabaja el <span>Rito de York en español e inglés</span></p>
+        <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Tenidas:</b> 2.º sábado de enero, marzo, junio y octubre</span></p>
         <div class="lodge-links">
           <a href="https://yorklodgemurcia.org/" target="_blank" rel="noopener" class="lodge-link">Web</a>
           <a href="#" class="lodge-link disabled">Twitter</a>
@@ -544,6 +559,7 @@
       </div>
 
     </div>
+    <p class="lodge-meet-note">Días habituales de tenida, salvo excepciones.</p>
   </section>
   <!-- CRÓNICAS: ahora en el Boletín mensual -->
   <div class="bol-franja">
