@@ -508,6 +508,31 @@
   .bol-franja-a:hover { background: #1A2F45; }
   .bol-franja-a:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
 
+  /* Días de reunión (9-12-2026): misma línea que en logias.html */
+  .lodge-meet { display: flex; align-items: flex-start; gap: 0.45rem; font-size: 0.78rem; color: var(--gris); line-height: 1.5; margin-top: 0.3rem; }
+  .lodge-meet svg { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 0.18rem; color: var(--oro-texto); }
+  .lodge-meet b { font-weight: 400; color: var(--oro-texto); }
+  .lodge-meet sup { font-size: 0.7em; line-height: 0; }
+
+  /* Calendario de tenidas (9-12-2026): tabla genérica generada con generar_calendario.py */
+  .cal-tenidas { margin-top: 3rem; border: 1px solid rgba(201,168,76,0.3); background: #FFFFFF; padding: 1.8rem 1.8rem 1.2rem; }
+  .cal-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1rem; margin-bottom: 1.2rem; }
+  .cal-title { font-family: 'Cinzel', serif; font-size: 1.05rem; color: #1C2B3A; letter-spacing: 0.04em; }
+  .cal-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; color: #876329; }
+  .cal-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cal-scroll:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
+  .cal-tenidas table { width: 100%; min-width: 640px; border-collapse: collapse; font-family: 'Lato', sans-serif; font-size: 0.8rem; color: #1C2B3A; }
+  .cal-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cal-tenidas thead th { font-family: 'Cinzel', serif; font-weight: 400; font-size: 0.68rem; letter-spacing: 0.12em; color: #876329; padding: 0.35rem 0.2rem; text-align: center; border-bottom: 1px solid rgba(201,168,76,0.3); }
+  .cal-tenidas thead th:first-child { text-align: left; }
+  .cal-tenidas tbody th { text-align: left; font-weight: 400; padding: 0.5rem 0.8rem 0.5rem 0; min-width: 190px; position: sticky; left: 0; background: #FFFFFF; z-index: 1; line-height: 1.3; }
+  .cal-rule { display: block; font-size: 0.7rem; color: #4A5C6A; font-style: italic; }
+  .cal-rule sup { font-size: 0.7em; line-height: 0; }
+  .cal-tenidas tbody tr + tr > * { border-top: 1px solid rgba(201,168,76,0.12); }
+  .cal-tenidas tbody td { text-align: center; padding: 0.55rem 0.15rem; }
+  .cal-d { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #C9A84C; border: 1px solid #876329; vertical-align: middle; }
+  .cal-nota { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.95rem; color: #4A5C6A; margin-top: 0.9rem; }
+
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 
 
@@ -543,6 +568,7 @@
     .nav-links { gap: 1.05rem; margin-right: 1.2rem; }
     .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
   }
+  @media (max-width: 700px) { .cal-tenidas { padding: 1.3rem 1rem 1rem; } .cal-tenidas table { min-width: 480px; } .cal-tenidas tbody th { min-width: 128px; font-size: 0.74rem; padding-right: 0.5rem; } .cal-tenidas thead th { letter-spacing: 0.04em; } }
 </style>
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -608,7 +634,7 @@
   <h1 class="hero-title">Masonic Orders</h1>
   <div class="hero-divider"></div>
   <p class="hero-sub">
-    Under the auspices of the Provincial Grand Lodge of Murcia, various Masonic Orders work, each with their own rites, traditions and degrees. Below are the bodies currently active in our Province.
+    Under the auspices of the Provincial Grand Lodge of Murcia, various Masonic Orders work, each with their own rites, traditions and degrees. Below are the bodies currently active in our Province, with their usual meeting days, subject to exceptions.
   </p>
   <a href="boletin-en.html" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">Chronicles in the Newsletter →</a>
 </header>
@@ -647,6 +673,7 @@
         <div class="lodge-info">
           <p class="lodge-title">Marca Siete Coronas N.º&nbsp;1957</p>
           <p class="lodge-detail">District of Mark Master Masons of Spain</p>
+          <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Meetings:</b> 3rd Friday of March, June and November</span></p>
         </div>
         <div class="lodge-actions">
           <a href="https://markmastermason.es/services/masones-marca/" target="_blank" rel="noopener" class="lodge-btn">Website</a>
@@ -687,6 +714,7 @@
         <div class="lodge-info">
           <p class="lodge-title">Nautas Siete Coronas N.º&nbsp;1957</p>
           <p class="lodge-detail">District of Mark Master Masons of Spain</p>
+          <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Meetings:</b> 3rd Friday of March, June and November</span></p>
         </div>
         <div class="lodge-actions">
           <a href="https://markmastermason.es/services/nautas/" target="_blank" rel="noopener" class="lodge-btn">Website</a>
@@ -723,7 +751,7 @@
         <span class="lodge-bullet"></span>
         <div class="lodge-info">
           <p class="lodge-title">Corte Alfonso X el Sabio</p>
-          <p class="lodge-detail">&nbsp;</p>
+          <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Meetings:</b> Last Friday of November, January and May</span></p>
         </div>
         <div class="lodge-actions">
           <a href="https://athelstan.org.uk/" target="_blank" rel="noopener" class="lodge-btn">Website</a>
@@ -764,6 +792,7 @@
         <div class="lodge-info">
           <p class="lodge-title">Capítulo Sierra Espuña N.º&nbsp;31</p>
           <p class="lodge-detail">Provincial Grand Chapter of Valencia</p>
+          <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Meetings:</b> 4th Saturday of February, May and October</span></p>
         </div>
         <div class="lodge-actions">
           <a href="https://sgce.eu/index.php/es/" target="_blank" rel="noopener" class="lodge-btn">Website</a>
@@ -848,7 +877,7 @@
         <span class="lodge-bullet"></span>
         <div class="lodge-info">
           <p class="lodge-title">Conclave Ger Anat No.&nbsp;567</p>
-          <p class="lodge-detail">&nbsp;</p>
+          <p class="lodge-meet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Meetings:</b> 3rd Friday of January, April and September</span></p>
         </div>
         <div class="lodge-actions">
           <a href="https://monitorsecreto-scarletcord.es/index-en.html" target="_blank" rel="noopener" class="lodge-btn">Website</a>
@@ -982,6 +1011,28 @@
   </section>
 
   <!-- COLLATERAL CHRONICLES: now in the Monthly Newsletter -->
+  <!-- CALENDARIO-TENIDAS -->
+  <div class="cal-tenidas">
+    <div class="cal-head"><p class="cal-title">Meetings calendar</p><p class="cal-sub">Meeting months, September to June</p></div>
+    <div class="cal-scroll" role="region" aria-label="Meetings calendar: meeting months of each lodge or body" tabindex="0">
+    <table>
+      <caption class="cal-sr">Meetings calendar: meeting months of each lodge or body</caption>
+      <thead>
+        <tr><th scope="col">Body</th><th scope="col">SEP</th><th scope="col">OCT</th><th scope="col">NOV</th><th scope="col">DEC</th><th scope="col">JAN</th><th scope="col">FEB</th><th scope="col">MAR</th><th scope="col">APR</th><th scope="col">MAY</th><th scope="col">JUN</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Marca Siete Coronas No. 1957<span class="cal-rule">3rd Friday</span></th><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td></tr>
+        <tr><th scope="row">Nautas Siete Coronas No. 1957<span class="cal-rule">3rd Friday</span></th><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td></tr>
+        <tr><th scope="row">Corte Alfonso X el Sabio<span class="cal-rule">last Friday</span></th><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td></tr>
+        <tr><th scope="row">Capítulo Sierra Espuña No. 31<span class="cal-rule">4th Saturday</span></th><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td></tr>
+        <tr><th scope="row">Conclave Ger Anat No. 567<span class="cal-rule">3rd Friday</span></th><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td><td><span class="cal-d"><span class="cal-sr">meeting</span></span></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cal-nota">Usual meeting days, subject to exceptions.</p>
+  </div>
+  <!-- /CALENDARIO-TENIDAS -->
+
   <div class="bol-franja">
     <div class="bol-franja-tx">
       <p class="bol-franja-t">Collateral Orders Corner</p>
