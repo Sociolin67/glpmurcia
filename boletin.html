@@ -370,16 +370,15 @@
   .bol-aviso { margin: 2rem 0 3rem; padding: 1.2rem 1.4rem; border: 1px solid rgba(201,168,76,0.35); background: rgba(201,168,76,0.06); }
   .bol-aviso-t { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro-texto); margin-bottom: 0.4rem; }
   .bol-aviso p { font-size: 0.88rem; font-weight: 300; line-height: 1.7; color: #2E3D4F; max-width: none; }
-  /* Trabajos de las logias (12-12-2026): bloque opcional del mes, solo cuando haya planchas u otros trabajos publicados */
-  .bol-trab { scroll-margin-top: 90px; margin: 0.6rem 0 1.5rem; padding: 1.2rem 1.4rem; border: 1px solid rgba(201,168,76,0.35); background: #FFFDF8; }
-  .bol-trab-t { font-family: 'Cinzel', serif; font-weight: 400; font-size: 1.1rem; letter-spacing: 0.03em; color: #1C2B3A; margin-bottom: 0.7rem; }
-  .bol-trab ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
-  .bol-trab li { border-left: 2px solid var(--oro); padding-left: 0.9rem; }
-  .bol-trab a { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.12rem; line-height: 1.3; color: #1C2B3A; text-decoration: underline; text-decoration-color: rgba(135,99,41,0.6); text-underline-offset: 3px; }
+  /* Trabajos de las logias (12-12-2026): enlaces a planchas u otros trabajos dentro de la tarjeta de la crónica de la Logia, solo cuando los haya */
+  .bol-trab { margin-top: 0.4rem; padding-top: 0.7rem; border-top: 1px solid rgba(201,168,76,0.3); }
+  .bol-trab-t { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oro-texto); margin-bottom: 0.45rem; max-width: none; }
+  .bol-trab ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .bol-trab li { border-left: 2px solid var(--oro); padding-left: 0.7rem; }
+  .bol-trab a { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.05rem; line-height: 1.3; color: #1C2B3A; text-decoration: underline; text-decoration-color: rgba(135,99,41,0.6); text-underline-offset: 3px; }
   .bol-trab a:hover { color: var(--oro-texto); }
   .bol-trab a:focus-visible { outline: 2px solid var(--oro, #C9A84C); outline-offset: 3px; }
-  .bol-trab-d { font-size: 0.88rem; font-weight: 300; line-height: 1.6; color: #2E3D4F; max-width: none; }
-  .bol-trab-m { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.06em; color: #4A4F57; max-width: none; margin-top: 0.15rem; }
+  .bol-trab-d { display: block; font-size: 0.84rem; font-weight: 300; line-height: 1.55; color: #2E3D4F; margin-top: 0.15rem; }
 
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 
@@ -558,7 +557,15 @@
             <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-12-10">10 de diciembre de 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Moriá Nº 143</p>
             <h3 class="bol-tit">Instrucción del grado de Aprendiz en la Tenida Ordinaria Nº 269</h3>
-            <p class="bol-texto">Con los trabajos abiertos en grado de Aprendiz, bajo el Rito Escocés Antiguo y Aceptado, la Logia expuso y debatió el apadrinamiento de la Orden DeMolay, la organización juvenil vinculada a la Masonería. Se leyó y practicó la instrucción del grado de Aprendiz con su memento, y se planificó el traslado de los útiles y enseres al nuevo templo. La noche terminó con el Ágape Fraternal. Dos Aprendices leyeron sus planchas, que puede leer en <a href="#trabajos-2026-12" style="color:var(--oro-texto);">Trabajos de las logias</a>.</p>
+            <p class="bol-texto">Con los trabajos abiertos en grado de Aprendiz, bajo el Rito Escocés Antiguo y Aceptado, la Logia expuso y debatió el apadrinamiento de la Orden DeMolay, la organización juvenil vinculada a la Masonería. Se leyó y practicó la instrucción del grado de Aprendiz con su memento, y se planificó el traslado de los útiles y enseres al nuevo templo. La noche terminó con el Ágape Fraternal.</p>
+            <!-- TRABAJOS DE LA LOGIA (opcional): planchas u otros trabajos publicados o enviados por la Logia; título enlazado y una línea, sin extractos. -->
+            <div class="bol-trab">
+              <p class="bol-trab-t">Planchas leídas en la tenida</p>
+              <ul>
+                <li><a href="https://masoneriaenmurcia.es/blog/herramientas-que-tengo-mundo-que-creo/" target="_blank" rel="noopener">Herramientas que tengo, mundo que creo</a><span class="bol-trab-d">Un Aprendiz repasa su camino y se pregunta si la Masonería es un medio o un fin.</span></li>
+                <li><a href="https://masoneriaenmurcia.es/blog/mazo-cincel-y-regla-mi-tiempo-de-aprendiz/" target="_blank" rel="noopener">Mazo, cincel y regla: mi tiempo de Aprendiz</a><span class="bol-trab-d">Lo que el mazo, el cincel y la regla de 24 pulgadas han enseñado a un Aprendiz.</span></li>
+              </ul>
+            </div>
           </div>
         </article>
         <article class="bol-card" id="sierra-espuna-dic26" data-tipo="lo">
@@ -589,24 +596,6 @@
           </div>
         </article>
       </div>
-      <!-- TRABAJOS DE LAS LOGIAS (opcional): solo los meses en que alguna Logia publique o envíe planchas u otros trabajos.
-           Cada entrada: título enlazado, una línea de descripción y la Logia. Sin extractos. Si no hay trabajos, se omite el bloque entero.
-           Al cerrar el mes, el bloque pasa a la hemeroteca con las crónicas, después de su .bol-grid. -->
-      <section class="bol-trab" id="trabajos-2026-12" aria-labelledby="trabajos-2026-12-t">
-        <h3 class="bol-trab-t" id="trabajos-2026-12-t">Trabajos de las logias</h3>
-        <ul>
-          <li>
-            <a href="https://masoneriaenmurcia.es/blog/herramientas-que-tengo-mundo-que-creo/" target="_blank" rel="noopener">Herramientas que tengo, mundo que creo</a>
-            <p class="bol-trab-d">Un Aprendiz repasa su camino y se pregunta si la Masonería es un medio o un fin.</p>
-            <p class="bol-trab-m">Plancha · R.·. L.·. S.·. Moriá Nº 143 · 10 de diciembre de 2026</p>
-          </li>
-          <li>
-            <a href="https://masoneriaenmurcia.es/blog/mazo-cincel-y-regla-mi-tiempo-de-aprendiz/" target="_blank" rel="noopener">Mazo, cincel y regla: mi tiempo de Aprendiz</a>
-            <p class="bol-trab-d">Lo que el mazo, el cincel y la regla de 24 pulgadas han enseñado a un Aprendiz.</p>
-            <p class="bol-trab-m">Plancha · R.·. L.·. S.·. Moriá Nº 143 · 10 de diciembre de 2026</p>
-          </li>
-        </ul>
-      </section>
     </section>
 
     <!-- HEMEROTECA -->
