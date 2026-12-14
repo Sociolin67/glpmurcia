@@ -674,6 +674,7 @@
       <div class="modal-error" id="modal-error"></div>
     </div>
   </div>
+  <script src="acceso.js"></script>
   <script>
   (function(){
     var clicks=0, timer=null;
@@ -682,8 +683,7 @@
     var input=document.getElementById('palabra-paso');
     var err=document.getElementById('modal-error');
     var closeBtn=document.getElementById('modal-close');
-    var PASS='AICRUM26';
-    var URL='https://sociolin67.github.io/glpmurcia/portal-formacion-glp.html';
+    var CIFRADO={"sal":"qTHKXLyYPGTyxYUMGUUGfQ==","iv":"NPrlM32HL+LEihAy","it":250000,"ct":"0RYSMjgwxb/xtYu6bRJD9tU3m8ScGf/ZK5EDloRC0qo1b9PtF6Nfd+CTHktQwRYwndxch0KZwXp5GqbzyvTJk77Her5vButVlesk0CTMtt8="};
 
     logo.addEventListener('click',function(){
       clicks++;
@@ -710,14 +710,16 @@
 
     input.addEventListener('keydown',function(e){
       if(e.key==='Enter'){
-        if(input.value.trim().toUpperCase()===PASS){
-          cerrar();
-          window.open(URL,'_blank');
-        } else {
-          err.textContent='✕';
-          input.value='';
-          setTimeout(function(){err.textContent='';},1500);
-        }
+        glpAcceso(input.value,CIFRADO).then(function(url){
+          if(url){
+            cerrar();
+            window.location.href=url;
+          } else {
+            err.textContent='✕';
+            input.value='';
+            setTimeout(function(){err.textContent='';},1500);
+          }
+        });
       }
     });
   })();

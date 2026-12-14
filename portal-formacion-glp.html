@@ -649,6 +649,7 @@
 </head>
 <body>
 
+  <script src="acceso.js"></script>
   <!-- ACCESO SECRETO — PORTAL LOCK -->
   <div id="portal-lock">
     <div class="lock-box">
@@ -664,22 +665,24 @@
     var lock=document.getElementById('portal-lock');
     var input=document.getElementById('lock-input');
     var err=document.getElementById('lock-error');
-    var PASS='AICRUM26';
+    var CIFRADO={"sal":"x+i6HdLwUAmgrQSG83hJCw==","iv":"uGYKlyw/id2OnHUi","it":250000,"ct":"GpC1+9oP3sqGL5XScIGxd2T84TnmWdx5qS8MWw56ypkN4B14KrlaR4R2ZlsyaTmowXqODodM9+seqYWkr6DHhzUWmUbbwSHA6wVfe6+jkKQ85slkc8Chu8RyNQUpOHAP4svn28d6ZA=="};
 
     // Foco automático
     setTimeout(function(){input.focus();},200);
 
     input.addEventListener('keydown',function(e){
       if(e.key==='Enter'){
-        if(input.value.trim().toUpperCase()===PASS){
-          lock.style.transition='opacity 0.4s';
-          lock.style.opacity='0';
-          setTimeout(function(){lock.style.display='none';},400);
-        } else {
-          err.textContent='✕';
-          input.value='';
-          setTimeout(function(){err.textContent='';},1500);
-        }
+        glpAcceso(input.value,CIFRADO).then(function(ok){
+          if(ok){
+            lock.style.transition='opacity 0.4s';
+            lock.style.opacity='0';
+            setTimeout(function(){lock.style.display='none';},400);
+          } else {
+            err.textContent='✕';
+            input.value='';
+            setTimeout(function(){err.textContent='';},1500);
+          }
+        });
       }
     });
   })();
@@ -952,8 +955,7 @@
       var input = document.getElementById('palabra-paso');
       var errorEl = document.getElementById('modal-error');
       var closeBtn = document.getElementById('modal-close');
-      var PASS = 'AICRUM26';
-      var URL = 'https://drive.google.com/drive/folders/1o9Qa2lw5EPHWhglV6wOwS7RkDFUcv4UM?usp=drive_link';
+      var CIFRADO = {"sal":"x+i6HdLwUAmgrQSG83hJCw==","iv":"uGYKlyw/id2OnHUi","it":250000,"ct":"GpC1+9oP3sqGL5XScIGxd2T84TnmWdx5qS8MWw56ypkN4B14KrlaR4R2ZlsyaTmowXqODodM9+seqYWkr6DHhzUWmUbbwSHA6wVfe6+jkKQ85slkc8Chu8RyNQUpOHAP4svn28d6ZA=="};
 
       escudo.addEventListener('click', function() {
         clicks++;
@@ -981,14 +983,16 @@
 
       input.addEventListener('keydown', function(e) {
         if (e.key === 'Enter') {
-          if (input.value.trim().toUpperCase() === PASS) {
-            cerrar();
-            window.open(URL, '_blank');
-          } else {
-            errorEl.textContent = '✕';
-            input.value = '';
-            setTimeout(function(){ errorEl.textContent = ''; }, 1500);
-          }
+          glpAcceso(input.value, CIFRADO).then(function(url) {
+            if (url) {
+              cerrar();
+              window.location.href = url;
+            } else {
+              errorEl.textContent = '✕';
+              input.value = '';
+              setTimeout(function(){ errorEl.textContent = ''; }, 1500);
+            }
+          });
         }
         if (e.key === 'Escape') cerrar();
       });
