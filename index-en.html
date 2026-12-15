@@ -225,6 +225,26 @@
   #modal-secreto .modal-close:hover { color: #f5f0e8; }
   #logo-secreto { cursor: default; user-select: none; }
 
+  /* FELICITACIÓN DE NAVIDAD (se muestra hasta el 6-1-2027 incluido) */
+  .navidad-overlay { display: none; position: fixed; inset: 0; z-index: 9998; background: rgba(13,27,42,0.78); align-items: center; justify-content: center; padding: 1.25rem; }
+  .navidad-overlay.visible { display: flex; }
+  .navidad-box { position: relative; display: flex; width: 100%; max-width: 760px; max-height: calc(100vh - 2.5rem); overflow: hidden; background: #0D1B2A; border: 2px solid var(--oro); box-shadow: 0 0 60px rgba(201,168,76,0.25); }
+  .navidad-foto { width: 300px; flex-shrink: 0; margin: 0; }
+  .navidad-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .navidad-texto { flex: 1; min-width: 0; padding: 2.4rem 2.2rem 2rem; overflow-y: auto; text-align: center; color: #F5F0E8; }
+  .navidad-escudos { display: flex; justify-content: center; align-items: center; gap: 1.4rem; margin-bottom: 1.1rem; }
+  .navidad-escudos img { height: 84px; width: auto; }
+  .navidad-eyebrow { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--oro); margin-bottom: 0.6rem; }
+  .navidad-titulo { font-family: 'Cinzel', serif; font-weight: 400; font-size: 1.9rem; line-height: 1.2; color: var(--oro); margin-bottom: 1.1rem; }
+  .navidad-cuerpo { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; line-height: 1.65; color: #F5F0E8; }
+  .navidad-cuerpo p + p { margin-top: 0.7rem; }
+  .navidad-firma { margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid rgba(201,168,76,0.4); font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.08em; line-height: 1.7; color: var(--oro); }
+  .navidad-firma span { display: block; font-size: 0.7rem; color: #B8B0A0; letter-spacing: 0.12em; text-transform: uppercase; }
+  .navidad-cerrar { position: absolute; top: 0.5rem; right: 0.5rem; width: 44px; height: 44px; background: rgba(13,27,42,0.7); border: 1px solid rgba(201,168,76,0.5); border-radius: 50%; color: #F5F0E8; font-size: 1.1rem; cursor: pointer; line-height: 1; }
+  .navidad-cerrar:hover, .navidad-cerrar:focus-visible { background: var(--oro); color: #0D1B2A; outline: none; }
+  .navidad-boton { margin-top: 1.4rem; min-height: 44px; padding: 0.6rem 1.8rem; background: var(--oro); color: #0D1B2A; border: none; font-family: 'Lato', sans-serif; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .navidad-boton:hover, .navidad-boton:focus-visible { background: #E0C46A; outline: 2px solid #F5F0E8; outline-offset: 2px; }
+
   /* Auditoría de diseño 27-10-2026: contraste AA y tamaño mínimo sobre fondo claro */
   .page-card-label { font-size: 0.68rem; }
 
@@ -241,6 +261,17 @@
   main :is(p, .faq-answer-inner, .constituciones-intro, .ritos-intro, .timeline-body, .visit-notice-text, .cta-text, .page-desc, .order-desc, .info-note-text) { max-width: 56ch; }
   main :is([class*="eyebrow"], [style*="text-align:center"] > p) { max-width: none; }
   main :is(.lodge-name, .cronica-title, .caract-title, .news-title, .order-name, .doc-title, .resource-title) { line-height: 1.15; }
+  /* Felicitación de Navidad en móvil */
+  @media (max-width: 640px) {
+    .navidad-overlay { padding: 0.75rem; }
+    .navidad-box { flex-direction: column; overflow-y: auto; max-height: calc(100vh - 1.5rem); }
+    .navidad-foto { width: 100%; height: 38vh; flex-shrink: 0; }
+    .navidad-foto img { object-position: center top; }
+    .navidad-escudos img { height: 68px; }
+    .navidad-texto { padding: 1.4rem 1.2rem 1.5rem; overflow: visible; }
+    .navidad-titulo { font-size: 1.5rem; }
+    .navidad-cuerpo { font-size: 1.08rem; }
+  }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; } }
 
   @media (max-width: 768px) {
@@ -732,5 +763,50 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script src="asistente.js" defer></script>
+  <!-- FELICITACIÓN DE NAVIDAD: se muestra una vez por visita hasta el 6-1-2027 incluido. Para retirarla, borrar este bloque, su script y su CSS. -->
+  <div class="navidad-overlay" id="navidad" role="dialog" aria-modal="true" aria-labelledby="navidad-titulo">
+    <div class="navidad-box">
+      <button class="navidad-cerrar" id="navidad-cerrar" aria-label="Close the greeting">✕</button>
+      <figure class="navidad-foto">
+        <img src="felicitacion-navidad-gmp-2026.jpg" alt="RW Bro. Luis Alcaina Guzmán, Provincial Grand Master of Murcia, in regalia" width="1024" height="1536" decoding="async">
+      </figure>
+      <div class="navidad-texto">
+        <div class="navidad-escudos"><img src="escudo-gle-nitido.png" alt="Coat of arms of the Grand Lodge of Spain" width="269" height="300" decoding="async"><img src="escudo-glp-murcia-nitido.png" alt="Coat of arms of the Provincial Grand Lodge of Murcia" width="300" height="300" decoding="async"></div>
+        <div class="navidad-eyebrow">Christmas 2026</div>
+        <h2 class="navidad-titulo" id="navidad-titulo">Merry Christmas</h2>
+        <div class="navidad-cuerpo">
+          <p>On behalf of the Provincial Grand Lodge of Murcia, I wish you a very Merry Christmas and a prosperous New Year 2027.</p>
+          <p>May this season bring peace, health and harmony to every home, and may its light inspire us all to build a kinder, more caring society.</p>
+        </div>
+        <div class="navidad-firma">RW Bro. Luis Alcaina Guzmán<span>Provincial Grand Master of Murcia</span></div>
+        <button class="navidad-boton" id="navidad-boton">Enter the website</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var FIN = new Date('2027-01-07T00:00:00+01:00');
+    var caja = document.getElementById('navidad');
+    if (!caja) return;
+    var vista = false;
+    try { vista = sessionStorage.getItem('glpm-navidad-2026') === '1'; } catch (e) {}
+    if (new Date() >= FIN || vista) { caja.remove(); return; }
+    var antes = null;
+    function cerrar(){
+      caja.classList.remove('visible');
+      try { sessionStorage.setItem('glpm-navidad-2026', '1'); } catch (e) {}
+      document.removeEventListener('keydown', tecla);
+      if (antes && antes.focus) antes.focus();
+    }
+    function tecla(e){ if (e.key === 'Escape') cerrar(); }
+    document.getElementById('navidad-cerrar').addEventListener('click', cerrar);
+    document.getElementById('navidad-boton').addEventListener('click', cerrar);
+    caja.addEventListener('click', function(e){ if (e.target === caja) cerrar(); });
+    document.addEventListener('keydown', tecla);
+    antes = document.activeElement;
+    caja.classList.add('visible');
+    document.getElementById('navidad-boton').focus({ preventScroll: true });
+  })();
+  </script>
 </body>
 </html>
