@@ -789,12 +789,12 @@ if ('serviceWorker' in navigator) {
     var caja = document.getElementById('navidad');
     if (!caja) return;
     var vista = false;
-    try { vista = sessionStorage.getItem('glpm-navidad-2026') === '1'; } catch (e) {}
+    try { vista = sessionStorage.getItem('glpm-navidad-2026-en') === '1'; } catch (e) {}
     if (new Date() >= FIN || vista) { caja.remove(); return; }
     var antes = null;
     function cerrar(){
       caja.classList.remove('visible');
-      try { sessionStorage.setItem('glpm-navidad-2026', '1'); } catch (e) {}
+      try { sessionStorage.setItem('glpm-navidad-2026-en', '1'); } catch (e) {}
       document.removeEventListener('keydown', tecla);
       if (antes && antes.focus) antes.focus();
     }
