@@ -762,7 +762,7 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script src="asistente.js" defer></script>
-  <!-- FELICITACIÓN DE NAVIDAD: se muestra una vez por visita hasta el 6-1-2027 incluido. Para retirarla, borrar este bloque, su script y su CSS. -->
+  <!-- FELICITACIÓN DE NAVIDAD: se muestra cada vez que se entra en la portada hasta el 6-1-2027 incluido. Para retirarla, borrar este bloque, su script y su CSS. -->
   <div class="navidad-overlay" id="navidad" role="dialog" aria-modal="true" aria-labelledby="navidad-titulo">
     <div class="navidad-box">
       <button class="navidad-cerrar" id="navidad-cerrar" aria-label="Cerrar la felicitación">✕</button>
@@ -787,13 +787,10 @@ if ('serviceWorker' in navigator) {
     var FIN = new Date('2027-01-07T00:00:00+01:00');
     var caja = document.getElementById('navidad');
     if (!caja) return;
-    var vista = false;
-    try { vista = sessionStorage.getItem('glpm-navidad-2026-es') === '1'; } catch (e) {}
-    if (new Date() >= FIN || vista) { caja.remove(); return; }
+    if (new Date() >= FIN) { caja.remove(); return; }
     var antes = null;
     function cerrar(){
       caja.classList.remove('visible');
-      try { sessionStorage.setItem('glpm-navidad-2026-es', '1'); } catch (e) {}
       document.removeEventListener('keydown', tecla);
       if (antes && antes.focus) antes.focus();
     }
