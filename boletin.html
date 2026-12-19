@@ -354,6 +354,16 @@
   .bol-trib { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); background: var(--azul-noche); color: var(--blanco); margin-top: 1.5rem; }
   .bol-trib img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
   .bol-trib-tx { padding: 1.6rem 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; justify-content: center; }
+  /* Felicitación de Navidad del Gran Maestro Provincial en el Boletín (19-12-2026) */
+  .bol-trib.navidad { margin: 1.5rem 0; border-top: 3px solid var(--oro); }
+  .bol-trib.navidad .bol-nav-foto { object-position: center 18%; }
+  .bol-trib .bol-nav-escudos { display: flex; gap: 0.9rem; align-items: center; }
+  .bol-trib .bol-nav-escudos img { width: auto; height: 56px; min-height: 0; aspect-ratio: auto; object-fit: contain; }
+  .bol-trib.navidad .bol-tag { align-self: flex-start; background: var(--oro); color: var(--azul-noche); border: none; }
+  .bol-trib.navidad .bol-tit { font-family: 'Cinzel', serif; font-weight: 400; font-size: 1.6rem; color: var(--oro); }
+  .bol-trib.navidad .bol-texto { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; font-weight: 400; line-height: 1.6; color: #F5F0E8; }
+  .bol-nav-firma { margin-top: 0.4rem; padding-top: 0.8rem; border-top: 1px solid rgba(201,168,76,0.4); font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.08em; line-height: 1.7; color: var(--oro); }
+  .bol-nav-firma span { display: block; font-size: 0.68rem; color: #B8B0A0; letter-spacing: 0.12em; text-transform: uppercase; }
   #hemeroteca { padding-top: 3rem; }
   .bol-hem-t { font-family: 'Cinzel', serif; font-weight: 400; font-size: 1.5rem; color: #1C2B3A; letter-spacing: 0.03em; margin-bottom: 0.4rem; }
   .bol-curso { max-width: none; font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oro-texto); padding: 1.4rem 0 0.4rem; }
@@ -550,7 +560,27 @@
         [imagen de la Tribuna, con alt y loading="lazy"]
         <div class="bol-trib-tx"><p class="bol-tag co">Tribuna</p><h3 class="bol-tit">Título</h3><p class="bol-texto">Entradilla…</p></div>
       </article> -->
+      <article class="bol-trib navidad" id="navidad-gmp-2026">
+        <img class="bol-nav-foto" src="felicitacion-navidad-gmp-2026-boletin.jpg" alt="R.·. H.·. Luis Alcaina Guzmán, Gran Maestro Provincial de Murcia, con sus insignias junto a un árbol de Navidad" width="800" height="703" loading="lazy" decoding="async">
+        <div class="bol-trib-tx">
+          <div class="bol-nav-escudos"><img src="escudo-gle-nitido.png" alt="Escudo de la Gran Logia de España" width="269" height="300" loading="lazy" decoding="async"><img src="escudo-glp-murcia-nitido.png" alt="Escudo de la Gran Logia Provincial de Murcia" width="300" height="300" loading="lazy" decoding="async"></div>
+          <p class="bol-tag co">Navidad 2026</p>
+          <h3 class="bol-tit">Feliz Navidad</h3>
+          <p class="bol-texto">En nombre de la Gran Logia Provincial de Murcia, les deseo una muy feliz Navidad y un próspero Año Nuevo 2027.</p>
+          <p class="bol-texto">Que estas fiestas lleven paz, salud y concordia a todos los hogares, y que su luz nos anime a construir una sociedad más fraterna y solidaria.</p>
+          <p class="bol-nav-firma">R.·. H.·. Luis Alcaina Guzmán<span>Gran Maestro Provincial de Murcia</span></p>
+        </div>
+      </article>
       <div class="bol-grid">
+        <article class="bol-card" id="floridablanca-dic26" data-tipo="lo">
+          <div class="bol-img foto"><img src="conde-floridablanca-iniciacion-2026.jpg" alt="Retrato de grupo de los hermanos de la R.·. L.·. S.·. Conde de Floridablanca Nº 164 en el templo, con mandiles y collares" width="800" height="500" loading="lazy" decoding="async"></div>
+          <div class="bol-tx">
+            <div class="bol-meta"><span class="bol-tag lo">Logias</span><time datetime="2026-12-18">18 de diciembre de 2026</time></div>
+            <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca Nº 164</p>
+            <h3 class="bol-tit">Un Venerable Maestro inicia a su padre</h3>
+            <p class="bol-texto">El viernes 18 de diciembre, en el Oriente de Murcia, la Logia celebró una tenida convocada con carácter muy especial: su Venerable Maestro inició a su propio padre, algo que pocas veces se ve en una Logia. Tras recibir a los hermanos visitantes y presentar los saludos a los Grandes Oficiales de la Gran Logia de España y de la Gran Logia Provincial, la Ceremonia de Iniciación ocupó el centro de los trabajos. Al final circuló el tronco de la viuda.</p>
+          </div>
+        </article>
         <article class="bol-card" id="moria-el-oriente-dic26" data-tipo="lo">
           <div class="bol-img"><img src="logo-moria.png" alt="Logo de la R.·. L.·. S.·. Moriá Nº 143" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
