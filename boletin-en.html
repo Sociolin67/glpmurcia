@@ -327,10 +327,10 @@
   .bol-grid:empty { display: none; }
   .bol-card { background: #FFFDF8; border: 1px solid rgba(201,168,76,0.3); display: flex; flex-direction: column; scroll-margin-top: 90px; }
   .bol-card:target { border-color: var(--oro); box-shadow: 0 0 0 2px rgba(201,168,76,0.35); }
-  .bol-img { height: 150px; background: #EFE7D8; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(201,168,76,0.25); }
-  .bol-img img { width: 92px; height: 92px; object-fit: contain; }
+  .bol-img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #EFE7D8; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(201,168,76,0.25); }
+  .bol-img img { position: absolute; inset: 0; margin: auto; width: auto; height: 64%; max-width: 80%; object-fit: contain; }
   .bol-img.foto { height: auto; aspect-ratio: 16 / 10; overflow: hidden; }
-  .bol-img.foto img { width: 100%; height: 100%; object-fit: cover; }
+  .bol-img.foto img { position: static; width: 100%; height: 100%; max-width: none; object-fit: cover; }
   .bol-tx { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
   .bol-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
   .bol-tag { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.15rem 0.5rem; }
@@ -416,12 +416,9 @@
     .bol-filtros { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .bol-filtros button { padding: 0 0.3rem; letter-spacing: 0.06em; }
     .bol-grid { grid-template-columns: 1fr; gap: 0.8rem; }
-    .bol-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 0.9rem; padding: 0.9rem; }
-    .bol-img { width: 64px; height: 64px; aspect-ratio: auto; border: none; }
-    .bol-img img { width: 52px; height: 52px; }
-    .bol-img.foto { grid-column: 1 / -1; width: auto; height: auto; aspect-ratio: 16 / 9; margin: -0.9rem -0.9rem 0.8rem; }
+    .bol-card { padding: 0.9rem; }
+    .bol-img, .bol-img.foto { aspect-ratio: 16 / 9; margin: -0.9rem -0.9rem 0.8rem; }
     .bol-tx { padding: 0; }
-    .bol-img.foto + .bol-tx { grid-column: 1 / -1; }
     .bol-trib { grid-template-columns: 1fr; }
     .bol-trib img { min-height: 0; aspect-ratio: 16 / 9; }
     .bol-det-c { flex-basis: 100%; order: 3; }
@@ -562,7 +559,7 @@
       </article>
       <div class="bol-grid">
         <article class="bol-card" id="floridablanca-dic26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-floridablanca-boletin.png" style="max-height:198px" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-12-18">18 December 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca No. 164</p>
@@ -571,7 +568,7 @@
           </div>
         </article>
         <article class="bol-card" id="moria-el-oriente-dic26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-moria.png" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-moria.png" style="max-height:206px" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-12-14">14 December 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Moriá No. 143</p>
@@ -597,7 +594,7 @@
           </div>
         </article>
         <article class="bol-card" id="sierra-espuna-dic26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-sierra-espuna.png" alt="Logo of R.·. L.·. S.·. Sierra Espuña No. 136" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-sierra-espuna.png" style="max-height:209px" alt="Logo of R.·. L.·. S.·. Sierra Espuña No. 136" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-12-08">8 December 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Sierra Espuña No. 136</p>
@@ -615,7 +612,7 @@
           </div>
         </article>
         <article class="bol-card" id="fraternidad-dic26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-fraternidad.png" style="max-height:124px" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-12-04">4 December 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea No. 94</p>
@@ -634,7 +631,7 @@
         <summary><span class="bol-det-n">November 2026</span><span class="bol-det-c">6 chronicles from Lodges · 4 chronicles from collateral bodies</span></summary>
         <div class="bol-grid">
         <article class="bol-card" id="floridablanca-nov26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-floridablanca-boletin.png" style="max-height:198px" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-11-27">27 November 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca No. 164</p>
@@ -643,7 +640,7 @@
           </div>
         </article>
         <article class="bol-card" id="athelstan-nov26" data-tipo="co">
-          <div class="bol-img"><img src="orden-athelstan.png" alt="Emblem of Court of Alfonso X «El Sabio» No. 136 · Order of Athelstan" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="orden-athelstan.png" style="max-height:90px" alt="Emblem of Court of Alfonso X «El Sabio» No. 136 · Order of Athelstan" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-11-27">27 November 2026</time></div>
             <p class="bol-taller">Court of Alfonso X «El Sabio» No.&nbsp;136 · Order of Athelstan</p>
@@ -652,7 +649,7 @@
           </div>
         </article>
         <article class="bol-card" id="moria-nov26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-moria.png" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-moria.png" style="max-height:206px" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-11-27">27 November 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Moriá No. 143</p>
@@ -661,7 +658,7 @@
           </div>
         </article>
         <article class="bol-card" id="luz-murcia-nov26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-luz-murcia.png" alt="Logo of R.·. L.·. S.·. Luz de Murcia No. 91" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-luz-murcia.png" style="max-height:124px" alt="Logo of R.·. L.·. S.·. Luz de Murcia No. 91" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-11-24">24 November 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Luz de Murcia No. 91</p>
@@ -670,7 +667,7 @@
           </div>
         </article>
         <article class="bol-card" id="capitulo31-nov26" data-tipo="co">
-          <div class="bol-img"><img src="capitulo-sierra-espuna-31.png" alt="Emblem of Chapter Sierra Espuña No. 31 · Royal Arch" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="capitulo-sierra-espuna-31.png" style="max-height:90px" alt="Emblem of Chapter Sierra Espuña No. 31 · Royal Arch" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-11-21">21 November 2026</time></div>
             <p class="bol-taller">Chapter Sierra Espuña No.&nbsp;31 · Royal Arch</p>
@@ -679,7 +676,7 @@
           </div>
         </article>
         <article class="bol-card" id="marca-nov26" data-tipo="co">
-          <div class="bol-img"><img src="logo-marca.png" alt="Emblem of Siete Coronas Mark Lodge No. 1957" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-marca.png" style="max-height:90px" alt="Emblem of Siete Coronas Mark Lodge No. 1957" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-11-20">20 November 2026</time></div>
             <p class="bol-taller">Siete Coronas Mark Lodge No.&nbsp;1957</p>
@@ -688,7 +685,7 @@
           </div>
         </article>
         <article class="bol-card" id="nautas-nov26" data-tipo="co">
-          <div class="bol-img"><img src="logo-nautas.png" alt="Emblem of Siete Coronas Royal Ark Mariner Lodge No. 1957" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-nautas.png" style="max-height:90px" alt="Emblem of Siete Coronas Royal Ark Mariner Lodge No. 1957" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-11-20">20 November 2026</time></div>
             <p class="bol-taller">Siete Coronas Royal Ark Mariner Lodge No.&nbsp;1957</p>
@@ -697,7 +694,7 @@
           </div>
         </article>
         <article class="bol-card" id="maestros-nov26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-maestros.png" alt="Logo of Murcia Installed Masters’ Lodge No. 180" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-maestros.png" style="max-height:172px" alt="Logo of Murcia Installed Masters’ Lodge No. 180" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-11-14">14 November 2026</time></div>
             <p class="bol-taller">Murcia Installed Masters’ Lodge No. 180</p>
@@ -706,7 +703,7 @@
           </div>
         </article>
         <article class="bol-card" id="sierra-espuna-nov26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-sierra-espuna.png" alt="Logo of R.·. L.·. S.·. Sierra Espuña No. 136" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-sierra-espuna.png" style="max-height:209px" alt="Logo of R.·. L.·. S.·. Sierra Espuña No. 136" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-11-10">10 November 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Sierra Espuña No. 136</p>
@@ -715,7 +712,7 @@
           </div>
         </article>
         <article class="bol-card" id="caballeros-nov26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-caballeros.png" alt="Logo of R.·. L.·. S.·. Caballeros de Levante No. 193" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-caballeros.png" style="max-height:210px" alt="Logo of R.·. L.·. S.·. Caballeros de Levante No. 193" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-11-06">6 November 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Caballeros de Levante No. 193</p>
@@ -729,7 +726,7 @@
         <summary><span class="bol-det-n">October 2026</span><span class="bol-det-c">7 chronicles from Lodges · 3 chronicles from collateral bodies</span></summary>
         <div class="bol-grid">
         <article class="bol-card" id="luz-murcia-oct26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-luz-murcia.png" alt="Logo of R.·. L.·. S.·. Luz de Murcia No. 91" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-luz-murcia.png" style="max-height:124px" alt="Logo of R.·. L.·. S.·. Luz de Murcia No. 91" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-10-27">27 October 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Luz de Murcia No. 91</p>
@@ -738,7 +735,7 @@
           </div>
         </article>
         <article class="bol-card" id="fraternidad-oct26b" data-tipo="lo">
-          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-fraternidad.png" style="max-height:124px" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-10-23">23 October 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea No. 94</p>
@@ -747,7 +744,7 @@
           </div>
         </article>
         <article class="bol-card" id="floridablanca-oct26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-floridablanca-boletin.png" style="max-height:198px" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-10-23">23 October 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca No. 164</p>
@@ -756,7 +753,7 @@
           </div>
         </article>
         <article class="bol-card" id="thader-oct26" data-tipo="co">
-          <div class="bol-img"><img src="orden-grados-aliados.png" alt="Emblem of Council Thader No. 240 · Allied Masonic Degrees" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="orden-grados-aliados.png" style="max-height:90px" alt="Emblem of Council Thader No. 240 · Allied Masonic Degrees" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-10-22">22 October 2026</time></div>
             <p class="bol-taller">Council Thader No.&nbsp;240 · Allied Masonic Degrees</p>
@@ -765,7 +762,7 @@
           </div>
         </article>
         <article class="bol-card" id="arrixaca-oct26" data-tipo="co">
-          <div class="bol-img"><img src="orden-sacerdotes-templarios.png" alt="Emblem of Tabernacle Virgen de la Arrixaca No. 293 · KTP" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="orden-sacerdotes-templarios.png" style="max-height:90px" alt="Emblem of Tabernacle Virgen de la Arrixaca No. 293 · KTP" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-10-20">20 October 2026</time></div>
             <p class="bol-taller">Tabernacle Virgen de la Arrixaca No.&nbsp;293 · KTP</p>
@@ -774,7 +771,7 @@
           </div>
         </article>
         <article class="bol-card" id="gihon-oct26" data-tipo="co">
-          <div class="bol-img"><img src="capitulo-arroyo-gihon-38.png" alt="Emblem of Chapter Arroyo de Gihón No. 38 · Royal Arch" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="capitulo-arroyo-gihon-38.png" style="max-height:90px" alt="Emblem of Chapter Arroyo de Gihón No. 38 · Royal Arch" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-10-16">16 October 2026</time></div>
             <p class="bol-taller">Chapter Arroyo de Gihón No.&nbsp;38 · Royal Arch</p>
@@ -783,7 +780,7 @@
           </div>
         </article>
         <article class="bol-card" id="moria-oct26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-moria.png" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-moria.png" style="max-height:206px" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-10-09">9 October 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Moriá No. 143</p>
@@ -792,7 +789,7 @@
           </div>
         </article>
         <article class="bol-card" id="murcia-york-oct26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-york-201.png" alt="Logo of R.·. L.·. S.·. Murcia York No. 201" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-york-201.png" style="max-height:105px" alt="Logo of R.·. L.·. S.·. Murcia York No. 201" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-10-03">3 October 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Murcia York No. 201</p>
@@ -801,7 +798,7 @@
           </div>
         </article>
         <article class="bol-card" id="caballeros-oct26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-caballeros.png" alt="Logo of R.·. L.·. S.·. Caballeros de Levante No. 193" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-caballeros.png" style="max-height:210px" alt="Logo of R.·. L.·. S.·. Caballeros de Levante No. 193" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-10-02">2 October 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Caballeros de Levante No. 193</p>
@@ -810,7 +807,7 @@
           </div>
         </article>
         <article class="bol-card" id="fraternidad-oct26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-fraternidad.png" style="max-height:124px" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-10-02">2 October 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea No. 94</p>
@@ -824,7 +821,7 @@
         <summary><span class="bol-det-n">September 2026</span><span class="bol-det-c">3 chronicles from Lodges · 1 chronicle from collateral bodies</span></summary>
         <div class="bol-grid">
         <article class="bol-card" id="floridablanca-sep26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-floridablanca-boletin.png" style="max-height:198px" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-09-25">25 September 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca No. 164</p>
@@ -833,7 +830,7 @@
           </div>
         </article>
         <article class="bol-card" id="monitor-sep26" data-tipo="co">
-          <div class="bol-img"><img src="logo-monitor.png" alt="Emblem of GER ANAT Conclave 567 · Secret Monitor" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-monitor.png" style="max-height:105px" alt="Emblem of GER ANAT Conclave 567 · Secret Monitor" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-09-18">18 September 2026</time></div>
             <p class="bol-taller">GER ANAT Conclave 567 · Secret Monitor</p>
@@ -842,7 +839,7 @@
           </div>
         </article>
         <article class="bol-card" id="moria-sep26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-moria.png" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-moria.png" style="max-height:206px" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-09-11">11 September 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Moriá No. 143</p>
@@ -851,7 +848,7 @@
           </div>
         </article>
         <article class="bol-card" id="fraternidad-sep26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-fraternidad.png" style="max-height:124px" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-09-04">4 September 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea No. 94</p>
@@ -866,7 +863,7 @@
         <summary><span class="bol-det-n">June 2026</span><span class="bol-det-c">4 chronicles from Lodges · 2 chronicles from collateral bodies</span></summary>
         <div class="bol-grid">
         <article class="bol-card" id="floridablanca-jun26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-floridablanca.png" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-floridablanca-boletin.png" style="max-height:198px" alt="Logo of R.·. L.·. S.·. Conde de Floridablanca No. 164" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-06-26">26 June 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Conde de Floridablanca No. 164</p>
@@ -875,7 +872,7 @@
           </div>
         </article>
         <article class="bol-card" id="nautas-jun26" data-tipo="co">
-          <div class="bol-img"><img src="logo-nautas.png" alt="Emblem of Siete Coronas Royal Ark Mariner Lodge No. 1957" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-nautas.png" style="max-height:90px" alt="Emblem of Siete Coronas Royal Ark Mariner Lodge No. 1957" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-06-19">19 June 2026</time></div>
             <p class="bol-taller">Siete Coronas Royal Ark Mariner Lodge No.&nbsp;1957</p>
@@ -884,7 +881,7 @@
           </div>
         </article>
         <article class="bol-card" id="marca-jun26" data-tipo="co">
-          <div class="bol-img"><img src="logo-marca.png" alt="Emblem of Siete Coronas Mark Lodge No. 1957" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-marca.png" style="max-height:90px" alt="Emblem of Siete Coronas Mark Lodge No. 1957" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag co">Collateral</span><time datetime="2026-06-19">19 June 2026</time></div>
             <p class="bol-taller">Siete Coronas Mark Lodge No.&nbsp;1957</p>
@@ -893,7 +890,7 @@
           </div>
         </article>
         <article class="bol-card" id="moria-jun26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-moria.png" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-moria.png" style="max-height:206px" alt="Logo of R.·. L.·. S.·. Moriá No. 143" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-06-12">12 June 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Moriá No. 143</p>
@@ -902,7 +899,7 @@
           </div>
         </article>
         <article class="bol-card" id="caballeros-jun26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-caballeros.png" alt="Logo of R.·. L.·. S.·. Caballeros de Levante No. 193" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-caballeros.png" style="max-height:210px" alt="Logo of R.·. L.·. S.·. Caballeros de Levante No. 193" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-06-05">5 June 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Caballeros de Levante No. 193</p>
@@ -911,7 +908,7 @@
           </div>
         </article>
         <article class="bol-card" id="fraternidad-jun26" data-tipo="lo">
-          <div class="bol-img"><img src="logo-fraternidad.png" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
+          <div class="bol-img"><img src="logo-fraternidad.png" style="max-height:124px" alt="Logo of R.·. L.·. S.·. Fraternidad Mediterránea No. 94" loading="lazy" decoding="async"></div>
           <div class="bol-tx">
             <div class="bol-meta"><span class="bol-tag lo">Lodges</span><time datetime="2026-06-05">5 June 2026</time></div>
             <p class="bol-taller">R.·. L.·. S.·. Fraternidad Mediterránea No. 94</p>
