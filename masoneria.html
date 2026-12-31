@@ -343,6 +343,7 @@
     .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
   }
 </style>
+<link rel="stylesheet" href="mejoras.css">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gran Logia Provincial de Murcia">
@@ -361,8 +362,6 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-
-<div class="bg-pattern"></div>
 
 <div class="page">
 
@@ -411,18 +410,12 @@
   <!-- CABECERA -->
 <main id="contenido" tabindex="-1">
   <header class="page-header">
-    <div class="ornament">
-      <span class="ornament-line"></span>
-      <span class="ornament-symbol">✦</span>
-      <span class="ornament-line r"></span>
-    </div>
-    <p class="page-eyebrow">Gran Logia Provincial de Murcia</p>
     <h1 class="page-title">Sobre la <em>Masonería</em></h1>
     <p class="page-desc">Una de las organizaciones fraternales más antiguas del mundo: sus raíces, sus valores y lo que significa ser masón hoy.</p>
   </header>
 
   <!-- NAV INTERNA -->
-  <nav class="inner-nav">
+  <nav class="inner-nav" aria-label="En esta página">
     <a href="#que-es">¿Qué es?</a>
     <a href="#historia">Historia</a>
     <a href="#grados">Los grados</a>
@@ -446,7 +439,6 @@
     <!-- QUÉ ES -->
     <div class="text-block">
       <span class="block-anchor" id="que-es"></span>
-      <p class="block-label">Qué es la masonería</p>
       <h2 class="block-title">Una fraternidad de <em>hombres libres y de buenas costumbres</em></h2>
       <div class="block-body">
         <p>La masonería es una de las organizaciones no religiosas, no políticas, fraternales y caritativas más antiguas y más grandes del mundo. No es una religión ni un sustituto de ella. Exige de sus miembros una creencia en un Ser Supremo, pero no impone ninguna doctrina teológica concreta.</p>
@@ -458,7 +450,6 @@
     <!-- HISTORIA -->
     <div class="text-block">
       <span class="block-anchor" id="historia"></span>
-      <p class="block-label">Historia</p>
       <h2 class="block-title">De los canteros medievales a la <em>masonería especulativa</em></h2>
       <div class="block-body">
         <p>Las preguntas de cuándo, cómo, por qué y dónde se originó la masonería siguen siendo objeto de intensa investigación histórica. El consenso general entre los estudiosos es que desciende, directa o indirectamente, de las organizaciones de canteros operativos que construyeron las grandes catedrales y castillos de la Edad Media.</p>
@@ -474,7 +465,6 @@
     <!-- GRADOS -->
     <div class="text-block">
       <span class="block-anchor" id="grados"></span>
-      <p class="block-label">Los grados</p>
       <h2 class="block-title">El viaje del <em>aprendiz al maestro</em></h2>
       <div class="block-body">
         <p>El ingreso y la progresión en una logia masónica se articulan en tres etapas ceremoniales llamadas <strong>grados</strong>. Cada uno representa un nivel de iniciación, reflexión y compromiso. Por lo general, se necesita entre uno y dos años para completar los tres grados y recibir el título de Maestro Masón.</p>
@@ -501,7 +491,6 @@
     <!-- VALORES -->
     <div class="text-block">
       <span class="block-anchor" id="valores"></span>
-      <p class="block-label">Valores</p>
       <h2 class="block-title">Lo que une a <em>todos los masones</em></h2>
       <div class="block-body">
         <p>Más allá de las diferencias rituales entre obediencias, la masonería se asienta sobre un conjunto de valores compartidos que han permanecido constantes a lo largo de siglos.</p>
@@ -515,7 +504,6 @@
     <!-- FAQ -->
     <div class="text-block">
       <span class="block-anchor" id="faq"></span>
-      <p class="block-label">Preguntas frecuentes</p>
       <h2 class="block-title">Lo que la gente <em>suele preguntar</em></h2>
       <div class="faq">
 
@@ -565,7 +553,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <div class="faq-answer-inner">Si no conoce a ningún masón con quien hablar directamente, puede <strong><a href="contacto.html" style="color:var(--oro-texto);text-decoration:none;">ponerse en contacto con nosotros</a></strong> a través del formulario de contacto. Alguien de la provincia le responderá y podrá resolver todas sus dudas sin ningún compromiso.</div>
+            <div class="faq-answer-inner">Si no conoce a ningún masón con quien hablar directamente, puede <strong><a href="contacto.html">ponerse en contacto con nosotros</a></strong> a través del formulario de contacto. Alguien de la provincia le responderá y podrá resolver todas sus dudas sin ningún compromiso.</div>
           </div>
         </div>
 
@@ -575,7 +563,7 @@
     <!-- CARACTERÍSTICAS DE UN MASÓN -->
     <div class="caracteristicas-block">
       <div class="section-header" style="margin-bottom:1.8rem;">
-        <span class="section-label" style="font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.22em;color:var(--oro-texto);text-transform:uppercase;white-space:nowrap;">Características de un Masón</span>
+        <h2 class="section-label">Características de un Masón</h2>
         <span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,0.4),transparent);"></span>
       </div>
 

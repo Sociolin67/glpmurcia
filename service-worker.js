@@ -1,6 +1,6 @@
 // Service Worker — GLP Murcia PWA (v2)
 // Cambie CACHE_NAME (v3, v4…) cada vez que quiera forzar la renovación de la copia offline.
-const CACHE_NAME = 'glpmurcia-v76';
+const CACHE_NAME = 'glpmurcia-v77';
 const ASSETS = [
   '/',
   '/index.html',
@@ -14,6 +14,8 @@ const ASSETS = [
   '/contacto.html',
   '/contacto-en.html',
   '/404.html',
+  '/fuentes.css',
+  '/mejoras.css',
   '/logo.png',
   '/escudo-glp-murcia.png',
   '/icon-192x192.png',

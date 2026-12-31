@@ -321,6 +321,7 @@
     .nav-links a { letter-spacing: 0.07em; white-space: nowrap; }
   }
 </style>
+<link rel="stylesheet" href="mejoras.css">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gran Logia Provincial de Murcia">
@@ -337,8 +338,6 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Skip to content</a>
-
-<div class="bg-pattern"></div>
 
 <div class="page">
 
@@ -392,7 +391,7 @@
         <figcaption>R.·. H.·. Luis Alcaina Guzmán<br>Gran Maestro Provincial</figcaption>
       </figure>
       <div class="welcome-content">
-        <p class="welcome-eyebrow" id="welcome-title">Bienvenida del Gran Maestro Provincial</p>
+        <h2 class="welcome-eyebrow" id="welcome-title">Bienvenida del Gran Maestro Provincial</h2>
         <div class="welcome-text">
           <p>Es un honor darles la más cordial bienvenida a la página web de la Gran Logia Provincial de Murcia. Pertenecemos a la única Masonería regular reconocida internacionalmente y la más numerosa de España.</p>
           <p>Este espacio es un punto de encuentro para Masones y no iniciados. A quienes aún no pertenecen a nuestra Orden, les invitamos a explorar los valores que nos guían. Estamos a su disposición para cualquier consulta.</p>
@@ -408,15 +407,10 @@
       <div class="hero-logo">
         <img src="logo.png?v=3" alt="Escudo Gran Logia Provincial de Murcia" id="logo-secreto">
       </div>
-      <div class="ornament">
-        <span class="ornament-line"></span>
-        <span class="ornament-symbol">✦</span>
-        <span class="ornament-line r"></span>
-      </div>
       <p class="hero-eyebrow">Consagrada el 5 de diciembre de 2009 &middot; Región de Murcia</p>
       <h1 class="hero-title">Masonería en<br><em>Murcia</em></h1>
       <p class="hero-subtitle">Tradición, Fraternidad y Servicio</p>
-      <p class="hero-desc">La Gran Logia Provincial de Murcia, perteneciente a la <a href="https://www.gle.org" target="_blank" rel="noopener" style="color:var(--oro-texto);text-decoration:underline;text-underline-offset:3px;">Gran Logia de España</a>, agrupa ocho Logias Regulares comprometidas con los valores de la fraternidad universal, el progreso moral y el servicio a la comunidad.</p>
+      <p class="hero-desc">La Gran Logia Provincial de Murcia, perteneciente a la <a href="https://www.gle.org" target="_blank" rel="noopener">Gran Logia de España</a>, agrupa ocho Logias Regulares comprometidas con los valores de la fraternidad universal, el progreso moral y el servicio a la comunidad.</p>
       <div class="hero-actions">
         <a href="masoneria.html" class="btn-primary">Conviértase en masón</a>
         <a href="logias.html" class="btn-secondary">Conocer las logias</a>
@@ -425,182 +419,147 @@
   </section>
 
   <!-- ÚLTIMAS ACTUALIZACIONES -->
-  <section style="padding:3rem 2rem 2rem; border-top:1px solid rgba(201,168,76,0.2); max-width:720px; margin:0 auto;">
-    <h2 style="font-family:'Cinzel',serif; font-size:0.78rem; letter-spacing:0.18em; color:var(--oro-texto); text-transform:uppercase; margin-bottom:1.5rem; text-align:center;">Últimas actualizaciones</h2>
-    <ul style="list-style:none; padding:0; margin:0;">
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">18 Dic 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#floridablanca-dic26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Un Venerable Maestro inicia a su padre — Logia Conde de Floridablanca Nº 164</a>
+  <section class="novedades">
+    <h2>Últimas actualizaciones</h2>
+    <ul>
+      <li>
+        <time>18 Dic 2026</time>
+        <a href="boletin.html#floridablanca-dic26">Un Venerable Maestro inicia a su padre — Logia Conde de Floridablanca Nº 164</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">Navidad 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Provincia</span>
-        <a href="boletin.html#navidad-gmp-2026" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Felicitación de Navidad del Gran Maestro Provincial</a>
+      <li>
+        <time>Navidad 2026</time>
+        <a href="boletin.html#navidad-gmp-2026">Felicitación de Navidad del Gran Maestro Provincial</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">14 Dic 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="noticias.html#moria-el-oriente-2026" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">El Oriente dedica su serie «Nuestras logias» a Moriá Nº 143</a>
+      <li>
+        <time>14 Dic 2026</time>
+        <a href="noticias.html#moria-el-oriente-2026">El Oriente dedica su serie «Nuestras logias» a Moriá Nº 143</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">10 Dic 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#moria-dic26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida Nº 269 — Logia Moriá Nº 143</a>
+      <li>
+        <time>10 Dic 2026</time>
+        <a href="boletin.html#moria-dic26">Tenida Nº 269 — Logia Moriá Nº 143</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">7 Dic 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="noticias.html#ram-gran-rango-2026" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Gran Rango de Marineros del Arca Real para dos hermanos, investidos en Londres</a>
+      <li>
+        <time>7 Dic 2026</time>
+        <a href="noticias.html#ram-gran-rango-2026">Gran Rango de Marineros del Arca Real para dos hermanos, investidos en Londres</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">8 Dic 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#sierra-espuna-dic26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida — Logia Sierra Espuña Nº 136</a>
+      <li>
+        <time>8 Dic 2026</time>
+        <a href="boletin.html#sierra-espuna-dic26">Tenida — Logia Sierra Espuña Nº 136</a>
       </li>
     </ul>
-    <!-- HISTÓRICO -->
-    <div style="text-align:center; margin-top:1rem;">
-      <button onclick="var h=document.getElementById('historico-es');var open=h.style.display==='block';h.style.display=open?'none':'block';this.textContent=open?'Ver histórico ▾':'Ocultar histórico ▴';"
-        style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--oro-texto); background:none; border:1px solid rgba(201,168,76,0.5); padding:0.8rem 1.4rem; cursor:pointer;">Ver histórico ▾</button>
-    </div>
-    <ul id="historico-es" style="list-style:none; padding:0; margin:0.5rem 0 0; display:none;">
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">4 Dic 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#fraternidad-dic26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida Nº 314 — Logia Fraternidad Mediterránea Nº 94</a>
+    <details>
+      <summary>Ver histórico</summary>
+      <ul id="historico-es">
+      <li>
+        <time>4 Dic 2026</time>
+        <a href="boletin.html#fraternidad-dic26">Tenida Nº 314 — Logia Fraternidad Mediterránea Nº 94</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">27 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="boletin.html#athelstan-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida de Instalación de la Corte de Alfonso X «El Sabio» Nº&nbsp;136 — 27 noviembre 2026, Murcia</a>
+      <li>
+        <time>27 Nov 2026</time>
+        <a href="boletin.html#athelstan-nov26">Tenida de Instalación de la Corte de Alfonso X «El Sabio» Nº&nbsp;136 — 27 noviembre 2026, Murcia</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">27 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#floridablanca-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida — Logia Conde de Floridablanca Nº 164</a>
+      <li>
+        <time>27 Nov 2026</time>
+        <a href="boletin.html#floridablanca-nov26">Tenida — Logia Conde de Floridablanca Nº 164</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">27 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#moria-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida — Logia Moriá Nº 143</a>
+      <li>
+        <time>27 Nov 2026</time>
+        <a href="boletin.html#moria-nov26">Tenida — Logia Moriá Nº 143</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">24 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#luz-murcia-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida — Logia Luz de Murcia Nº 91</a>
+      <li>
+        <time>24 Nov 2026</time>
+        <a href="boletin.html#luz-murcia-nov26">Tenida — Logia Luz de Murcia Nº 91</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">21 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Provincia</span>
-        <a href="noticias.html#gran-baile" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Gran Baile Benéfico de la Gran Logia Provincial de Murcia a favor de Héroes de 4 patas</a>
+      <li>
+        <time>21 Nov 2026</time>
+        <a href="noticias.html#gran-baile">Gran Baile Benéfico de la Gran Logia Provincial de Murcia a favor de Héroes de 4 patas</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">21 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="boletin.html#capitulo31-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida del Capítulo Sierra Espuña Nº&nbsp;31 — 21 noviembre 2026, Murcia</a>
+      <li>
+        <time>21 Nov 2026</time>
+        <a href="boletin.html#capitulo31-nov26">Tenida del Capítulo Sierra Espuña Nº&nbsp;31 — 21 noviembre 2026, Murcia</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">20 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="boletin.html#marca-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida de Instalación de la Logia de Marca Siete Coronas Nº&nbsp;1957 — 20 noviembre 2026, Murcia</a>
+      <li>
+        <time>20 Nov 2026</time>
+        <a href="boletin.html#marca-nov26">Tenida de Instalación de la Logia de Marca Siete Coronas Nº&nbsp;1957 — 20 noviembre 2026, Murcia</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">20 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="boletin.html#nautas-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida de Elecciones de la Logia de Nautas Siete Coronas Nº&nbsp;1957 — 20 noviembre 2026, Murcia</a>
+      <li>
+        <time>20 Nov 2026</time>
+        <a href="boletin.html#nautas-nov26">Tenida de Elecciones de la Logia de Nautas Siete Coronas Nº&nbsp;1957 — 20 noviembre 2026, Murcia</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">14 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#maestros-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida — Logia de Maestros Instalados Nº 180</a>
+      <li>
+        <time>14 Nov 2026</time>
+        <a href="boletin.html#maestros-nov26">Tenida — Logia de Maestros Instalados Nº 180</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">10 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#sierra-espuna-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida — R.·. L.·. S.·. Sierra Espuña Nº 136</a>
+      <li>
+        <time>10 Nov 2026</time>
+        <a href="boletin.html#sierra-espuna-nov26">Tenida — R.·. L.·. S.·. Sierra Espuña Nº 136</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">6 Nov 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#caballeros-nov26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida — R.·. L.·. S.·. Caballeros de Levante Nº 193</a>
+      <li>
+        <time>6 Nov 2026</time>
+        <a href="boletin.html#caballeros-nov26">Tenida — R.·. L.·. S.·. Caballeros de Levante Nº 193</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">27 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#luz-murcia-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida de Instalación — R.·. L.·. S.·. Luz de Murcia Nº 91</a>
+      <li>
+        <time>27 Oct 2026</time>
+        <a href="boletin.html#luz-murcia-oct26">Tenida de Instalación — R.·. L.·. S.·. Luz de Murcia Nº 91</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">23 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#fraternidad-oct26b" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida Nº 312 — R.·. L.·. S.·. Fraternidad Mediterránea Nº 94</a>
+      <li>
+        <time>23 Oct 2026</time>
+        <a href="boletin.html#fraternidad-oct26b">Tenida Nº 312 — R.·. L.·. S.·. Fraternidad Mediterránea Nº 94</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">23 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#floridablanca-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida — R.·. L.·. S.·. Conde de Floridablanca Nº 164</a>
+      <li>
+        <time>23 Oct 2026</time>
+        <a href="boletin.html#floridablanca-oct26">Tenida — R.·. L.·. S.·. Conde de Floridablanca Nº 164</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">22 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="boletin.html#thader-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida de Instalación del Consejo Thader Nº&nbsp;240 — 22 octubre 2026, Murcia</a>
+      <li>
+        <time>22 Oct 2026</time>
+        <a href="boletin.html#thader-oct26">Tenida de Instalación del Consejo Thader Nº&nbsp;240 — 22 octubre 2026, Murcia</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">20 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="boletin.html#arrixaca-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida del Tabernáculo Virgen de la Arrixaca Nº&nbsp;293 — 20 octubre 2026, Mazarrón</a>
+      <li>
+        <time>20 Oct 2026</time>
+        <a href="boletin.html#arrixaca-oct26">Tenida del Tabernáculo Virgen de la Arrixaca Nº&nbsp;293 — 20 octubre 2026, Mazarrón</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">16 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="boletin.html#gihon-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida del Capítulo Arroyo de Gihón Nº&nbsp;38 — 16 octubre 2026, Murcia</a>
+      <li>
+        <time>16 Oct 2026</time>
+        <a href="boletin.html#gihon-oct26">Tenida del Capítulo Arroyo de Gihón Nº&nbsp;38 — 16 octubre 2026, Murcia</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">9 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#moria-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida Ordinaria Nº 267 — R.·. L.·. S.·. Moriá Nº 143</a>
+      <li>
+        <time>9 Oct 2026</time>
+        <a href="boletin.html#moria-oct26">Tenida Ordinaria Nº 267 — R.·. L.·. S.·. Moriá Nº 143</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">3 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Noticias</span>
-        <a href="noticias.html#murcia-york-consagracion" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Consagración R.·. L.·. Murcia York Nº 201 — primera Logia del Rito de York en Murcia</a>
+      <li>
+        <time>3 Oct 2026</time>
+        <a href="noticias.html#murcia-york-consagracion">Consagración R.·. L.·. Murcia York Nº 201 — primera Logia del Rito de York en Murcia</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">3 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#murcia-york-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Consagración — R.·. L.·. Murcia York Nº 201</a>
+      <li>
+        <time>3 Oct 2026</time>
+        <a href="boletin.html#murcia-york-oct26">Consagración — R.·. L.·. Murcia York Nº 201</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">2 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#caballeros-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Tenida de Instalación — R.·. L.·. S.·. Caballeros de Levante Nº 193</a>
+      <li>
+        <time>2 Oct 2026</time>
+        <a href="boletin.html#caballeros-oct26">Tenida de Instalación — R.·. L.·. S.·. Caballeros de Levante Nº 193</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">2 Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Logias</span>
-        <a href="boletin.html#fraternidad-oct26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Segunda tenida del curso — R.·. L.·. S.·. Fraternidad Mediterránea Nº 94</a>
+      <li>
+        <time>2 Oct 2026</time>
+        <a href="boletin.html#fraternidad-oct26">Segunda tenida del curso — R.·. L.·. S.·. Fraternidad Mediterránea Nº 94</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">26 Sep 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Noticias</span>
-        <a href="noticias.html#monitor-secreto" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Instalación del Gran Rector Supremo de Distrito para España — Orden del Monitor Secreto</a>
+      <li>
+        <time>26 Sep 2026</time>
+        <a href="noticias.html#monitor-secreto">Instalación del Gran Rector Supremo de Distrito para España — Orden del Monitor Secreto</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">26 Sep 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Noticias</span>
-        <a href="noticias.html#cordon-escarlata" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Instalación del Gran Summus de Distrito de España — Cordón Escarlata</a>
+      <li>
+        <time>26 Sep 2026</time>
+        <a href="noticias.html#cordon-escarlata">Instalación del Gran Summus de Distrito de España — Cordón Escarlata</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0; border-bottom:1px solid rgba(201,168,76,0.12);">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">18 Sep 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="boletin.html#monitor-sep26" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Cónclave GER ANAT 567 — Orden del Monitor Secreto</a>
+      <li>
+        <time>18 Sep 2026</time>
+        <a href="boletin.html#monitor-sep26">Cónclave GER ANAT 567 — Orden del Monitor Secreto</a>
       </li>
-      <li style="display:flex; gap:1rem; align-items:center; padding:0.65rem 0;">
-        <span style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--oro-texto); white-space:nowrap;">Oct 2026</span>
-        <span style="font-size:0.75rem; font-family:'Cinzel',serif; letter-spacing:0.08em; text-transform:uppercase; color:var(--oro-texto); background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:0.1rem 0.45rem; white-space:nowrap;">Órdenes</span>
-        <a href="noticias.html#asamblea-marca-2027" style="font-size:0.85rem; font-weight:300; color:#2E3D4F; text-decoration:none; line-height:1.4;">Gran Asamblea de Distrito de Maestros Masones de Marca — Benidorm, febrero 2027</a>
+      <li>
+        <time>Oct 2026</time>
+        <a href="noticias.html#asamblea-marca-2027">Gran Asamblea de Distrito de Maestros Masones de Marca — Benidorm, febrero 2027</a>
       </li>
     </ul>
+    </details>
   </section>
 
   <!-- PILARES -->
@@ -666,35 +625,35 @@
   </section>
 
   <!-- LOGIAS -->
-  <div class="lodges-strip">
-    <span class="lodges-label">Logias de la provincia</span>
-    <span class="lodge-pill">Luz de Murcia Nº 91</span>
-    <span class="lodge-pill">Fraternidad Mediterránea Nº 94</span>
-    <span class="lodge-pill">Sierra Espuña Nº 136</span>
-    <span class="lodge-pill">Logia Moriá Nº 143</span>
-    <span class="lodge-pill">Conde de Floridablanca Nº 164</span>
-    <span class="lodge-pill">Logia de Maestros Instalados Nº 180</span>
-    <span class="lodge-pill">Caballeros de Levante Nº 193</span>
-    <span class="lodge-pill">Murcia York Nº 201</span>
+  <div class="escudos">
+    <h2>Logias de la provincia</h2>
+    <a href="logias.html"><img src="logo-luz-murcia.png" alt="" loading="lazy" decoding="async">Luz de Murcia Nº&nbsp;91</a>
+    <a href="logias.html"><img src="logo-fraternidad.png" alt="" loading="lazy" decoding="async">Fraternidad Mediterránea Nº&nbsp;94</a>
+    <a href="logias.html"><img src="logo-sierra-espuna.png" alt="" loading="lazy" decoding="async">Sierra Espuña Nº&nbsp;136</a>
+    <a href="logias.html"><img src="logo-moria.png" alt="" loading="lazy" decoding="async">Moriá Nº&nbsp;143</a>
+    <a href="logias.html"><img src="logo-floridablanca.png" alt="" loading="lazy" decoding="async">Conde de Floridablanca Nº&nbsp;164</a>
+    <a href="logias.html"><img src="logo-maestros.png" alt="" loading="lazy" decoding="async">Maestros Instalados de Murcia Nº&nbsp;180</a>
+    <a href="logias.html"><img src="logo-caballeros.png" alt="" loading="lazy" decoding="async">Caballeros de Levante Nº&nbsp;193</a>
+    <a href="logias.html"><img src="logo-york-201.png" alt="" loading="lazy" decoding="async">Murcia York Nº&nbsp;201</a>
   </div>
 
 
   <!-- SECCIÓN: INSTALAR EN EL MÓVIL -->
-  <section style="padding:3rem 2rem; border-top:1px solid rgba(201,168,76,0.2); max-width:720px; margin:0 auto; text-align:center;">
-    <h2 style="font-family:'Cinzel',serif; font-size:0.78rem; letter-spacing:0.18em; color:var(--oro-texto); text-transform:uppercase; margin-bottom:1.5rem;">Lleve la GLP en su móvil</h2>
-    <p style="font-size:0.9rem; color:#2E3D4F; line-height:1.8; font-weight:300; margin-bottom:1.5rem;">Añada esta web a la pantalla de inicio de su teléfono para acceder con un solo toque, como una aplicación.</p>
-    <details style="text-align:left; margin-bottom:1rem;">
-      <summary style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.12em; color:#1C2B3A; cursor:pointer; padding:0.6rem 0;">Android (Chrome)</summary>
-      <ol style="font-size:0.88rem; color:#2E3D4F; line-height:1.9; padding-left:1.5rem; font-weight:300;">
+  <section class="instalar">
+    <h2>Lleve la GLP en su móvil</h2>
+    <p>Añada esta web a la pantalla de inicio de su teléfono para acceder con un solo toque, como una aplicación.</p>
+    <details>
+      <summary>Android (Chrome)</summary>
+      <ol>
         <li>Abra <strong>glpmurcia.com</strong> en Chrome.</li>
         <li>Toque el menú <strong>⋮</strong> (tres puntos, arriba a la derecha).</li>
         <li>Seleccione <strong>«Añadir a pantalla de inicio»</strong>.</li>
         <li>Confirme pulsando <strong>«Añadir»</strong>.</li>
       </ol>
     </details>
-    <details style="text-align:left;">
-      <summary style="font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.12em; color:#1C2B3A; cursor:pointer; padding:0.6rem 0;">iPhone / iPad (Safari)</summary>
-      <ol style="font-size:0.88rem; color:#2E3D4F; line-height:1.9; padding-left:1.5rem; font-weight:300;">
+    <details>
+      <summary>iPhone / iPad (Safari)</summary>
+      <ol>
         <li>Abra <strong>glpmurcia.com</strong> en Safari.</li>
         <li>Toque el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
         <li>Desplácese y seleccione <strong>«Añadir a pantalla de inicio»</strong>.</li>
@@ -719,6 +678,7 @@
       <span class="footer-gle-text">Acceso a<br>Miembros</span>
     </a>
   </footer>
+  <div class="legal-bar"><a href="aviso-legal.html">Aviso legal</a><span>·</span><a href="privacidad.html">Privacidad</a><span>·</span><a href="cookies.html">Cookies</a><span>·</span><span>© <span class="legal-year">2026</span> Gran Logia Provincial de Murcia</span></div>
 
 </div>
 
@@ -839,5 +799,6 @@ if ('serviceWorker' in navigator) {
     document.getElementById('navidad-boton').focus({ preventScroll: true });
   })();
   </script>
+<script>try{document.querySelectorAll(".legal-year").forEach(function(e){e.textContent=new Date().getFullYear();});}catch(e){}</script>
 </body>
 </html>

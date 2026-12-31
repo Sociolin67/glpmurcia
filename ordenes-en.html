@@ -581,6 +581,7 @@
   }
   @media (max-width: 700px) { .cal-tenidas { padding: 1.3rem 1rem 1rem; } .cal-tenidas table { min-width: 480px; } .cal-tenidas tbody th { min-width: 128px; font-size: 0.75rem; padding-right: 0.5rem; } .cal-tenidas thead th { letter-spacing: 0.04em; } }
 </style>
+<link rel="stylesheet" href="mejoras.css">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gran Logia Provincial de Murcia">
@@ -642,13 +643,11 @@
 
 <!-- HERO -->
 <header class="page-hero">
-  <p class="hero-eyebrow">Provincial Grand Lodge of Murcia</p>
   <h1 class="hero-title">Masonic Orders</h1>
-  <div class="hero-divider"></div>
   <p class="hero-sub">
     Under the auspices of the Provincial Grand Lodge of Murcia, various Masonic Orders work, each with their own rites, traditions and degrees. Below are the bodies currently active in our Province, with their usual meeting days, subject to exceptions.
   </p>
-  <a href="boletin-en.html" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">Chronicles in the Newsletter →</a>
+  <a href="boletin-en.html" class="cabecera-enlace">Chronicles in the Newsletter</a>
 </header>
 
 <!-- MAIN -->
@@ -1050,14 +1049,14 @@
       <p class="bol-franja-t">Collateral Orders Corner</p>
       <p class="bol-franja-x">Chronicles of the collateral bodies are now published in the Monthly Newsletter, arranged by month together with those of the Lodges. You can also receive them by email.</p>
     </div>
-    <a href="boletin-en.html" class="bol-franja-a">Go to the Newsletter →</a>
+    <a href="boletin-en.html" class="bol-franja-a">Go to the Newsletter</a>
   </div>
 
   <!-- NOTA INFORMATIVA -->
   <div class="info-note">
     <span class="info-note-icon" aria-hidden="true">◆</span>
     <p class="info-note-text">
-      The listed Orders work independently of the Blue Lodges, although their members are regular Masons under the auspices of the <strong>Provincial Grand Lodge of Murcia</strong>. For more information about any of them, please use the <a href="contacto-en.html" style="color:var(--oro-texto); text-decoration: none;">Contact</a> form.
+      The listed Orders work independently of the Blue Lodges, although their members are regular Masons under the auspices of the <strong>Provincial Grand Lodge of Murcia</strong>. For more information about any of them, please use the <a href="contacto-en.html">Contact</a> form.
     </p>
   </div>
 
@@ -1074,6 +1073,7 @@
       <div class="footer-logo-text">Provincial Grand Lodge<br>of Murcia</div>
     </a>
   </footer>
+  <div class="legal-bar"><a href="aviso-legal-en.html">Legal notice</a><span>·</span><a href="privacidad-en.html">Privacy</a><span>·</span><a href="cookies-en.html">Cookies</a><span>·</span><span>© <span class="legal-year">2026</span> Provincial Grand Lodge of Murcia</span></div>
 <script data-goatcounter="https://glpmurcia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
@@ -1092,5 +1092,6 @@ if ('serviceWorker' in navigator) {
 </script>
 <script src="menu.js" defer></script>
 <script src="asistente.js" defer></script>
+<script>try{document.querySelectorAll(".legal-year").forEach(function(e){e.textContent=new Date().getFullYear();});}catch(e){}</script>
 </body>
 </html>

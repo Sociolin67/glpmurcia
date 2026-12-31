@@ -1,0 +1,96 @@
+/* Mejoras sobre el diseño de cada página (31-12-2026). Se carga detrás del <style> de la página.
+   Conserva marfil, marino, dorado, Cinzel, Cormorant y Lato. Sube los tamaños de letra,
+   quita adornos repetidos y mejora el contraste. Para volver atrás basta con dejar de enlazarla. */
+:root { --oro-texto: #6F4F1C; }
+html { font-size: 118.75%; }
+body { background: #F7F3EC; line-height: 1.6; }
+main, .page-header, .page-hero { letter-spacing: 0; }
+main :not(.modal-symbol), .page-header *, .page-hero *, nav *, .nav-mobile *, footer *, .legal-bar * { letter-spacing: normal !important; text-transform: none !important; }
+main *, .page-header, .page-hero { animation: none !important; }
+/* Titulares: una sola voz */
+main h1 em, main h2 em, main h3 em, .page-title em, .hero-title em, .block-title em, .intro-title em, .cta-title em { font-style: normal; color: inherit; }
+.page-title, main .hero-title { font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 400; line-height: 1.05; }
+.page-header, .page-hero { padding-top: 3.2rem; padding-bottom: 2.2rem; }
+.page-desc, .hero-sub { font-size: 1.05rem; line-height: 1.6; max-width: 40rem; margin-inline: auto; }
+.section-label, main .bol-hem-t { font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 500; white-space: normal; color: #6F4F1C; }
+/* Texto corrido */
+main p, main li, .faq-answer-inner { line-height: 1.6; }
+main :is(.gm-quote p, .quote-text, .intro-quote-text) { line-height: 1.4; }
+/* Menú y pie */
+nav { padding-block: .7rem; backdrop-filter: none; background: #0D1B2A; }
+.nav-title { font-size: .84rem; line-height: 1.3; color: #E8D5A3; }
+.nav-links a, .nav-cta { font-family: 'Lato', sans-serif; font-size: .84rem; font-weight: 400; color: #F5F0E8; white-space: nowrap; }
+.nav-links { gap: .95rem; margin-left: 1rem; }
+.nav-title { flex-shrink: 1; }
+.nav-links a:hover, .nav-links a.active { color: #E8D5A3; }
+.nav-cta { color: #E8D5A3; padding: .45rem .9rem; }
+.lang-switcher a { font-size: .8rem; }
+.nav-mobile { background: #0D1B2A; }
+.nav-mobile a { font-size: 1rem; font-weight: 400; color: #F5F0E8; }
+footer { background: #0D1B2A; }
+.footer-gle, .footer-logo { opacity: 1; }
+.footer-gle-text, .footer-logo-text, .legal-bar { font-size: .84rem; color: #E8D5A3; }
+.legal-bar a { color: #E3DDD0; }
+/* Fichas: borde fino, sin sombras ni barras que crecen al pasar el ratón */
+.lodge-card::before, .page-card::before, .action-card::before, .rito-card::before { display: none; }
+.lodge-logo img, .hero-logo img, .nav-logo img, .footer-logo img { filter: none; }
+.lodge-logo img { height: 104px; }
+main :is(.btn-primary, .btn-secondary, .btn-submit, .news-btn, .timeline-btn, .lodge-link, .lodge-btn, .bol-franja-a) { font-size: .88rem; }
+/* Portada */
+.novedades { width: 100%; max-width: 900px; margin: 0 auto; padding: 3rem 1.4rem 2rem; }
+.novedades h2, .instalar h2 { margin-bottom: 1.2rem; font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 500; text-align: center; color: #1C2B3A; }
+.novedades ul { list-style: none; }
+.novedades li { display: grid; grid-template-columns: 7.4rem 1fr; gap: .2rem 1rem; padding: .7rem 0; border-top: 1px solid #DDD0B2; }
+.novedades ul:last-of-type { border-bottom: 1px solid #DDD0B2; }
+.novedades time { font-size: .88rem; color: #6F4F1C; }
+.novedades a { color: #1C2B3A; text-decoration: none; line-height: 1.4; }
+.novedades a:hover { text-decoration: underline; }
+.novedades summary, .instalar summary { padding: .8rem 0; cursor: pointer; color: #6F4F1C; text-decoration: underline; text-underline-offset: .2em; }
+.instalar { width: 100%; max-width: 720px; margin: 0 auto; padding: 3rem 1.4rem; }
+.instalar p { margin-bottom: 1rem; text-align: center; }
+.instalar ol { padding: 0 0 .8rem 1.5rem; }
+.hero-eyebrow, .hero-subtitle, .welcome-eyebrow { color: #6F4F1C; }
+.welcome-section { padding-block: 2.6rem; }
+.welcome-text { font-size: 1.2rem; line-height: 1.5; }
+.welcome-eyebrow { font-size: 1.2rem; }
+.welcome-photo figcaption { font-family: 'Lato', sans-serif; font-size: .84rem; }
+.hero { padding-block: 3rem; }
+.hero-logo img { height: 170px; }
+.pillar-label, .page-card-label { font-size: 1.05rem; }
+.escudos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1.4rem; width: 100%; max-width: 1000px; margin: 0 auto; padding: 3rem 1.4rem; }
+.escudos h2 { grid-column: 1 / -1; font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 500; text-align: center; }
+.escudos a { color: #1C2B3A; text-align: center; text-decoration: none; line-height: 1.3; }
+.escudos a:hover { text-decoration: underline; }
+.escudos img { width: 96px; height: 96px; margin: 0 auto .6rem; object-fit: contain; display: block; }
+.cabecera-enlace, .otras a { display: inline-block; margin-top: 1rem; color: #6F4F1C; text-underline-offset: .2em; }
+.otras { margin: 2.4rem 0 1rem; padding-top: 1.6rem; border-top: 1px solid #DDD0B2; text-align: center; }
+.otras p { margin-inline: auto; }
+/* Enlaces dentro de un párrafo: subrayados, no solo de color */
+main :is(p, li, .faq-answer-inner, span) > a:not([class]) { color: #6F4F1C; text-decoration: underline; text-underline-offset: .2em; }
+.novedades li > a:not([class]) { color: #1C2B3A; text-decoration: none; }
+/* Rótulos pequeños: más grandes y con contraste suficiente */
+main :is(.order-tag, .doc-year, .news-date, .lodge-num, .info-label, .form-label, .lodges-label, .stat-label, .timeline-date, .resource-date, .ritos-glpm-note, .gm-attribution, .bol-meta time, .bol-taller, .cal-rule, .org-card-logo-text) { font-size: .88rem; }
+main :is(.order-tag, .doc-year, .news-date, .lodge-num, .info-label, .form-label, .lodges-label, .timeline-date, .resource-date, .ritos-glpm-note, .gm-attribution, .bol-meta time, .pillar-label) { color: #6F4F1C; opacity: 1; }
+main :is(.order-desc, .lodge-detail, .page-desc, .hero-sub) { color: #2E3D4F; font-size: .95rem; }
+main .page-desc, .page-hero .hero-sub { font-size: 1.05rem; }
+/* «Destacado» solo en la noticia más reciente */
+.news-featured ~ .news-featured::before, .news-featured ~ .news-featured::after { display: none; }
+main .bol-sus a:not([class]), main .bol-trib a:not([class]) { color: #E8D5A3; }
+main .bol-sus-t { font-size: 1.15rem; }
+.constituciones-note { opacity: 1; color: #2E3D4F; }
+main .doc-lang { color: #2E3D4F; opacity: 1; }
+main .org-card-logo-text, main .org-card-logo-text span { color: #E8D5A3; opacity: 1 !important; }
+main .hero-eyebrow { font-size: .95rem; }
+.visit-notice { width: calc(100% - 2.8rem); max-width: 1040px; margin-inline: auto; margin-top: 2rem; margin-bottom: 0; }
+.escudos > *, .novedades li > *, .pages-grid > * { min-width: 0; overflow-wrap: anywhere; }
+.legal-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .8rem; padding: .8rem 1.4rem; background: #0D1B2A; border-top: 1px solid #33404F; }
+.legal-bar a, .legal-bar span { color: #E3DDD0; }
+.pages-grid { grid-template-columns: repeat(3, 1fr); max-width: 900px; }
+@media (min-width: 1100px) { .lodges-grid { grid-template-columns: repeat(4, 1fr); } .lodge-card { padding: 1.5rem 1.2rem; } .section { max-width: 1160px; } }
+@media (max-width: 640px) { .pages-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+  .novedades li { grid-template-columns: 1fr; }
+  .escudos { grid-template-columns: repeat(2, 1fr); }
+  .hero-logo img { height: 130px; }
+  .page-header, .page-hero { padding: 2.2rem 1.4rem 1.6rem; }
+}

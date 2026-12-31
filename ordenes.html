@@ -581,6 +581,7 @@
   }
   @media (max-width: 700px) { .cal-tenidas { padding: 1.3rem 1rem 1rem; } .cal-tenidas table { min-width: 480px; } .cal-tenidas tbody th { min-width: 128px; font-size: 0.75rem; padding-right: 0.5rem; } .cal-tenidas thead th { letter-spacing: 0.04em; } }
 </style>
+<link rel="stylesheet" href="mejoras.css">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gran Logia Provincial de Murcia">
@@ -642,13 +643,11 @@
 
 <!-- HERO -->
 <header class="page-hero">
-  <p class="hero-eyebrow">Gran Logia Provincial de Murcia</p>
   <h1 class="hero-title">Órdenes Masónicas</h1>
-  <div class="hero-divider"></div>
   <p class="hero-sub">
     Bajo los auspicios de la Gran Logia Provincial de Murcia trabajan distintas Órdenes masónicas, cada una con sus propios ritos, tradiciones y grados. A continuación se relacionan los cuerpos que en la actualidad están activos en nuestra provincia, con su día habitual de reunión, salvo excepciones.
   </p>
-  <a href="boletin.html" style="display:inline-block;margin-top:1.4rem;font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;padding:0.5rem 1.4rem;border:1px solid rgba(201,168,76,0.35);color:var(--oro-texto);text-decoration:none;transition:all 0.3s;">Crónicas en el Boletín →</a>
+  <a href="boletin.html" class="cabecera-enlace">Crónicas en el Boletín</a>
 </header>
 
 <!-- MAIN -->
@@ -1050,14 +1049,14 @@
       <p class="bol-franja-t">Rincón de los colaterales</p>
       <p class="bol-franja-x">Las crónicas de los Cuerpos colaterales se publican ahora en el Boletín mensual, ordenadas por meses y junto con las de las Logias. También puede recibirlas en su correo.</p>
     </div>
-    <a href="boletin.html" class="bol-franja-a">Ir al Boletín →</a>
+    <a href="boletin.html" class="bol-franja-a">Ir al Boletín</a>
   </div>
 
   <!-- NOTA INFORMATIVA -->
   <div class="info-note">
     <span class="info-note-icon" aria-hidden="true">◆</span>
     <p class="info-note-text">
-      Las Órdenes relacionadas trabajan de forma independiente a las Logias Azules, aunque sus miembros son masones regulares bajo los auspicios de la <strong>Gran Logia Provincial de Murcia</strong>. Para más información sobre cualquiera de ellas, puede utilizar el formulario de <a href="contacto.html" style="color:var(--oro-texto); text-decoration: none;">Contacto</a>.
+      Las Órdenes relacionadas trabajan de forma independiente a las Logias Azules, aunque sus miembros son masones regulares bajo los auspicios de la <strong>Gran Logia Provincial de Murcia</strong>. Para más información sobre cualquiera de ellas, puede utilizar el formulario de <a href="contacto.html">Contacto</a>.
     </p>
   </div>
 
@@ -1074,6 +1073,7 @@
       <div class="footer-logo-text">Gran Logia Provincial<br>de Murcia</div>
     </a>
   </footer>
+  <div class="legal-bar"><a href="aviso-legal.html">Aviso legal</a><span>·</span><a href="privacidad.html">Privacidad</a><span>·</span><a href="cookies.html">Cookies</a><span>·</span><span>© <span class="legal-year">2026</span> Gran Logia Provincial de Murcia</span></div>
 <script data-goatcounter="https://glpmurcia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 if ('serviceWorker' in navigator) {
@@ -1092,5 +1092,6 @@ if ('serviceWorker' in navigator) {
 </script>
 <script src="menu.js" defer></script>
 <script src="asistente.js" defer></script>
+<script>try{document.querySelectorAll(".legal-year").forEach(function(e){e.textContent=new Date().getFullYear();});}catch(e){}</script>
 </body>
 </html>
