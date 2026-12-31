@@ -94,3 +94,53 @@ main .hero-eyebrow { font-size: .95rem; }
   .hero-logo img { height: 130px; }
   .page-header, .page-hero { padding: 2.2rem 1.4rem 1.6rem; }
 }
+/* Letra ampliada en el teléfono: nada se sale de la pantalla (31-12-2026) */
+h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: break-word; }
+main p { text-wrap: pretty; }
+main a, main p, main li, main td, .section-count, .hero-desc { overflow-wrap: anywhere; }
+::selection { background: #6F4F1C; color: #F7F3EC; }
+.nav-logo { min-width: 0; }
+.nav-logo-img { aspect-ratio: 455 / 240; flex-shrink: 0; }
+.nav-hamburger { flex-shrink: 0; }
+@media (max-width: 768px) {
+  .nav-title { font-size: min(.84rem, 5vw); overflow-wrap: anywhere; min-width: 0; }
+  .page-title, main .hero-title { font-size: clamp(1.6rem, 9.5vw, 3.5rem); }
+  main :is(h2, h3) { max-width: 100%; }
+  main .hero, main .hero > *, main .section > *, .page-header > *, .page-hero > * { min-width: 0; max-width: 100%; }
+  .lodges-grid { grid-template-columns: minmax(0, 1fr); }
+  .lodges-grid > *, .stat-item, .doc-item > *, .news-featured > * { min-width: 0; }
+  .section-count, .section-label { white-space: normal; }
+  .bol-wrap { padding-inline: 1.2rem; }
+  .bol-sus { grid-template-columns: minmax(0, 1fr); padding: 1.4rem 1.2rem; }
+  .bol-sus > *, .bol-fila > *, .bol-ok > *, .bol-grid > *, .bol-det summary > * { min-width: 0; }
+  .bol-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+  .bol-fila button, .bol-fila input { height: auto; min-height: 46px; }
+  .bol-filtros { flex-wrap: wrap; }
+}
+@media (max-width: 768px) {
+  .doc-item, .motivo, .motivo > *, .section-header > * { min-width: 0; }
+  .section-header { flex-wrap: wrap; }
+  .doc-title, .info-label, .motivo span { overflow-wrap: anywhere; min-width: 0; }
+}
+@media (max-width: 768px) {
+  main > *, main > * > * { min-width: 0; max-width: 100%; }
+  .bol-wrap { width: 100%; }
+  .info-col, .info-col > *, .form-col, .form-col > *, .resource-date { min-width: 0; white-space: normal; }
+}
+@media (max-width: 768px) {
+  .bol-trib { grid-template-columns: minmax(0, 1fr); }
+  .bol-trib > *, .bol-trib-tx > * { min-width: 0; max-width: 100%; }
+  .bol-tag { overflow-wrap: anywhere; }
+  .resource-meta { flex-wrap: wrap; }
+  .doc-item { padding-inline: .6rem; }
+}
+@media (max-width: 768px) {
+  .bol-filtros button { max-width: 100%; white-space: normal; letter-spacing: .06em; overflow-wrap: anywhere; min-width: 0; }
+  .bol-mes-cab { flex-wrap: wrap; min-width: 0; }
+  .bol-mes-cab > * { min-width: 0; max-width: 100%; }
+  .doc-arrow { display: none; }
+}
+
+/* Las fotos llevan su medida en el HTML; esto evita que esa medida mande sobre el diseño */
+:where(img) { width: auto; height: auto; }
+@media (min-width: 1440px) { .nav-title { white-space: nowrap; } }
